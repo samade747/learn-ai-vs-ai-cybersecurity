@@ -1,0 +1,8 @@
+[
+  {"time":"09:00:00","account":"demo-a","result":"failure"},
+  {"time":"09:00:30","account":"demo-b","result":"failure"},
+  {"time":"09:01:00","account":"demo-a","result":"failure"},
+  {"time":"09:02:00","account":"demo-b","result":"success"},
+  {"time":"09:03:00","account":"demo-a","result":"failure"},
+  {"time":"09:04:00","account":"demo-a","result":"success"}
+]

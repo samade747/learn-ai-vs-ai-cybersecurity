@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login activity · SOC classroom</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b101c;color:#edf2ff;font:15px/1.5 system-ui;font-variant-numeric:tabular-nums}main{max-width:1020px;margin:auto;padding:4vw 20px}header,.flex{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #30394e;padding-bottom:16px;letter-spacing:2px;font: bold 13px monospace;color:#82e6d1}h1{font-size:clamp(26px,4vw,40px);letter-spacing:-1px;margin:22px 0}h2{font-size:17px;margin:0 0 15px}select{background:#202d45;color:white;border:1px solid #516481;border-radius:8px;font:inherit;padding:7px}label,small,p,th{color:#adbbd2}section,article{background:#141e31;border:1px solid #293650;padding:20px;border-radius:14px}section{margin-top:16px}#metrics,.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}#metrics{margin-top:16px}strong{display:block;font-size:32px}.grid{grid-template-columns:3fr 2fr}b,.ok{color:#68dfc4}.warn{color:#ffad87}.track{background:#26344d;border-radius:6px;display:flex;height:14px;margin:8px 0 16px;overflow:hidden}i{background:#ffad87}em{background:#68dfc4}table{width:100%;border-collapse:collapse;text-align:left}td,th{border-top:1px solid #303d55;padding:10px 5px}th{font-size:13px}p{margin:8px 0}.scroll{overflow:auto}summary{cursor:pointer}details{margin-top:18px} @media(max-width:680px){#metrics{grid-template-columns:1fr 1fr}.grid{display:block}article,section{padding:12px}main{padding:20px 12px}}
+</style>
+<main><header>SOC / CLASSROOM <span>SYNTHETIC DATA · UTC</span></header>
+<div class="flex"><h1>Login activity</h1><label>Account&nbsp; <select id="account"><option value="">All accounts</option></select></label></div>
+<div class="flex"><label>Alert at <select id="limit"><option>2</option><option selected>3</option><option>4</option><option>5</option></select> failures in 5 minutes</label><small>Changing the rule leaves the KNN model unchanged.</small></div>
+<div id="metrics" aria-live="polite"></div>
+<div class="grid"><section><h2>Attempts by account</h2><div id="bars"></div><small>Bar length shows total attempts on a shared scale.</small></section>
+<section><h2>Rule vs. KNN</h2><div id="signals"></div><small>Review means check the activity. A prediction alone cannot confirm a breach.</small></section></div>
+<section><h2>Faisla kaise hua?</h2><div id="why" aria-live="polite"></div></section>
+<section class="scroll"><h2>Event timeline</h2><table><thead><tr><th>UTC</th><th>Account</th><th>Result</th><th>Failures in 5 min</th><th>First alert</th></tr></thead><tbody></tbody></table></section>
+<details><summary>Is dashboard ko kaise parhein?</summary><p>Har account ke failures alag count hote hain. Har event se pichle 300 seconds dekhein. Bilkul 300 seconds purana failure bhi count hota hai. Success pehle ka alert cancel nahi karta.</p><p>KNN poore din ke successes aur kisi bhi 5 minutes mein sab se zyada failures ko dekhta hai. Model sirf 6 synthetic examples par mabni hai.</p></details></main>
+<script>
+function explain(row, limit, logs) {
+  const alert = row.peak >= limit;
+  const review = row.prediction === 'review';
+  const activity = logs.filter(e => e.account === row.account);
+  const lastFailure = activity.filter(e => e.result === 'failure').at(-1);
+  const later = lastFailure && activity.find(e => e.time > lastFailure.time && e.result === 'success');
+  const rule = alert ? 'Rule ka alert bana' : 'Rule ka alert nahi bana';
+  const reason = alert === review ? '' : ' Dono ke faislay alag hain.';
+  const action = alert || review
+    ? later ? later.time+' UTC ka successful login account owner se verify karein. Ghalat password bhi failures ki wajah ho sakta hai.'
+            : 'Login times aur device history ko authorized records se verify karein.'
+    : 'Is sample mein routine monitoring jari rakhein.';
+  return `<article lang="ur-Latn"><b>${row.account}</b>
+    <p>${rule}. 5 minutes mein sab se zyada ${row.peak} failures hue. Limit ${limit} hai.</p>
+    <p>KNN ne peak ${row.peak} aur din ke ${row.successes} successful logins dekhe. 3 mein se ${row.votes} neighbors ne review ko vote diya. Prediction <b>${row.prediction}</b>.${reason}</p>
+    <div>${action}</div>
+    <details><summary>Teen neighbors ke votes dekhein</summary>
+    ${row.nearest.map(([p,s,label]) => '<p>Peak '+p+' · Successes '+s+' → '+label+'</p>').join('')}</details></article>`;
+}
+
+const {events,rows}={"events":[{"time":"09:00:00","account":"demo-a","result":"failure"},{"time":"09:00:30","account":"demo-b","result":"failure"},{"time":"09:01:00","account":"demo-a","result":"failure"},{"time":"09:02:00","account":"demo-b","result":"success"},{"time":"09:03:00","account":"demo-a","result":"failure"},{"time":"09:04:00","account":"demo-a","result":"success"}],"rows":[{"account":"demo-a","failures":3,"successes":1,"peak":3,"firstAlert":"09:03:00","prediction":"review","votes":3,"nearest":[[4,1,"review"],[3,0,"review"],[3,2,"review"]]},{"account":"demo-b","failures":1,"successes":1,"peak":1,"firstAlert":null,"prediction":"routine","votes":0,"nearest":[[1,1,"routine"],[1,2,"routine"],[0,1,"routine"]]}]};
+const el=id=>document.getElementById(id);
+for(const row of rows) el('account').add(new Option(row.account,row.account));
+const seconds=t=>t.split(':').reduce((n,v)=>60*n+Number(v),0);
+function render(){
+  const limit=Number(el('limit').value);
+  const selected=r=>!el('account').value || r.account===el('account').value;
+  const accounts=rows.filter(selected), logs=events.filter(selected);
+  el("why").innerHTML=accounts.map(row=>explain(row, limit, logs)).join("");
+  const failed=logs.filter(e=>e.result==='failure').length;
+  const flagged=accounts.filter(r=>r.peak>=limit).length;
+  el('metrics').innerHTML=[['Attempts',logs.length,''],['Failures',failed,'warn'],['Successes',logs.length-failed,'ok'],['Flagged accounts',flagged,'']].map(([title,n,c])=>'<article>'+title+'<strong class="'+c+'">'+n+'</strong></article>').join('');
+  const scale=Math.max(1,...rows.map(r=>r.failures+r.successes));
+  el('bars').innerHTML=accounts.map(r=>'<div class="flex">'+r.account+'<span><b class="warn">'+r.failures+' failed</b> · <b>'+r.successes+' successful</b></span></div><div class="track"><i style="width:'+100*r.failures/scale+'%"></i><em style="width:'+100*r.successes/scale+'%"></em></div>').join('');
+  el('signals').innerHTML=accounts.map(r=>'<p>'+r.account+' · Peak '+r.peak+'<br>Rule <b class="'+(r.peak>=limit?'warn':'')+'">'+(r.peak>=limit?'alert':'clear')+'</b> &nbsp; KNN <b class="'+(r.prediction==='review'?'warn':'')+'">'+r.prediction+'</b></p>').join('');
+  const seen=new Set(), history=new Map();
+  document.querySelector('tbody').innerHTML=logs.map(e=>{
+    const now=seconds(e.time);
+    const recent=(history.get(e.account)||[]).filter(t=>now-t<=300);
+    if(e.result==='failure') recent.push(now);
+    history.set(e.account,recent);
+    const first=recent.length>=limit && !seen.has(e.account);
+    if(first) seen.add(e.account);
+    return '<tr><td>'+e.time+'</td><td>'+e.account+'</td><td class="'+(e.result==='failure'?'warn':'ok')+'">'+e.result+'</td><td>'+recent.length+'</td><td class="warn">'+(first?'Alert':'—')+'</td></tr>';
+  }).join('');
+}
+el('account').onchange=el('limit').onchange=render;
+render();
+</script></html>

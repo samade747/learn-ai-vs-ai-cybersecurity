@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Signal / Login replay</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1050px;padding:4vw;background:#091421;color:#e6effa;font:15px/1.55 system-ui;font-variant-numeric:tabular-nums}header,nav,.line,section{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{font: bold 13px monospace;letter-spacing:2px;color:#6ee4cf;border-bottom:1px solid #334356;padding-bottom:20px}h1{font-size:clamp(28px,5vw,44px);letter-spacing:-1.5px;margin:20px 0}button,select,article,aside{border:1px solid #2b4059;background:#122236;border-radius:14px;color:inherit;padding:20px}button,select{font:inherit;padding:8px 14px;border-radius:8px;cursor:pointer}button:hover{border-color:#63e4cb}#play{background:#6ee4cf;color:#081928;font-weight:bold}input{width:100%;accent-color:#6ee4cf;margin:18px 0}article{flex:1 1 310px;align-self:stretch}strong{font-size:33px}b{color:#73dfce}.hot{color:#ffb675}i{display:block;height:7px;background:#263c54;border-radius:8px;margin:8px 0 20px;overflow:hidden}em{display:block;height:100%;background:#78decf}em.hot{background:#ffb675}small,p,th{color:#afc4d9}aside{margin:16px 0;overflow:auto}table{width:100%;text-align:left;white-space:nowrap;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #2b4059}h2{margin:0;font-size:18px}summary{cursor:pointer;color:#8ce5da}tr:last-child td{background:#1c334b}button:disabled{opacity:.45}
+</style>
+<header>◈ SIGNAL / V2 <span>SYNTHETIC · UTC</span></header>
+<div class=line><h1>Login replay</h1><select aria-label="Account" id="account"><option value="">All accounts</option></select></div>
+<nav><div><button id=play>Play</button> <button id=step>Next</button> <button id=reset>Reset</button></div><output id=clock></output></nav>
+<input id=cursor type=range min=1 aria-label="Replay position">
+<section id=cards></section>
+<aside lang="ur-Latn"><h2>Security assistant · Offline</h2>
+<small>Jawab selected account aur replay ke waqt ke mutabiq badlega.</small>
+<form id="ask" class="line" style="margin:12px 0"><input id="question" aria-label="Sawal" placeholder="demo-a ka score kyun badha?" style="flex:1;min-width:130px;border:0;border-radius:6px;padding:12px;margin:0;font-size:16px"><button>Poochein</button></form>
+<div id="prompts"><button>Risk score</button> <button>Alert kab aaya?</button> <button>Report mein kyun?</button> <button>KNN review</button></div>
+<p style="white-space:pre-line" id="reply" aria-live="polite"></p></aside>
+<aside><div class=line><h2>Login history</h2><b id=stats></b></div>
+<table><thead><tr><th>Time</th><th>Account</th><th>Result</th><th>Source IP</th><th>City</th></tr></thead><tbody></tbody></table></aside>
+<small>Training simulation · Rule = 3 failures within 5 minutes. Points represent review priority, not probability. Cities are fictional assignments. A VPN may change both IP and city. No account actions are taken.</small>
+<script>
+const {events,frames}=/*DATA*/;
+const el=id=>document.getElementById(id), slider=el('cursor'), filter=el('account')
+for(const name of new Set(events.map(e=>e.account)))filter.add(new Option(name,name))
+slider.max=slider.value=events.length
+slider.value=events.length
+/*ASSISTANT*/
+let question="Report mein kyun?"
+el("ask").onsubmit=e=>{e.preventDefault();pause();question=el("question").value;render()}
+el("prompts").onclick=e=>{if(e.target.tagName==="BUTTON"){el("question").value=e.target.textContent;el("ask").requestSubmit()}}
+function render(){
+ const n=Number(slider.value), match=e=>!filter.value||filter.value===e.account
+ el("reply").textContent=answer(question,frames[n-1].filter(match))
+ const logs=events.slice(0,n).filter(match)
+ el('clock').textContent=events[n-1].time+' UTC · Event '+n+' / '+events.length
+ el('stats').textContent=logs.length+' attempts · '+logs.filter(e=>e.result==='failure').length+' failed'
+ el('step').disabled=n===events.length
+ el('cards').innerHTML=frames[n-1].filter(match).map(r=>{
+ const color=r.score>=60?'hot':''
+ return `<article><div class=line><h2>${r.account}</h2><strong class="${color}">${r.score}<small> / 100</small></strong></div>
+ <i><em class="${color}" style="width:${r.score}%"></em></i>
+ <div class=line><span>First alert · ${r.firstAlert||'None'}</span><b>KNN · ${r.prediction}</b></div>
+ <p lang="ur-Latn">${r.summary}</p>
+ <details open><summary>Score breakdown</summary>${r.points.map(p=>'<div class=line>'+p.name+'<b>+'+p.value+'</b></div>').join('')}</details></article>`
+ }).join('')||'<article>No events yet for this account.</article>'
+ document.querySelector('tbody').innerHTML=logs.map(e=>`<tr><td>${e.time}</td><td>${e.account}</td><td class="${e.result==='failure'?'hot':''}">${e.result}</td><td>${e.ip}</td><td>${e.city}</td></tr>`).join('')
+}
+let timer
+function pause(){clearInterval(timer);timer=null;el('play').textContent='Play'}
+function next(){slider.stepUp();render();if(slider.value===slider.max)pause()}
+el('play').onclick=()=>{if(timer)return pause();if(slider.value===slider.max)slider.value=1;render();el('play').textContent='Pause';timer=setInterval(next,1600)}
+el('reset').onclick=()=>{pause();slider.value=1;render()}
+el('step').onclick=()=>{pause();next()}
+slider.oninput=()=>{pause();render()}
+filter.onchange=render
+render()
+</script></html>
