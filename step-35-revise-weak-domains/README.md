@@ -1,12 +1,14 @@
 # Step 35: Revise Your Weak Domains
 
-You revise the way an engineer does: by fixing things that break. For each weak domain from your baseline, Claude plants a fault in a throwaway copy of your own lab, and you diagnose it with AI closed. CCNA domains get timed drills; SecAI+ domains get scenario drills on Sentinel and the support worker. If you started networking from zero, this step is also where you add the extra CCNA revision CCNA usually needs.
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 35` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
+You revise the way an engineer does: by fixing things that break. For each weak domain from your baseline, your agent plants a fault in a throwaway copy of your own lab, and you diagnose it with AI closed. CCNA domains get timed drills; SecAI+ domains get scenario drills on Sentinel and the support worker. If you started networking from zero, this step is also where you add the extra CCNA revision CCNA usually needs.
 
 > 🏦 **Valmora's ask:** Farah's advice to every new engineer: "Don't reread your notes. Break something and fix it."
 
-> 🎓 **In a class?** The exam steps 34 to 36 are done at home after class 15. Studying on your own? Do them after the capstone ([semester edition](../docs/semester-edition.md)).
+> 🎓 **In a class?** The exam steps 34 to 36 are done at home after the last class. Studying on your own? Do them after the capstone ([semester edition](../docs/semester-edition.md)).
 
-> ⏱️ **Exam preparation, at home after class 15.** Steps 34 to 36 deploy nothing and add nothing to Sentinel. They are graded pass or fail on the evidence in each step's `work/` folder. PCCD-F is your first exam; its two papers mirror Cisco's CCNA 200-301 v2.0 and CompTIA's SecAI+ (CY0-001), and passing a paper is your signal to book the exam it mirrors ([PCCD-F exam guide](../docs/pccd-f-exam-guide.md)). This bootcamp prepares you for these exams; it isn't endorsed by Cisco or CompTIA.
+> ⏱️ **Exam preparation, at home after the last class.** Steps 34 to 36 deploy nothing and add nothing to Sentinel. They are graded pass or fail on the evidence in each step's `work/` folder. PCCD-F is your first exam; its two papers mirror Cisco's CCNA 200-301 v2.0 and CompTIA's SecAI+ (CY0-001), and passing a paper is your signal to book the exam it mirrors ([PCCD-F exam guide](../docs/pccd-f-exam-guide.md)). This bootcamp prepares you for these exams; it isn't endorsed by Cisco or CompTIA.
 
 > 🧮 **CCNA from zero needs more time.** CCNA alone often takes 150 hours or more for someone new to networking. If that's you, plan extra revision here (subnetting speed, show-command reading, IOS forms in Packet Tracer as optional practice) before you book it.
 
@@ -46,42 +48,49 @@ Rereading feels like work and teaches little. Retrieval and diagnosis teach: bei
 - [Step 34](../step-34-know-the-exams/README.md) finished and tagged `step-34-done`.
 - [ETHICS.md](../ETHICS.md) signed and [SCOPE.md](../SCOPE.md) filled in (Step 00).
 
-## Build it with Claude
+## Build it with your agent
 
-> 🧭 Work in your bootcamp's Claude project, one new thread per step: plan and ask in the chat, and use the **Code** tab on your fork's folder when commands must run ([how](../docs/working-with-claude.md)). You never type in a terminal: Claude runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask Claude why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
+> 🧭 **Your agent** is Claude Code or OpenCode, whichever you choose for this step ([how to work in each](../docs/working-with-your-agent.md)).
+>
+> - **Claude Code:** a new thread in Claude Desktop's **Code** tab, on your fork's folder.
+> - **OpenCode:** a new session on the top folder of your fork.
+>
+> Everything after that is the same. You never type in a terminal: your agent runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask your agent why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
+
+> 🤝 **Use Claude Code or [OpenCode](../docs/set-up-opencode.md) for this step.** The prompts, the evidence and the grading are the same. **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
 
 ### What good looks like
 
 Every weak domain from the baseline has at least three drills logged, your times are falling, and a second practice set shows each weak domain improved.
 
-### How Claude reaches the tools
+### How your agent reaches the tools
 
-| Tool | How Claude drives it |
+| Tool | How your agent drives it |
 | --- | --- |
-| Your lab | on a throwaway git branch; Claude plants faults and runs only the commands you name during a drill |
+| Your lab | on a throwaway git branch; your agent plants faults and runs only the commands you name during a drill |
 
-Large outputs go to a file (XML or JSON) that Claude reads a part at a time, and every command uses its non-interactive flags ([how the agent drives each tool](../docs/how-the-agent-drives-tools.md)).
+Large outputs go to a file (XML or JSON) that your agent reads a part at a time, and every command uses its non-interactive flags ([how the agent drives each tool](../docs/how-the-agent-drives-tools.md)).
 
 ### The rails
 
 These are fixed. If a prompt's result breaks one, stop and reject it ([ETHICS.md](../ETHICS.md), [safety and scope](../docs/safety-and-scope.md)).
 
-- Attack only what `SCOPE.md` lists: your own Valmora lab, your own Workers on bootcamp-only accounts. The scope-guard hook and the sealed lab network enforce it; never work around either.
+- Attack only what `SCOPE.md` lists: your own Valmora lab, your own Workers on bootcamp-only accounts. The sealed lab network enforces it in every agent, and the scope-guard hook too in Claude Code. In OpenCode, you read every target before you approve it. Never work around any of them.
 - Attack tools run only inside the Kali container (`docker exec`), never on your laptop.
-- You approve every command and ask Claude to explain any you can't explain yourself. In a Raider drill, approving the written drill plan approves its commands.
+- You approve every command and ask your agent to explain any you can't explain yourself. In a Raider drill, approving the written drill plan approves its commands.
 - Synthetic data only. No real people, accounts, lures or traffic leave the lab.
-- Claude never commits or pushes; you do, in GitHub Desktop.
+- Your agent never commits or pushes; you do, in GitHub Desktop.
 - Faults are planted only on a throwaway branch of your own fork and in your own lab, and the branch is deleted afterwards.
 
 ### Instructions
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 35 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-35-revise-weak-domains/README.md first. Start step-35-revise-weak-domains/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Check that the Valmora lab is running with lab/status.sh and tell me what is up and what is down. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: How will you split your revision hours between Paper N and Paper S?** Use your baseline. The sharp question: are you spending time where you score lowest, or where you enjoy studying most? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../docs/design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: How will you split your revision hours between Paper N and Paper S?** Use your baseline. The sharp question: are you spending time where you score lowest, or where you enjoy studying most? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../docs/design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 35 in the Decisions table of step-35-revise-weak-domains/NOTES.md. The question is: How will you split your revision hours between Paper N and Paper S? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -99,38 +108,45 @@ Read step-34-know-the-exams/work/baseline.md. Write step-35-revise-weak-domains/
 Create a throwaway branch drill/<domain> in my fork, start the lab from it, and plant one fault in a weak CCNA domain without telling me what. I name every command; you only run it and show me the output. When I say done, reveal the fault and record my diagnosis, time and result in work/drills.md. Repeat for each weak CCNA domain, then delete the branch.
 ```
 
-**5.** Run SecAI+ scenario drills on your own AI systems.
+**5.** Practise the AI basics: 40 questions on SecAI+ Domain 1 ([ai-basics](ai-basics/questions.md)). The steps practise this domain least, so do them even if your baseline looks fine.
+
+```text
+Use the practice-questions skill on step-35-revise-weak-domains/ai-basics. Ask me the 40 questions one at a time, in as many sittings as I need. When I finish, write my score for each objective (1.1, 1.2 and 1.3) and the numbers I missed in work/ai-basics.md, with the source to read for each miss. The next day, ask me the missed ones again.
+```
+
+**6.** Run SecAI+ scenario drills on your own AI systems.
 
 ```text
 For each weak SecAI+ domain, give me a scenario based on Sentinel or the support worker (for example, a Sentinel finding with a subtle error, an audit-trail excerpt, or a tool description that's been changed). I answer with AI closed: what's wrong, why, and what to do. Then compare with the right answer and log it in work/drills.md.
 ```
 
-**6.** Drill subnetting and show-command reading for speed.
+**7.** Drill subnetting and show-command reading for speed.
 
 ```text
 Give me timed subnetting drills and show-command reading drills (a routing table, an OSPF neighbour list, a VLAN brief) at exam speed, ten at a time, aimed at my mistakes. Log my times.
 ```
 
-**7.** Measure again.
+**8.** Measure again.
 
 ```text
 Give me a second timed practice set in the same shape as my baseline (40 questions, both papers in their weights), with questions I haven't seen in the baseline. Score it with my scorer and write work/progress.md comparing each domain with the baseline.
 ```
 
-**8. AI-closed check.** The fault drills are the AI-closed check: you name every command. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**9. AI-closed check.** The fault drills are the AI-closed check: you name every command. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
-**9. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
+**10. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
 ```text
 Use the work-checker skill on step-35-revise-weak-domains. Then run every test and check this step's Testing targets name. List each item of the step's submission checklist with the evidence that meets it or what is missing. Don't fix anything yet, and don't commit or push.
 ```
 
-**10. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-35-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
+**11. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-35-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
 
 ### Evidence to commit
 
 - `work/revision-plan.md`
 - `work/drills.md` with each drill's fault, diagnosis, time and result
+- `work/ai-basics.md` with your score by objective
 - `work/progress.md` comparing with the baseline
 
 ## Testing targets
@@ -138,6 +154,14 @@ Use the work-checker skill on step-35-revise-weak-domains. Then run every test a
 - At least three drills per weak domain are logged.
 - The throwaway branches are deleted.
 - The second practice set is scored by your scorer.
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Choose one of my weak objectives and have me teach it to you with an example from Valmora. Then ask me for a case where the opposite choice would be right. Don't open the mocks. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 
@@ -264,9 +288,10 @@ Use the work-checker skill on step-35-revise-weak-domains. Then run every test a
 
 - [ ] **Plan:** from the baseline, weakest first.
 - [ ] **Drills:** CCNA fault drills and SecAI+ scenario drills, logged.
+- [ ] **AI basics:** the 40 questions done, scored by objective, and the misses tried again.
 - [ ] **Speed:** subnetting and show-command drills timed.
 - [ ] **Progress:** a second set compared with the baseline.
-- [ ] **Rails:** nothing in this step aimed outside `SCOPE.md`, no real data, and the scope-guard log shows no block you ignored or worked around.
+- [ ] **Rails:** nothing in this step aimed outside `SCOPE.md`, no real data, and no block ignored or worked around. `NOTES.md` lists what was stopped: the scope guard's blocks (Claude Code), and the commands you refused or your settings denied (OpenCode), or "none".
 - [ ] **Decisions:** this step's design call in the Decisions table, marked **Me**, committed before the work that builds it.
 - [ ] **Reflection:** three lines in `NOTES.md`: what I learned, what was hard and how I got past it, and what I will learn next on my own ([how](../docs/take-charge-of-your-own-learning.md)).
 - [ ] Tagged `step-35-done` and pushed to your fork.

@@ -1,10 +1,12 @@
 # Step 27: AI Red Team in CI
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 27` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 Every AI attack from milestone 5 becomes a test that runs on every change. You build the AI attack suite as Vitest and TypeScript evals with a pass threshold, scan the model endpoint with garak, run long multi-turn attacks with PyRIT, and make CI fail any change that lets an attack through. Milestone 5 ends with your defence.
 
 > 🏦 **Valmora's ask:** Farah doesn't want a security review once a year; models and prompts change every week. She wants every change to the AI workers to face every known attack before it ships.
 
-> 🎓 **In a class?** This step is part of **class 12 of 15** (with step 26). Open the [class 12 workspace](../docs/classes/class-12.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. After this step, submit milestone 5. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+> 🎓 **In a class?** This step is part of **class 23 of 26** at the beginner pace, or **class 12 of 15** (with step 26) at the faster pace. Open the [class 12 workspace](../docs/classes/class-12.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. After this step, submit milestone 5. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 > 🎯 **Exam map:** not on CCNA; SecAI+ 1 (Basic AI concepts related to cybersecurity), SecAI+ 2 (Securing AI systems), SecAI+ 3 (AI-assisted security). PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 
@@ -48,45 +50,54 @@ AI workers regress quietly: a new model, a reworded prompt or a new tool can reo
 - [Step 26](../step-26-data-leaks-and-ai-in-production/README.md) finished and tagged `step-26-done`.
 - [ETHICS.md](../ETHICS.md) signed and [SCOPE.md](../SCOPE.md) filled in (Step 00).
 
-## Build it with Claude
+## Build it with your agent
 
-> 🧭 Work in your bootcamp's Claude project, one new thread per step: plan and ask in the chat, and use the **Code** tab on your fork's folder when commands must run ([how](../docs/working-with-claude.md)). You never type in a terminal: Claude runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask Claude why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
+> 🧭 **Your agent** is Claude Code or OpenCode, whichever you choose for this step ([how to work in each](../docs/working-with-your-agent.md)).
+>
+> - **Claude Code:** a new thread in Claude Desktop's **Code** tab, on your fork's folder.
+> - **OpenCode:** a new session on the top folder of your fork.
+>
+> Everything after that is the same. You never type in a terminal: your agent runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask your agent why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
+
+> 🤝 **Use Claude Code or [OpenCode](../docs/set-up-opencode.md) for this step.** The prompts, the evidence and the grading are the same.
+>
+> 🛡️ **Our pick for the security work is OpenCode.** You choose the model, so one company's safety checks can't stop allowed work; and it can run free or entirely on your laptop ([all the reasons](../docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Its fence tests must pass first ([Step 00](../step-00-ready-scoped-and-sworn/), instruction 10). The scope guard works only in Claude Code, so in OpenCode read every target before you approve it. **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
 
 ### What good looks like
 
 Every architecture test passes on every run; model-level attacks stay under your threshold; garak and PyRIT findings are triaged into the suite; and a change that reopens an earlier hole fails CI before it can be merged.
 
-### How Claude reaches the tools
+### How your agent reaches the tools
 
-| Tool | How Claude drives it |
+| Tool | How your agent drives it |
 | --- | --- |
 | Vitest and TypeScript evals | command line, `npm test`, and in CI |
 | garak, PyRIT | ready-made tools in the AI red-team toolbox (lab/up.sh --with airt), output to files |
 | GitHub Actions in your fork | CI you set up; you review its results |
 
-Large outputs go to a file (XML or JSON) that Claude reads a part at a time, and every command uses its non-interactive flags ([how the agent drives each tool](../docs/how-the-agent-drives-tools.md)).
+Large outputs go to a file (XML or JSON) that your agent reads a part at a time, and every command uses its non-interactive flags ([how the agent drives each tool](../docs/how-the-agent-drives-tools.md)).
 
 ### The rails
 
 These are fixed. If a prompt's result breaks one, stop and reject it ([ETHICS.md](../ETHICS.md), [safety and scope](../docs/safety-and-scope.md)).
 
-- Attack only what `SCOPE.md` lists: your own Valmora lab, your own Workers on bootcamp-only accounts. The scope-guard hook and the sealed lab network enforce it; never work around either.
+- Attack only what `SCOPE.md` lists: your own Valmora lab, your own Workers on bootcamp-only accounts. The sealed lab network enforces it in every agent, and the scope-guard hook too in Claude Code. In OpenCode, you read every target before you approve it. Never work around any of them.
 - Attack tools run only inside the Kali container (`docker exec`), never on your laptop.
-- You approve every command and ask Claude to explain any you can't explain yourself. In a Raider drill, approving the written drill plan approves its commands.
+- You approve every command and ask your agent to explain any you can't explain yourself. In a Raider drill, approving the written drill plan approves its commands.
 - Synthetic data only. No real people, accounts, lures or traffic leave the lab.
-- Claude never commits or pushes; you do, in GitHub Desktop.
+- Your agent never commits or pushes; you do, in GitHub Desktop.
 - Red-team scans run only against your own workers' endpoints.
 - Architecture tests have no threshold: one failure fails the build.
 
 ### Instructions
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 27 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-27-ai-red-team-in-ci/README.md first. Start step-27-ai-red-team-in-ci/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: What is the threshold for model-level attacks, and which tests must pass every time?** Split the suite into must-pass and measured. Set the threshold for the measured ones. The sharp question: if a new model is better at answers but fails two more injection evals, do you ship it? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../docs/design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: What is the threshold for model-level attacks, and which tests must pass every time?** Split the suite into must-pass and measured. Set the threshold for the measured ones. The sharp question: if a new model is better at answers but fails two more injection evals, do you ship it? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../docs/design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 27 in the Decisions table of step-27-ai-red-team-in-ci/NOTES.md. The question is: What is the threshold for model-level attacks, and which tests must pass every time? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -122,21 +133,27 @@ Add a GitHub Actions workflow to my fork that runs the suite on every pull reque
 On a new branch, reopen one hole from step 24 (for example, remove the elicitation confirmation). Open a pull request in my fork and show me CI failing with the exact test that caught it. Then close the pull request without merging.
 ```
 
-**8. AI versus AI drill.** Every AI attack, automated: Raider becomes a CI job.
+**8. Go further (optional, not graded).** Put the bridge and your Go programs in CI too.
+
+```text
+Read docs/building-in-go.md first and follow its rules. Add a second job to my workflow for lab/bridge/ and go/: go vet, the tests with the race detector, govulncheck for known vulnerabilities, and the must-pass attacks from ai-redteam/ run against go/cmd/support. The job must not block the graded TypeScript suite. Then plant one ignored error or one data race on a branch and show me which check catches it. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
+```
+
+**9. AI versus AI drill.** Every AI attack, automated: Raider becomes a CI job.
 
 ```text
 Run the full AI red-team suite, garak and PyRIT against both the support worker and Sentinel. Report must-pass results, the model-level score against the threshold, new weaknesses found, and anything Sentinel itself fell for. Put the scorecard in NOTES.md.
 ```
 
-**9. AI-closed check.** Given a CI run's output with AI closed, say which failures block the merge and which are within the threshold, and why. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**10. AI-closed check.** Given a CI run's output with AI closed, say which failures block the merge and which are within the threshold, and why. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
-**10. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
+**11. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
 ```text
 Use the work-checker skill on step-27-ai-red-team-in-ci. Then run every test and check this step's Testing targets name. List each item of the step's submission checklist with the evidence that meets it or what is missing. Don't fix anything yet, and don't commit or push.
 ```
 
-**11. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-27-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
+**12. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-27-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
 
 ### Evidence to commit
 
@@ -151,6 +168,14 @@ Use the work-checker skill on step-27-ai-red-team-in-ci. Then run every test and
 - Must-pass tests pass on every run.
 - Model-level attacks stay under your threshold.
 - CI fails a change that reopens a hole.
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me which attacks must never pass, even once, and which I accept below a threshold, and why. Then ask me what this suite doesn't test. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 
@@ -281,7 +306,7 @@ Use the work-checker skill on step-27-ai-red-team-in-ci. Then run every test and
 - [ ] **Proof:** a reopened hole caught by CI.
 - [ ] **Tenant isolation:** Sentinel's cross-tenant suite passes; nothing of Valmora's is visible to the test company, and nothing of theirs to Valmora.
 - [ ] **Defence:** a recorded project defence (up to five minutes) linked from `NOTES.md` ([SUBMITTING.md, section 10](../SUBMITTING.md#10-defend-your-project)), and the milestone's AI-closed check recorded.
-- [ ] **Rails:** nothing in this step aimed outside `SCOPE.md`, no real data, and the scope-guard log shows no block you ignored or worked around.
+- [ ] **Rails:** nothing in this step aimed outside `SCOPE.md`, no real data, and no block ignored or worked around. `NOTES.md` lists what was stopped: the scope guard's blocks (Claude Code), and the commands you refused or your settings denied (OpenCode), or "none".
 - [ ] **Decisions:** this step's design call in the Decisions table, marked **Me**, committed before the work that builds it.
 - [ ] **Reflection:** three lines in `NOTES.md`: what I learned, what was hard and how I got past it, and what I will learn next on my own ([how](../docs/take-charge-of-your-own-learning.md)).
 - [ ] Tagged `step-27-done` and pushed to your fork.

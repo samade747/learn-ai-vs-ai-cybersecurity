@@ -1,10 +1,12 @@
 # Step 12: A Worker That Wakes
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 12` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 Sentinel stops being something you ask and becomes something that watches. Alerts arrive on a queue and wake it; a watch desk per company keeps its open cases and limits; a sweep every 15 minutes looks for what no single alert shows; and a Pi Durable harness runs each investigation so it survives a crash. You give it a recorded day of alerts, and it explains and files them as cases. You also choose its model.
 
 > 🏦 **Valmora's ask:** Farah's team goes home at six. She wants something that reads every alert all night, files what matters, and wakes a person only when it should.
 
-> 🎓 **In a class?** This step is part of **class 7 of 15** (with steps 11 and 13). Open the [class 7 workspace](../docs/classes/class-07.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+> 🎓 **In a class?** This step is part of **class 12 of 26** at the beginner pace, or **class 7 of 15** (with steps 11 and 13) at the faster pace. Open the [class 7 workspace](../docs/classes/class-07.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 > 🎯 **Exam map:** not on CCNA; SecAI+ 3 (AI-assisted security). PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 
@@ -51,44 +53,51 @@ An alert queue with a dead-letter queue, a consumer that files each alert once; 
 - [Step 11](../step-11-companies-people-and-records/README.md) finished and tagged `step-11-done`.
 - [ETHICS.md](../ETHICS.md) signed and [SCOPE.md](../SCOPE.md) filled in (Step 00).
 
-## Build it with Claude
+## Build it with your agent
 
-> 🧭 Work in your bootcamp's Claude project, one new thread per step: plan and ask in the chat, and use the **Code** tab on your fork's folder when commands must run ([how](../docs/working-with-claude.md)). You never type in a terminal: Claude runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask Claude why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
+> 🧭 **Your agent** is Claude Code or OpenCode, whichever you choose for this step ([how to work in each](../docs/working-with-your-agent.md)).
+>
+> - **Claude Code:** a new thread in Claude Desktop's **Code** tab, on your fork's folder.
+> - **OpenCode:** a new session on the top folder of your fork.
+>
+> Everything after that is the same. You never type in a terminal: your agent runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask your agent why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
+
+> 🤝 **Use Claude Code or [OpenCode](../docs/set-up-opencode.md) for this step.** The prompts, the evidence and the grading are the same. **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
 
 ### What good looks like
 
 The recorded day replays into Sentinel and every alert is filed or grouped exactly once, explained in plain words, in the right company; replaying it a second time files nothing new; and a run killed halfway resumes and finishes.
 
-### How Claude reaches the tools
+### How your agent reaches the tools
 
-| Tool | How Claude drives it |
+| Tool | How your agent drives it |
 | --- | --- |
 | Cloudflare Queues, Durable Objects, cron, Workflows | through Sentinel's code and the Cloudflare CLI |
 | Pi Durable | library, in Sentinel's TypeScript |
 
-Large outputs go to a file (XML or JSON) that Claude reads a part at a time, and every command uses its non-interactive flags ([how the agent drives each tool](../docs/how-the-agent-drives-tools.md)).
+Large outputs go to a file (XML or JSON) that your agent reads a part at a time, and every command uses its non-interactive flags ([how the agent drives each tool](../docs/how-the-agent-drives-tools.md)).
 
 ### The rails
 
 These are fixed. If a prompt's result breaks one, stop and reject it ([ETHICS.md](../ETHICS.md), [safety and scope](../docs/safety-and-scope.md)).
 
-- Attack only what `SCOPE.md` lists: your own Valmora lab, your own Workers on bootcamp-only accounts. The scope-guard hook and the sealed lab network enforce it; never work around either.
+- Attack only what `SCOPE.md` lists: your own Valmora lab, your own Workers on bootcamp-only accounts. The sealed lab network enforces it in every agent, and the scope-guard hook too in Claude Code. In OpenCode, you read every target before you approve it. Never work around any of them.
 - Attack tools run only inside the Kali container (`docker exec`), never on your laptop.
-- You approve every command and ask Claude to explain any you can't explain yourself. In a Raider drill, approving the written drill plan approves its commands.
+- You approve every command and ask your agent to explain any you can't explain yourself. In a Raider drill, approving the written drill plan approves its commands.
 - Synthetic data only. No real people, accounts, lures or traffic leave the lab.
-- Claude never commits or pushes; you do, in GitHub Desktop.
+- Your agent never commits or pushes; you do, in GitHub Desktop.
 - Every queue message carries the company, user and request id, and the consumer re-checks it before touching data.
 - No action that changes a system yet: Sentinel only reads, explains and files.
 
 ### Instructions
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 12 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-12-a-worker-that-wakes/README.md first. Start step-12-a-worker-that-wakes/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: Which model runs Sentinel, and what may it do without a person?** Choose the model (Claude by default; a free or local one if you can show it holds up) and write what Sentinel may do alone in this step. The sharp question: what does your choice cost per thousand alerts? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../docs/design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: Which model runs Sentinel, and what may it do without a person?** Choose the model (Claude by default; a free or local one if you can show it holds up) and write what Sentinel may do alone in this step. The sharp question: what does your choice cost per thousand alerts? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../docs/design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 12 in the Decisions table of step-12-a-worker-that-wakes/NOTES.md. The question is: Which model runs Sentinel, and what may it do without a person? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -124,19 +133,25 @@ Add a cron trigger every 15 minutes that, per company, groups alerts from the sa
 Replay sentinel/test/samples/recorded-day.jsonl (500 synthetic alerts for Valmora and 50 for Northwind Test) through ingest. Show me how many cases were filed, grouped and refused, and three explanations. Then replay the same day again and show that nothing new is filed. Then send 5,000 duplicates in a minute and show the queue, the dead-letter queue and the cost.
 ```
 
-**8. AI versus AI drill.** Sentinel explains a recorded day of alerts (milestone 2 has no attacker yet).
+**8. Go further (optional, not graded).** Build a worker that wakes, in Go. For learning only, never deployed: Sentinel itself stays in TypeScript. The Go Sentinel stops here; only the TypeScript one gets approvals and the night shift in step 31.
+
+```text
+Read docs/building-in-go.md first and follow its rules. Add a worker to the Go Sentinel: a fixed number of goroutines take alerts from a Neon table used as a queue, file each alert once even when it arrives twice, and give up after three failures into a dead-letter table. Add the 15-minute sweep with a ticker, and a small investigation loop with the official Anthropic Go SDK, with a limit on steps and a daily budget. Replay the recorded day, stop the process halfway and start it again, and show me that nothing was lost or filed twice. Then list what Queues, Durable Objects and Pi Durable did for us that we now had to write. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
+```
+
+**9. AI versus AI drill.** Sentinel explains a recorded day of alerts (milestone 2 has no attacker yet).
 
 ```text
 Compare Sentinel's explanations of the recorded day with the answer file in sentinel/test/samples/recorded-day-key.md. Score each case right, partly right or wrong, list every wrong one with why, and record the score and the model cost in NOTES.md.
 ```
 
-**9. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
+**10. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
 ```text
 Use the work-checker skill on step-12-a-worker-that-wakes. Then run every test and check this step's Testing targets name. List each item of the step's submission checklist with the evidence that meets it or what is missing. Don't fix anything yet, and don't commit or push.
 ```
 
-**10. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-12-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
+**11. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-12-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
 
 ### Evidence to commit
 
@@ -151,6 +166,14 @@ Use the work-checker skill on step-12-a-worker-that-wakes. Then run every test a
 - A killed run resumes and finishes.
 - The cross-tenant suite still passes with the queue and the watch desk.
 - The stack checkpoint: a case filed from a recorded alert, tools refuse an unsigned caller, cross-tenant suite passes.
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me what happens when the same alert arrives twice, and when the worker stops in the middle of a case. Then ask me what wakes Sentinel when nothing arrives. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 
@@ -282,7 +305,7 @@ Use the work-checker skill on step-12-a-worker-that-wakes. Then run every test a
 - [ ] **Recorded day:** replayed, scored against the key, cost recorded.
 - [ ] **Checkpoint:** the three stack-checkpoint proofs in `NOTES.md`.
 - [ ] **Tenant isolation:** Sentinel's cross-tenant suite passes; nothing of Valmora's is visible to the test company, and nothing of theirs to Valmora.
-- [ ] **Rails:** nothing in this step aimed outside `SCOPE.md`, no real data, and the scope-guard log shows no block you ignored or worked around.
+- [ ] **Rails:** nothing in this step aimed outside `SCOPE.md`, no real data, and no block ignored or worked around. `NOTES.md` lists what was stopped: the scope guard's blocks (Claude Code), and the commands you refused or your settings denied (OpenCode), or "none".
 - [ ] **Decisions:** this step's design call in the Decisions table, marked **Me**, committed before the work that builds it.
 - [ ] **Reflection:** three lines in `NOTES.md`: what I learned, what was hard and how I got past it, and what I will learn next on my own ([how](../docs/take-charge-of-your-own-learning.md)).
 - [ ] Tagged `step-12-done` and pushed to your fork.

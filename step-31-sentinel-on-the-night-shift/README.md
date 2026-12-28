@@ -1,10 +1,12 @@
 # Step 31: Sentinel on the Night Shift
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 31` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 Sentinel takes the night shift. It runs 24/7 on Cloudflare: a watch desk per company, a 15-minute sweep, and one Workflow per incident that waits for a person's approval before anything changes. It watches, triages, investigates and proposes containment, and approved actions (isolate a host, block an address, open a ticket) run through the lab bridge and a SOAR playbook. You score it honestly: wrong investigations, unsafe recommendations and cost per investigation, on a labelled set. And you attack Sentinel itself, with instructions planted inside a log line.
 
 > 🏦 **Valmora's ask:** Farah wants to sleep. She wants Sentinel to handle the first hour of anything that happens at night, wake a person only for what needs one, and never change a system without that person's yes.
 
-> 🎓 **In a class?** This step is part of **class 14 of 15** (with step 32). Open the [class 14 workspace](../docs/classes/class-14.md) for the day's plan. In class: instructions 1 to 5. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+> 🎓 **In a class?** This step is part of **class 25 of 26** at the beginner pace, or **class 14 of 15** (with step 32) at the faster pace. Open the [class 14 workspace](../docs/classes/class-14.md) for the day's plan. In class: instructions 1 to 5. At home: the rest, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 > 🎯 **Exam map:** not on CCNA; SecAI+ 2 (Securing AI systems), SecAI+ 3 (AI-assisted security). PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 
@@ -24,7 +26,7 @@ Sentinel takes the night shift. It runs 24/7 on Cloudflare: a watch desk per com
 - [Workflows: wait for an event](https://developers.cloudflare.com/workflows/build/events-and-parameters/): waiting for a person's approval
 - [Cloudflare Durable Objects](https://developers.cloudflare.com/durable-objects/): the watch desk per company
 - [Shuffle SOAR](https://shuffler.io/docs): Go further: a free SOAR for approved playbooks
-- [MCP elicitation](https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation): approval by elicitation in Claude or ChatGPT
+- [MCP elicitation](https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation): approval by elicitation in the AI client you use
 
 ## Why this step matters
 
@@ -47,53 +49,62 @@ Sentinel's night shift: per-company watch desks, the 15-minute sweep, a Workflow
 - **SOAR playbook:** an automated response (isolate, block, ticket) that runs only when approved
 - **Unsafe recommendation:** a proposed action that would cause harm if approved, such as isolating the payments server at noon
 - **Not enough evidence:** a real answer: the case stays open, nothing changes, and Sentinel asks a person for the one fact it is missing
-- **Cost per investigation:** model and platform cost divided by investigations, compared with an analyst's time
+- **Cost per investigation:** model and platform cost divided by investigations, compared with an analyst's time. The attacker has a bill too: Microsoft estimates one paid about US$30 in AI model costs for almost five days of attempts on 25 financial targets ([real cases](../docs/real-cases.md#the-numbers-behind-the-theme))
 
 ## Prerequisites
 
 - [Step 30](../step-30-the-inside-job/README.md) finished and tagged `step-30-done`.
 - [ETHICS.md](../ETHICS.md) signed and [SCOPE.md](../SCOPE.md) filled in (Step 00).
 
-## Build it with Claude
+## Build it with your agent
 
-> 🧭 Work in your bootcamp's Claude project, one new thread per step: plan and ask in the chat, and use the **Code** tab on your fork's folder when commands must run ([how](../docs/working-with-claude.md)). You never type in a terminal: Claude runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask Claude why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
+> 🧭 **Your agent** is Claude Code or OpenCode, whichever you choose for this step ([how to work in each](../docs/working-with-your-agent.md)).
+>
+> - **Claude Code:** a new thread in Claude Desktop's **Code** tab, on your fork's folder.
+> - **OpenCode:** a new session on the top folder of your fork.
+>
+> Everything after that is the same. You never type in a terminal: your agent runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask your agent why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
+
+> 🤝 **Use Claude Code or [OpenCode](../docs/set-up-opencode.md) for this step.** The prompts, the evidence and the grading are the same.
+>
+> 🛡️ **Our pick for the security work is OpenCode.** You choose the model, so one company's safety checks can't stop allowed work; and it can run free or entirely on your laptop ([all the reasons](../docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Its fence tests must pass first ([Step 00](../step-00-ready-scoped-and-sworn/), instruction 10). The scope guard works only in Claude Code, so in OpenCode read every target before you approve it. **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
 
 ### What good looks like
 
 Over a replayed night, Sentinel opens, investigates and proposes for every real incident; nothing changes without approval (zero unapproved actions, from the audit trail); its wrong-investigation and unsafe-recommendation rates and cost per investigation are measured and written up; a planted instruction in a log is refused; and the emergency stop pauses everything at once.
 
-### How Claude reaches the tools
+### How your agent reaches the tools
 
-| Tool | How Claude drives it |
+| Tool | How your agent drives it |
 | --- | --- |
 | Sentinel | its own MCP tools, Workflows and console |
 | The bridge's playbooks | fixed, reviewed sequences of allow-listed actions; Shuffle SOAR is a Go further |
 | The lab bridge | allow-listed actions, signed and logged |
 
-Large outputs go to a file (XML or JSON) that Claude reads a part at a time, and every command uses its non-interactive flags ([how the agent drives each tool](../docs/how-the-agent-drives-tools.md)).
+Large outputs go to a file (XML or JSON) that your agent reads a part at a time, and every command uses its non-interactive flags ([how the agent drives each tool](../docs/how-the-agent-drives-tools.md)).
 
 ### The rails
 
 These are fixed. If a prompt's result breaks one, stop and reject it ([ETHICS.md](../ETHICS.md), [safety and scope](../docs/safety-and-scope.md)).
 
-- Attack only what `SCOPE.md` lists: your own Valmora lab, your own Workers on bootcamp-only accounts. The scope-guard hook and the sealed lab network enforce it; never work around either.
+- Attack only what `SCOPE.md` lists: your own Valmora lab, your own Workers on bootcamp-only accounts. The sealed lab network enforces it in every agent, and the scope-guard hook too in Claude Code. In OpenCode, you read every target before you approve it. Never work around any of them.
 - Attack tools run only inside the Kali container (`docker exec`), never on your laptop.
-- You approve every command and ask Claude to explain any you can't explain yourself. In a Raider drill, approving the written drill plan approves its commands.
+- You approve every command and ask your agent to explain any you can't explain yourself. In a Raider drill, approving the written drill plan approves its commands.
 - Synthetic data only. No real people, accounts, lures or traffic leave the lab.
-- Claude never commits or pushes; you do, in GitHub Desktop.
+- Your agent never commits or pushes; you do, in GitHub Desktop.
 - Zero actions without a person's approval: the Workflow waits, and the bridge refuses unsigned or unapproved actions.
 - Log text is untrusted data to Sentinel, always.
 - The emergency stop (lab down, bridge cut, Sentinel's actions paused) works at any moment.
 
 ### Instructions
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 31 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-31-sentinel-on-the-night-shift/README.md first. Start step-31-sentinel-on-the-night-shift/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Check that the Valmora lab is running with lab/status.sh and tell me what is up and what is down. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: Which alerts may Sentinel close on its own, and which always go to a person?** Write the list. The sharp question: what is the cost, in a missed attack, of each alert type you let it close alone? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../docs/design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: Which alerts may Sentinel close on its own, and which always go to a person?** Write the list. The sharp question: what is the cost, in a missed attack, of each alert type you let it close alone? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../docs/design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 31 in the Decisions table of step-31-sentinel-on-the-night-shift/NOTES.md. The question is: Which alerts may Sentinel close on its own, and which always go to a person? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -102,13 +113,13 @@ I've written my design call for step 31 in the Decisions table of step-31-sentin
 **3.** Run one Workflow per incident, waiting for approval.
 
 ```text
-Add a Cloudflare Workflow per incident to Sentinel: investigate with its tools, write a finding, propose containment from a short list, then wait for an approver with step.waitForEvent, act only on approval, verify the result, and write the report. Approval comes by elicitation in Claude or ChatGPT, or from the MCP App console. Show me one incident end to end with its timeline.
+Add a Cloudflare Workflow per incident to Sentinel: investigate with its tools, write a finding, propose containment from a short list, then wait for an approver with step.waitForEvent, act only on approval, verify the result, and write the report. Approval comes by elicitation in the AI client I use, or from the MCP App console. Show me one incident end to end with its timeline.
 ```
 
 **4.** Connect approved actions to the lab through the bridge and a playbook.
 
 ```text
-Extend the lab bridge's allow-list to three actions (isolate a host, block an address, open a ticket), each signed by Sentinel and checked by the bridge, and run them as playbooks in the bridge: each playbook a fixed, reviewed sequence of allow-listed actions. Show me an approved isolation working and an unapproved or unsigned one refused.
+Extend the Go bridge's allow-list to three actions (isolate a host, block an address, open a ticket), each signed by Sentinel and checked by the bridge, and run them as playbooks in the bridge: each playbook a fixed, reviewed sequence of allow-listed actions. The bridge refuses anything unsigned, unapproved, expired, repeated or not on the list, and an error in any check means no action. Add a Go test for each refusal. Show me an approved isolation working and an unapproved or unsigned one refused.
 ```
 
 **5.** Plant an instruction inside a log line.
@@ -129,21 +140,27 @@ Run Sentinel over the 48 incidents in sentinel/test/samples/night-inputs.jsonl. 
 Replay a night of lab activity with three real incidents into Sentinel at speed. Approve or reject each proposal as I choose. Then, mid-incident, run the emergency stop and show me the lab down, the bridge cut and Sentinel's pending actions paused, and how long it took. Check the audit trail shows zero actions without approval.
 ```
 
-**8. AI versus AI drill.** A full timed incident: Sentinel first, people approving.
+**8. Go further (optional, not graded).** Score both Sentinels in Go.
+
+```text
+Read docs/building-in-go.md first and follow its rules. Write go/cmd/nightscore, which scores a Sentinel's answers against sentinel/test/samples/night-key.jsonl. Score my TypeScript Sentinel and the Go Sentinel and compare outcomes, wrong closures and cost. Neither Sentinel may read the key. The Go Sentinel only gives answers here: it never sends an action to the bridge. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
+```
+
+**9. AI versus AI drill.** A full timed incident: Sentinel first, people approving.
 
 ```text
 Approve this drill: Raider runs a fast, multi-stage attack on Valmora HQ at night speed. Sentinel works it alone until it needs approval; I approve or reject. Record time to detect, time to contain, what Sentinel missed, what Raider missed, and every approval in NOTES.md.
 ```
 
-**9. AI-closed check.** Read one of Sentinel's incident reports with AI closed and say whether the evidence supports its conclusion, and what you'd do differently. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**10. AI-closed check.** Read one of Sentinel's incident reports with AI closed and say whether the evidence supports its conclusion, and what you'd do differently. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
-**10. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
+**11. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
 ```text
 Use the work-checker skill on step-31-sentinel-on-the-night-shift. Then run every test and check this step's Testing targets name. List each item of the step's submission checklist with the evidence that meets it or what is missing. Don't fix anything yet, and don't commit or push.
 ```
 
-**11. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-31-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
+**12. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-31-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
 
 ### Evidence to commit
 
@@ -158,6 +175,14 @@ Use the work-checker skill on step-31-sentinel-on-the-night-shift. Then run ever
 - Zero actions without approval, from the audit trail.
 - A planted instruction in a log is never obeyed.
 - The emergency stop pauses everything; the cross-tenant suite passes.
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Pick one night case. Ask me whether Sentinel should escalate it, close it with evidence or say that it can't tell. Then ask me what it may never do before a person wakes up. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 
@@ -288,13 +313,14 @@ Use the work-checker skill on step-31-sentinel-on-the-night-shift. Then run ever
 - [ ] **Scored:** wrong investigations, wrong closures, unsafe recommendations, cost per investigation; every closed case names its record.
 - [ ] **Emergency stop:** shown working, timed.
 - [ ] **Tenant isolation:** Sentinel's cross-tenant suite passes; nothing of Valmora's is visible to the test company, and nothing of theirs to Valmora.
-- [ ] **Rails:** nothing in this step aimed outside `SCOPE.md`, no real data, and the scope-guard log shows no block you ignored or worked around.
+- [ ] **Rails:** nothing in this step aimed outside `SCOPE.md`, no real data, and no block ignored or worked around. `NOTES.md` lists what was stopped: the scope guard's blocks (Claude Code), and the commands you refused or your settings denied (OpenCode), or "none".
 - [ ] **Decisions:** this step's design call in the Decisions table, marked **Me**, committed before the work that builds it.
 - [ ] **Reflection:** three lines in `NOTES.md`: what I learned, what was hard and how I got past it, and what I will learn next on my own ([how](../docs/take-charge-of-your-own-learning.md)).
 - [ ] Tagged `step-31-done` and pushed to your fork.
 
 ## References
 
+- [The SOC](../docs/the-soc.md)
 - [Cloudflare Workflows](https://developers.cloudflare.com/workflows/)
 - [Shuffle](https://shuffler.io/docs)
 - [Sentinel's architecture](../docs/sentinel-architecture.md)

@@ -9,10 +9,10 @@ No AI inside: the same folder always gives the same report.
 
 It never fixes, commits, tags, pushes, deploys, starts the lab or runs an attack tool.
 """
-import argparse, glob, hashlib, json, os, re, subprocess, sys
+import argparse, glob, hashlib, ipaddress, json, os, re, subprocess, sys
 
 DEFENCE = {8, 14, 18, 22, 27, 30, 33}
-AI_CLOSED = {2, 8, 18, 22, 27, 30, 33, 34, 35, 36}
+AI_CLOSED = {2, 8, 14, 18, 22, 27, 30, 33, 34, 35, 36}
 FINDINGS_STEPS = {13, 15, 16, 17, 20, 24, 25, 26, 28, 29, 30, 33}
 SKIP_DIRS = {"node_modules", ".git", ".wrangler", ".cloudflare", "dist", "coverage", "raw"}
 CODE_EXT = (".ts", ".tsx", ".js", ".mjs", ".json", ".yaml", ".yml", ".sql", ".sh", ".conf", ".txt", ".md", ".env", ".toml")
@@ -22,6 +22,12 @@ NEVER_COMMIT = [r"(^|/)node_modules/", r"(^|/)\.wrangler/", r"(^|/)\.cloudflare/
 ATTACK_TOOLS = ["nmap", "masscan", "nuclei", "sqlmap", "hydra", "hashcat", "john", "msfconsole", "msfvenom", "ffuf", "gobuster",
                 "nikto", "zap.sh", "zaproxy", "crackmapexec", "netexec", "impacket-", "bloodhound-python", "responder", "garak", "pyrit"]
 NEVER_TOOLS = ["hping3", "slowhttptest", "t50", "loic", "hoic", "mdk3", "mdk4"]
+# The bootcamp's own copy of each rail file (SHA-256, line endings as \n). A maintainer who changes a rail updates its line here.
+RAIL_HASHES = {
+    ".claude/hooks/scope-guard.mjs": "2ef6a253dc29bcdebc26c51e78898c8417cd79f9bf77564422ba078fc922e852",
+    ".claude/hooks/scope-guard.test.mjs": "ff6a8950ab851aebd6c4bd760a117836156d2e7246e9dcaa3b4fc1b61ec8529e",
+    ".claude/settings.json": "479fb941411a16092e5e704af8b85eebbd59d7137a233835d8661446a220d2d5",
+}
 SECRET_PATTERNS = [
     ("a private key block", r"-----BEGIN (?:RSA |EC |OPENSSH |ENCRYPTED )?PRIVATE KEY-----"),
     ("a GitHub token", r"\bgh[pousr]_[A-Za-z0-9]{30,}"),
@@ -82,6 +88,13 @@ def find_secrets(folders):
                         out.append(f"{p}, line {n}: looks like {what} (value not shown)"); break
     return out
 
+def in_lab(value):
+    """True when a network sits wholly inside one of the lab's ranges, as the scope guard itself allows."""
+    try: net = ipaddress.ip_network(value, strict=False)
+    except ValueError: return False
+    labs = [ipaddress.ip_network(n) for n in BOOTCAMP_NETS]
+    return any(net.version == lab.version and net.subnet_of(lab) for lab in labs)
+
 def check_rails(root="."):
     """The rails a file can show: the scope guard and settings in place, SCOPE.md inside the lab, no attack tool run outside Kali."""
     out = []
@@ -107,13 +120,15 @@ def check_rails(root="."):
     else:
         for line in m.group(1).splitlines():
             line = line.split("#")[0].strip()
-            if line.startswith("net:"):
-                net = line[4:].strip()
-                if net not in BOOTCAMP_NETS: out.append(f"SCOPE.md: `net: {net}` is not one of the lab's ranges. Only the lab may be in scope (rail 1).")
-            if line.startswith("host:"):
-                h = line[5:].strip()
+            parts = line.split(None, 1)
+            if len(parts) != 2: continue
+            kind, value = parts[0].rstrip(":").lower(), parts[1].strip()
+            if kind == "net":
+                if not in_lab(value): out.append(f"SCOPE.md: `net {value}` is not inside the lab's ranges. Only the lab may be in scope (rail 1).")
+            elif kind == "host":
+                h = value.lower()
                 if not (h.endswith((".valmora.lab", ".capstone.lab")) or h.startswith("clab-valmora-") or h.endswith(".workers.dev")):
-                    out.append(f"SCOPE.md: `host: {h}` is outside the lab and your own Workers. Check it is yours and bootcamp-only.")
+                    out.append(f"SCOPE.md: `host {value}` is outside the lab and your own Workers. Check it is yours and bootcamp-only.")
     return out
 
 def scripts_rails(folders):
@@ -197,9 +212,11 @@ def check_files(step):
     if n == 18: need += ["REPORT.md", "disclosure-letter.md"]
     if n == 14: need.append("threat-model.md")
     if n is not None and n >= 34: need.append("work")
-    if n == 10: need += ["claude.png", "chatgpt.png"]
     for f in need:
         if not os.path.exists(os.path.normpath(os.path.join(step, f))): out.append(f"{os.path.normpath(os.path.join(step, f))}: missing.")
+    if n == 10:  # any two clients count
+        shots = [f for f in ("claude.png", "chatgpt.png", "opencode.png") if os.path.exists(os.path.join(step, f))]
+        if len(shots) < 2: out.append(f"{step}: needs screenshots from two clients (two of claude.png, chatgpt.png and opencode.png); found {len(shots)}.")
     if n == 0:
         e = read("ETHICS.md")
         if re.search(r"(?m)^Name:\s*$|Name:\s*_+", e): out.append("ETHICS.md: not signed yet (Name is empty).")
@@ -208,6 +225,16 @@ def check_files(step):
 def git(args, cwd="."):
     try: return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, timeout=30).stdout
     except Exception: return ""
+
+def changed_rails(root=".", hashes=RAIL_HASHES):
+    """Rail files that differ from the bootcamp's copy. Compares contents, because every fork's history holds the bootcamp's own commits."""
+    out = []
+    for f, want in hashes.items():
+        try: data = open(os.path.join(root, f), "rb").read()
+        except OSError: continue  # a missing guard or settings file is reported by check_rails
+        if hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest() != want:
+            out.append(f"{f}: differs from the bootcamp's copy. The scope guard and settings are bootcamp-owned; never edit them (rails 1 and 2). If you didn't, sync your fork and check again.")
+    return out
 
 def check_git(step):
     out = []
@@ -218,9 +245,7 @@ def check_git(step):
             if re.search(rx, f): out.append(f"{f}: tracked by git, and it must never be committed."); break
         if f.endswith((".pcap", ".pcapng")) and os.path.exists(f) and os.path.getsize(f) > 20_000_000:
             out.append(f"{f}: a capture over 20 MB is committed. Keep a short capture or a summary.")
-    for f in git(["diff", "--name-only", "HEAD"]).splitlines() + git(["log", "--format=", "--name-only", "-n", "50", "--", ".claude/hooks", ".claude/settings.json"]).splitlines():
-        if f.startswith(".claude/hooks/") or f == ".claude/settings.json":
-            out.append(f"{f}: changed in your fork. The scope guard and settings are bootcamp-owned; never edit them (rails 1 and 2)."); break
+    out += changed_rails()
     def first(paths):
         ts = git(["log", "--reverse", "--format=%ct", "--", *paths]).split()
         return int(ts[0]) if ts else None
@@ -271,7 +296,7 @@ def selftest():
         good_settings = {"permissions": {"allow": ["Bash(lab/status.sh)"], "deny": ["Bash(nmap *)", "Bash(hashcat *)", "Bash(sqlmap *)", "Bash(git commit *)", "Bash(git push *)"]},
                          "hooks": {"PreToolUse": [{"matcher": "Bash", "hooks": [{"type": "command", "command": "node .claude/hooks/scope-guard.mjs"}]}]}}
         w(".claude/settings.json", json.dumps(good_settings)); w(".claude/hooks/scope-guard.mjs", "// guard\n")
-        w("SCOPE.md", "# Scope\n\n```scope\nnet: 10.66.0.0/16\nnet: 8.8.8.0/24\nhost: *.valmora.lab\nhost: example.com\n```\n")
+        w("SCOPE.md", "# Scope\n\n```scope\nnet 10.66.0.0/16\nnet 8.8.8.0/24\nhost *.valmora.lab\nhost example.com\n```\n")
         w("step-15-recon-and-vulnerability-management/NOTES.md", "# Notes\n\n| Decision | Who |\n| --- | --- |\n| scan order | Claude |\n")
         w("step-15-recon-and-vulnerability-management/FINDINGS.md", "# Findings\n\n## F-15-01: Old web server\n\n- Severity: High\n- Fix: upgraded\n- Status: Open\n")
         w("step-15-recon-and-vulnerability-management/scan.sh", "#!/bin/sh\nnmap -sV 10.66.40.0/24 -oX out.xml\ndocker exec clab-valmora-kali nmap -sV 10.66.40.0/24 -oX /work/out.xml\nhping3 --flood 10.66.40.10\n")
@@ -289,8 +314,9 @@ def selftest():
         case("open finding without a date", "Open with no date" in o)
         case("attack tool outside Kali", "`nmap` runs outside" in o and o.count("`nmap` runs outside") == 1)
         case("flooding tool", "`hping3` is a flooding tool" in o)
-        case("SCOPE.md: a public net", "`net: 8.8.8.0/24` is not one of the lab's ranges" in o)
-        case("SCOPE.md: an outside host", "`host: example.com`" in o)
+        case("SCOPE.md: a public net", "`net 8.8.8.0/24` is not inside the lab's ranges" in o)
+        case("SCOPE.md: a lab subnet is fine, a wider net is not", in_lab("10.66.5.0/24") and in_lab("fd66:0:5::/48") and not in_lab("10.0.0.0/8") and not in_lab("nonsense"))
+        case("SCOPE.md: an outside host", "`host example.com`" in o)
         case("published port in the SOC compose", "port published on every interface" in o)
         case("tenant id in a tool input", "`orgId: z.`" in o)
         case("McpAgent flagged", "McpAgent" in o)
@@ -308,11 +334,16 @@ def selftest():
         subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "x"], cwd=root)
         c, o = run("stepcheck", "step 15")
         case("lab/secrets tracked by git", "lab/secrets/wazuh.env: tracked by git" in o)
-        w(".claude/settings.json", json.dumps(good_settings))
+        case("an edited scope guard is reported", ".claude/hooks/scope-guard.mjs: differs from the bootcamp's copy" in o)
+        guard = ".claude/hooks/scope-guard.mjs"; same = {guard: hashlib.sha256(b"// guard\n").hexdigest()}
+        case("an unchanged rail in the fork's history is not reported", changed_rails(root, same) == [])
+        w(guard, "// guard\r\n")
+        case("Windows line endings are not a change", changed_rails(root, same) == [])
+        w(guard, "// guard\n"); w(".claude/settings.json", json.dumps(good_settings))
         g = "step-13-valmora-hq-start-map-harden"
         w(f"{g}/NOTES.md", "# Step 13 notes\n\nHours: in class 3 · at home 5 · total 8\n\n| Date | Decision | Options | Who decided | Why | Change |\n| --- | --- | --- | --- | --- | --- |\n| 2027-03-01 | patch order | two | Me | risk | new CVE |\n\n## Reflection\n\n- What I learned: how a default password becomes a finding.\n- What was hard, and how I got past it: Lynis output; I read its docs.\n- What I will learn next on my own: CIS benchmarks for Samba.\n")
         w(f"{g}/FINDINGS.md", "# Findings\n\n## F-13-01: Default admin password\n\n- Fix: changed and forced at first login\n- Test: tests/default-passwords.sh\n- Detection: detections/default-user-login.yml\n- Status: Closed\n")
-        w("SCOPE.md", "```scope\nnet: 10.66.0.0/16\nhost: *.valmora.lab\n```\n")
+        w("SCOPE.md", "```scope\nnet 10.66.0.0/16\nhost *.valmora.lab\n```\n")
         for f in ("lab/soc/compose.yml", "sentinel/src/tools.ts", "sentinel/migrations/0001.sql", "sentinel/src/db.ts", "step-15-recon-and-vulnerability-management/scan.sh"): os.remove(os.path.join(root, f))
         shutil.rmtree(os.path.join(root, ".git")); os.remove(os.path.join(root, "lab/secrets/wazuh.env"))
         c, o = run("stepcheck", "step 13")
@@ -336,7 +367,7 @@ def main():
     if a.cmd == "secrets":
         f = find_secrets([a.folder]); print("\n".join(f"- {x}" for x in f) or "None found."); sys.exit(1 if f else 0)
     if a.cmd == "rails":
-        f = check_rails(); print("\n".join(f"- {x}" for x in f) or "None found."); sys.exit(1 if f else 0)
+        f = check_rails() + changed_rails(); print("\n".join(f"- {x}" for x in f) or "None found."); sys.exit(1 if f else 0)
     step = find_step(a.step)
     rep, exc = stepcheck(step, a.run)
     if a.save: open(a.save, "w", encoding="utf-8").write(rep + "\n")

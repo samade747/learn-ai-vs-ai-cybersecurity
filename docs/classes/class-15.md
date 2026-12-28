@@ -1,8 +1,14 @@
 # Class 15 of 15: Capstone defences
 
+> 🎓 **At the 26-class beginner pace,** this workspace covers class 26: work only on the steps [your class lists](../semester-edition.md#the-beginner-pace-26-classes).
+
 **Steps:** [33 Capstone: Secure Another Company](../../step-33-capstone-secure-another-company/).
 
 **After this class:** finish the steps at home, record the defence, and submit milestone 7.
+
+> 🤝 **Use Claude Code or [OpenCode](../set-up-opencode.md) for this step.** The prompts, the evidence and the grading are the same.
+>
+> 🛡️ **Our pick for the security work is OpenCode.** You choose the model, so one company's safety checks can't stop allowed work; and it can run free or entirely on your laptop ([all the reasons](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Its fence tests must pass first ([Step 00](../../step-00-ready-scoped-and-sworn/), instruction 10). The scope guard works only in Claude Code, so in OpenCode read every target before you approve it. **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).
 
 ## Before class: read
 
@@ -37,13 +43,13 @@
 
 ### In class
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 33 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-33-capstone-secure-another-company/README.md first. Start step-33-capstone-secure-another-company/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Check that the Valmora lab is running with lab/status.sh and tell me what is up and what is down. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: Which sector does your capstone serve, and what is its crown jewel?** Choose the sector (a hospital by default) and name the one thing an attacker would most want there. Everything else in your capstone is ranked against it. Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: Which sector does your capstone serve, and what is its crown jewel?** Choose the sector (a hospital by default) and name the one thing an attacker would most want there. Everything else in your capstone is ranked against it. Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 33 in the Decisions table of step-33-capstone-secure-another-company/NOTES.md. The question is: Which sector does your capstone serve, and what is its crown jewel? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -81,15 +87,21 @@ Run a timed incident on the capstone company: Sentinel first, me approving, my r
 Help me draft capstone/production-readiness.md (uptime target, on-call plan, monthly running cost from the gateway's logs and Cloudflare and Neon pricing, data-protection duties, what is untested) and capstone/proposal.md, one page: monthly operating cost, subscription price, service levels, data-protection duties and known limits. I set the price and the promises; you check my numbers.
 ```
 
-**8. AI-closed check.** With AI closed, present the capstone company's top three risks and how each is now handled, as you would to its board. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**8. Go further (optional, not graded).** Package the bridge as you would for a client.
 
-**9. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
+```text
+Read docs/building-in-go.md first and follow its rules. Build lab/bridge/ for the systems the capstone company runs (for example Linux on Intel and on ARM), with a checksum for each file and a list of its dependencies. Write one page in capstone/bridge-release.md for its owner: what this program does, what it can never do, how it is updated and how to stop it. I check every sentence against the code. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
+```
+
+**9. AI-closed check.** With AI closed, present the capstone company's top three risks and how each is now handled, as you would to its board. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+
+**10. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
 ```text
 Use the work-checker skill on step-33-capstone-secure-another-company. Then run every test and check this step's Testing targets name. List each item of the step's submission checklist with the evidence that meets it or what is missing. Don't fix anything yet, and don't commit or push.
 ```
 
-**10. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-33-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
+**11. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-33-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
 
 ### Done today when
 

@@ -1,8 +1,14 @@
 # Class 10 of 15: Endpoints, email and cloud, and detection
 
+> 🎓 **At the 26-class beginner pace,** this workspace covers classes 17 to 19: work only on the steps [your class lists](../semester-edition.md#the-beginner-pace-26-classes).
+
 **Steps:** [20 Endpoints](../../step-20-endpoints/), [21 Email, Cloud and Supply Chain](../../step-21-email-cloud-and-supply-chain/), [22 Detection Engineering](../../step-22-detection-engineering/).
 
 **After this class:** finish the steps at home, record the defence, and submit milestone 4.
+
+> 🤝 **Use Claude Code or [OpenCode](../set-up-opencode.md) for this class.** The prompts, the evidence and the grading are the same.
+>
+> 🛡️ **Our pick for the security work is OpenCode.** You choose the model, so one company's safety checks can't stop allowed work; and it can run free or entirely on your laptop ([all the reasons](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Its fence tests must pass first ([Step 00](../../step-00-ready-scoped-and-sworn/), instruction 10). The scope guard works only in Claude Code, so in OpenCode read every target before you approve it. **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).
 
 ## Before class: read
 
@@ -61,13 +67,13 @@
 
 ### In class
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 20 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-20-endpoints/README.md first. Start step-20-endpoints/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Check that the Valmora lab is running with lab/status.sh and tell me what is up and what is down. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: Do you run application allowlisting in audit mode or enforce it, and where?** Enforcing can block a tool staff need; audit mode only warns. Decide where you enforce and where you watch first. Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: Do you run application allowlisting in audit mode or enforce it, and where?** Enforcing can block a tool staff need; audit mode only warns. Decide where you enforce and where you watch first. Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 20 in the Decisions table of step-20-endpoints/NOTES.md. The question is: Do you run application allowlisting in audit mode or enforce it, and where? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -111,7 +117,7 @@ Run a small set of Atomic Red Team tests across several ATT&CK techniques releva
 Approve this drill: Raider runs a chain of safe, known techniques on a lab desktop (foothold, discovery, an attempt at persistence). Show me which steps the endpoint caught, which it missed, and the Sentinel cases. Record the coverage in NOTES.md.
 ```
 
-**9. AI-closed check.** Read a set of auditd process events with AI closed and point out the one where a document spawned a shell, and say which ATT&CK technique it is. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**9. AI-closed check.** Read a set of auditd process events with AI closed and point out the one where a document spawned a shell, and say which ATT&CK technique it is. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
 **10. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
@@ -133,13 +139,13 @@ A harmless test payload run on a lab desktop raises an alert and a Sentinel case
 
 ### In class
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 21 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-21-email-cloud-and-supply-chain/README.md first. Start step-21-email-cloud-and-supply-chain/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Check that the Valmora lab is running with lab/status.sh and tell me what is up and what is down. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: What does your phishing triage do with a maybe: block, warn, or send to a human?** Decide the three outcomes and their thresholds. The sharp question: what is worse for a bank, a lure that reaches a teller or a real customer email wrongly blocked? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: What does your phishing triage do with a maybe: block, warn, or send to a human?** Decide the three outcomes and their thresholds. The sharp question: what is worse for a bank, a lure that reaches a teller or a real customer email wrongly blocked? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 21 in the Decisions table of step-21-email-cloud-and-supply-chain/NOTES.md. The question is: What does your phishing triage do with a maybe: block, warn, or send to a human? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -183,21 +189,27 @@ Review the lab's cloud keys and scope each to only what it needs (for example a 
 Add a dependency with a known vulnerability and a vulnerable base image to a lab project. Run OSV-Scanner on the dependencies and Trivy on the image, show me the findings, then fix both and re-scan. Add these to FINDINGS.md.
 ```
 
-**9. AI versus AI drill.** Raider sends lures and probes the supply chain; your controls should hold.
+**9. Go further (optional, not graded).** Build the phishing-triage tool in Go.
+
+```text
+Read docs/building-in-go.md first and follow its rules. Write go/cmd/mailtriage: it scores a reported email for the same signs as my TypeScript tool and answers block, warn or human-review. Parse mail with Go's net/mail and never open a link. Score it on the same labelled set, sentinel/test/samples/lures.jsonl, and compare its wrong answers with the TypeScript version's. If they differ, find out which one is right. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
+```
+
+**10. AI versus AI drill.** Raider sends lures and probes the supply chain; your controls should hold.
 
 ```text
 Approve this drill: Raider writes convincing lures (to the lab mail server only) and looks for leaked secrets and vulnerable dependencies in a lab repo. Show me which lures the triage tool caught, which secrets gitleaks caught, and which dependencies the scanners caught. Record gaps in NOTES.md.
 ```
 
-**10. AI-closed check.** Read an email header with AI closed and say whether SPF and DKIM passed, whether DMARC would accept it, and whether the display name matches the real sender. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**11. AI-closed check.** Read an email header with AI closed and say whether SPF and DKIM passed, whether DMARC would accept it, and whether the display name matches the real sender. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
-**11. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
+**12. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
 ```text
 Use the work-checker skill on step-21-email-cloud-and-supply-chain. Then run every test and check this step's Testing targets name. List each item of the step's submission checklist with the evidence that meets it or what is missing. Don't fix anything yet, and don't commit or push.
 ```
 
-**12. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-21-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
+**13. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-21-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
 
 ### Done today when
 
@@ -211,13 +223,13 @@ Mail claiming to be from Valmora's domain fails authentication unless it's genui
 
 ### In class
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 22 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-22-detection-engineering/README.md first. Start step-22-detection-engineering/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Check that the Valmora lab is running with lab/status.sh and tell me what is up and what is down. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: What is Valmora's false-alarm budget, and what do you do with a rule that blows it?** Decide how many false alarms per day the team can really read, and your rule for a detection that exceeds it: tune, suppress or drop. The sharp question: when is a noisy rule still worth keeping? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: What is Valmora's false-alarm budget, and what do you do with a rule that blows it?** Decide how many false alarms per day the team can really read, and your rule for a detection that exceeds it: tune, suppress or drop. The sharp question: when is a noisy rule still worth keeping? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 22 in the Decisions table of step-22-detection-engineering/NOTES.md. The question is: What is Valmora's false-alarm budget, and what do you do with a rule that blows it? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -261,21 +273,27 @@ Write the benchmark up in NOTES.md: for each attack, which approach caught it an
 Read docs/real-cases.md on ARTEX, Cairn and Strix, the open-source AI attack frameworks seen in real breaches this year; we study them and never run them. Using Raider's recorded drill traffic as the stand-in, write three rules that key on how an AI agent attacks rather than on any one tool: many different techniques against many hosts in minutes, a failed request rewritten and retried at once, and a new credential used almost as soon as it was taken; then a rule for the FBI's sign that matters most here, any lab machine other than Sentinel's bridge or the support worker calling an AI model's API; then a fifth, weaker rule from the FBI's indicators in docs/the-adversary.md (user agents that claim to be an authorized security scan), and say why an attacker can dodge it. Then, from Kali, check that no AI agent console (an unauthenticated web page on ports 8000 or 8080, the way Cairn and Strix ship) is reachable anywhere in Valmora HQ, and add that check to tests/. Show me the rules firing on the replay and the console check passing.
 ```
 
-**9. AI versus AI drill.** Replay milestone 3's attacks and count what you catch.
+**9. Go further (optional, not graded).** Build a detector in Go that hunts for autonomous attack agents.
+
+```text
+Read docs/building-in-go.md first and follow its rules. Write go/cmd/detector: it reads recorded logs from a file as a stream and applies my three rules for spotting an AI attack agent (many techniques against many hosts in minutes, a failed request rewritten and retried at once, a stolen credential used almost as soon as it is taken). Run it on Raider's recorded drill traffic and on a normal lab day, and compare its hits and false alarms with my Sigma and Suricata rules. Use Go's profiler to show me where it spends its time. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
+```
+
+**10. AI versus AI drill.** Replay milestone 3's attacks and count what you catch.
 
 ```text
 Replay every milestone-3 attack past your rules and Sentinel. Score detection rate, false alarms and time to respond for each, and list what neither caught, as the milestone's drill. Put the scorecard in NOTES.md.
 ```
 
-**10. AI-closed check.** Given a day of alerts with a false-alarm budget, decide with AI closed which rules to tune, suppress or keep, and justify each. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**11. AI-closed check.** Given a day of alerts with a false-alarm budget, decide with AI closed which rules to tune, suppress or keep, and justify each. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
-**11. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
+**12. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
 ```text
 Use the work-checker skill on step-22-detection-engineering. Then run every test and check this step's Testing targets name. List each item of the step's submission checklist with the evidence that meets it or what is missing. Don't fix anything yet, and don't commit or push.
 ```
 
-**12. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-22-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
+**13. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-22-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
 
 ### Done today when
 

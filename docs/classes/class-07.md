@@ -1,6 +1,12 @@
 # Class 7 of 15: Companies and records, a worker that wakes, and the bank's lab started
 
+> 🎓 **At the 26-class beginner pace,** this workspace covers classes 12 to 13: work only on the steps [your class lists](../semester-edition.md#the-beginner-pace-26-classes).
+
 **Steps:** [11 Companies, People and Records](../../step-11-companies-people-and-records/), [12 A Worker That Wakes](../../step-12-a-worker-that-wakes/), [13 Valmora HQ: Start It, Map It, Harden It](../../step-13-valmora-hq-start-map-harden/).
+
+> 🤝 **Use Claude Code or [OpenCode](../set-up-opencode.md) for this class.** The prompts, the evidence and the grading are the same.
+>
+> 🛡️ **Our pick for the security work is OpenCode.** You choose the model, so one company's safety checks can't stop allowed work; and it can run free or entirely on your laptop ([all the reasons](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Its fence tests must pass first ([Step 00](../../step-00-ready-scoped-and-sworn/), instruction 10). The scope guard works only in Claude Code, so in OpenCode read every target before you approve it. **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).
 
 ## Before class: read
 
@@ -37,7 +43,7 @@
 **Official docs**
 
 - [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks): the hardening benchmarks you check against
-- [Lynis](https://cisofy.com/lynis/): a free audit tool Claude runs on each server
+- [Lynis](https://cisofy.com/lynis/): a free audit tool your agent runs on each server
 - [Samba as an Active Directory domain controller](https://wiki.samba.org/index.php/Setting_up_Samba_as_an_Active_Directory_Domain_Controller): the directory server in the lab
 - [Kali Linux in Docker](https://www.kali.org/docs/containers/official-kalilinux-docker-images/): the attacker machine
 - [containerlab documentation](https://containerlab.dev/): the lab's topology file
@@ -62,13 +68,13 @@
 
 ### In class
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 11 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-11-companies-people-and-records/README.md first. Start step-11-companies-people-and-records/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: What may each role do with a case?** Write a table: read, comment, propose an action, approve an action, close, change policy. Fill it for analyst, approver and CISO. The sharp question: can a CISO approve their own proposal? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: What may each role do with a case?** Write a table: read, comment, propose an action, approve an action, close, change policy. Fill it for analyst, approver and CISO. The sharp question: can a CISO approve their own proposal? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 11 in the Decisions table of step-11-companies-people-and-records/NOTES.md. The question is: What may each role do with a case? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -106,13 +112,19 @@ Create two companies, Valmora and Northwind Test, with one analyst, one approver
 Add tests that an analyst can't approve, an approver can't change policy, and every tool call, allowed or refused, writes one audit row with who, what, when and the result. Show me that the Worker's role can't update or delete an audit row.
 ```
 
-**8. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
+**8. Go further (optional, not graded).** Keep companies apart in Go. For learning only, never deployed: Sentinel itself stays in TypeScript.
+
+```text
+Read docs/building-in-go.md first and follow its rules. Connect the Go Sentinel to a separate Neon branch called sentinel-go with the pgx library, using the same tables, the same forced row-level security and a role that can't bypass it. Write one Go function that opens a transaction and sets app.tenant_id, and make it the only way to reach the database. The company comes from a token issued by the TypeScript Sentinel's sign-in and verified in Go; don't write a second sign-in. Repeat my cross-tenant tests against it and show me every one refused. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
+```
+
+**9. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
 ```text
 Use the work-checker skill on step-11-companies-people-and-records. Then run every test and check this step's Testing targets name. List each item of the step's submission checklist with the evidence that meets it or what is missing. Don't fix anything yet, and don't commit or push.
 ```
 
-**9. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-11-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
+**10. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-11-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
 
 ### Done today when
 
@@ -126,13 +138,13 @@ An analyst at the test company, using every Sentinel tool, can't see, count or g
 
 ### In class
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 12 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-12-a-worker-that-wakes/README.md first. Start step-12-a-worker-that-wakes/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: Which model runs Sentinel, and what may it do without a person?** Choose the model (Claude by default; a free or local one if you can show it holds up) and write what Sentinel may do alone in this step. The sharp question: what does your choice cost per thousand alerts? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: Which model runs Sentinel, and what may it do without a person?** Choose the model (Claude by default; a free or local one if you can show it holds up) and write what Sentinel may do alone in this step. The sharp question: what does your choice cost per thousand alerts? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 12 in the Decisions table of step-12-a-worker-that-wakes/NOTES.md. The question is: Which model runs Sentinel, and what may it do without a person? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -170,19 +182,25 @@ Add a cron trigger every 15 minutes that, per company, groups alerts from the sa
 Replay sentinel/test/samples/recorded-day.jsonl (500 synthetic alerts for Valmora and 50 for Northwind Test) through ingest. Show me how many cases were filed, grouped and refused, and three explanations. Then replay the same day again and show that nothing new is filed. Then send 5,000 duplicates in a minute and show the queue, the dead-letter queue and the cost.
 ```
 
-**8. AI versus AI drill.** Sentinel explains a recorded day of alerts (milestone 2 has no attacker yet).
+**8. Go further (optional, not graded).** Build a worker that wakes, in Go. For learning only, never deployed: Sentinel itself stays in TypeScript. The Go Sentinel stops here; only the TypeScript one gets approvals and the night shift in step 31.
+
+```text
+Read docs/building-in-go.md first and follow its rules. Add a worker to the Go Sentinel: a fixed number of goroutines take alerts from a Neon table used as a queue, file each alert once even when it arrives twice, and give up after three failures into a dead-letter table. Add the 15-minute sweep with a ticker, and a small investigation loop with the official Anthropic Go SDK, with a limit on steps and a daily budget. Replay the recorded day, stop the process halfway and start it again, and show me that nothing was lost or filed twice. Then list what Queues, Durable Objects and Pi Durable did for us that we now had to write. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
+```
+
+**9. AI versus AI drill.** Sentinel explains a recorded day of alerts (milestone 2 has no attacker yet).
 
 ```text
 Compare Sentinel's explanations of the recorded day with the answer file in sentinel/test/samples/recorded-day-key.md. Score each case right, partly right or wrong, list every wrong one with why, and record the score and the model cost in NOTES.md.
 ```
 
-**9. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
+**10. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
 ```text
 Use the work-checker skill on step-12-a-worker-that-wakes. Then run every test and check this step's Testing targets name. List each item of the step's submission checklist with the evidence that meets it or what is missing. Don't fix anything yet, and don't commit or push.
 ```
 
-**10. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-12-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
+**11. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-12-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
 
 ### Done today when
 
@@ -196,13 +214,13 @@ The recorded day replays into Sentinel and every alert is filed or grouped exact
 
 ### In class
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 13 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-13-valmora-hq-start-map-harden/README.md first. Start step-13-valmora-hq-start-map-harden/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Check that the Valmora lab is running with lab/status.sh and tell me what is up and what is down. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: Which three hardening changes come first, and why those?** You can't do everything today. Pick three from the Lynis and CIS findings and say what risk each removes. Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: Which three hardening changes come first, and why those?** You can't do everything today. Pick three from the Lynis and CIS findings and say what risk each removes. Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 13 in the Decisions table of step-13-valmora-hq-start-map-harden/NOTES.md. The question is: Which three hardening changes come first, and why those? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.

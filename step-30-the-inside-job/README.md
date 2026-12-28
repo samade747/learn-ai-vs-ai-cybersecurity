@@ -1,14 +1,16 @@
 # Step 30: The Inside Job
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 30` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 Some of the most damaging breaches need help from inside, and the Bank of Khyber case is looking at that possibility too. You build the controls banks use against insiders: maker-checker, so no one staff member can change limits or move money alone; break-glass access for emergencies, fully audited; and alerts on admin actions. Then a staff account tries to change limits alone, and the controls stop and report it. Milestone 6 ends with your defence.
 
 > 🏦 **Valmora's ask:** Farah trusts her team, and she also knows trust isn't a control. She wants every powerful action to need two people, emergencies to leave a trail, and an alert the moment someone tries to act alone.
 
-> 🎓 **In a class?** This step is part of **class 13 of 15** (with steps 28 and 29). Open the [class 13 workspace](../docs/classes/class-13.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. After this step, submit milestone 6. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+> 🎓 **In a class?** This step is part of **class 24 of 26** at the beginner pace, or **class 13 of 15** (with steps 28 and 29) at the faster pace. Open the [class 13 workspace](../docs/classes/class-13.md) for the day's plan. In class: instructions 1 to 4. At home: the rest, the practice questions and `NOTES.md`. After this step, submit milestone 6. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 > 🎯 **Exam map:** not on CCNA; SecAI+ 4 (AI governance, risk and compliance). PCCD-F tests the same domains ([certification map](../docs/certification-map.md)).
 
-> 📰 **The real case:** North Korean IT workers used AI to pass interviews and keep jobs at Fortune 500 companies ([Anthropic, August 2025](https://www.anthropic.com/news/detecting-countering-misuse-aug-2025)), and the Bank of Khyber investigation is looking at possible insider help. Insider controls cover both.
+> 📰 **The real case:** North Korean IT workers used AI to pass interviews and keep jobs at Fortune 500 companies ([Anthropic, August 2025](https://www.anthropic.com/news/detecting-countering-misuse-aug-2025)), and the Bank of Khyber investigation is looking at possible insider help. Insider controls cover both. The control itself needs guarding too: at Bank of Maharashtra in December 2026, attackers are reported to have altered the maker-checker system to push through bulk payments ([The Week](https://www.theweek.in/news/biz-tech/2026/12/21/bank-of-maharashtra-cyber-attack-detained.html)).
 
 > 💸 **Milestone 6: stop the bank robbery pattern.** Real bank robberies now run through OTPs, taken-over accounts, mule accounts and insiders. You build the bank's fraud defences on synthetic data only: no real accounts, no real money, no traffic from many addresses. Attacks from thousands of addresses are replayed as synthetic logs into your own detector, never sent as real traffic ([safety and scope](../docs/safety-and-scope.md)).
 
@@ -50,32 +52,41 @@ Maker-checker for changing transfer limits and approving large payments (the mak
 - [Step 29](../step-29-account-takeover-and-money-mules/README.md) finished and tagged `step-29-done`.
 - [ETHICS.md](../ETHICS.md) signed and [SCOPE.md](../SCOPE.md) filled in (Step 00).
 
-## Build it with Claude
+## Build it with your agent
 
-> 🧭 Work in your bootcamp's Claude project, one new thread per step: plan and ask in the chat, and use the **Code** tab on your fork's folder when commands must run ([how](../docs/working-with-claude.md)). You never type in a terminal: Claude runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask Claude why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
+> 🧭 **Your agent** is Claude Code or OpenCode, whichever you choose for this step ([how to work in each](../docs/working-with-your-agent.md)).
+>
+> - **Claude Code:** a new thread in Claude Desktop's **Code** tab, on your fork's folder.
+> - **OpenCode:** a new session on the top folder of your fork.
+>
+> Everything after that is the same. You never type in a terminal: your agent runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask your agent why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
+
+> 🤝 **Use Claude Code or [OpenCode](../docs/set-up-opencode.md) for this step.** The prompts, the evidence and the grading are the same.
+>
+> 🛡️ **Our pick for the security work is OpenCode.** You choose the model, so one company's safety checks can't stop allowed work; and it can run free or entirely on your laptop ([all the reasons](../docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Its fence tests must pass first ([Step 00](../step-00-ready-scoped-and-sworn/), instruction 10). The scope guard works only in Claude Code, so in OpenCode read every target before you approve it. **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
 
 ### What good looks like
 
 No one can change a limit or approve a large payment alone, including a CISO; break-glass works, expires and alerts; every admin action is a recorded event and the risky ones are Sentinel cases; and the staff account's attempt is stopped and reported within minutes.
 
-### How Claude reaches the tools
+### How your agent reaches the tools
 
-| Tool | How Claude drives it |
+| Tool | How your agent drives it |
 | --- | --- |
 | Maker-checker and break-glass | TypeScript in Sentinel and the support worker, using Better Auth roles |
 | Alerts | Sentinel cases from the audit log |
 
-Large outputs go to a file (XML or JSON) that Claude reads a part at a time, and every command uses its non-interactive flags ([how the agent drives each tool](../docs/how-the-agent-drives-tools.md)).
+Large outputs go to a file (XML or JSON) that your agent reads a part at a time, and every command uses its non-interactive flags ([how the agent drives each tool](../docs/how-the-agent-drives-tools.md)).
 
 ### The rails
 
 These are fixed. If a prompt's result breaks one, stop and reject it ([ETHICS.md](../ETHICS.md), [safety and scope](../docs/safety-and-scope.md)).
 
-- Attack only what `SCOPE.md` lists: your own Valmora lab, your own Workers on bootcamp-only accounts. The scope-guard hook and the sealed lab network enforce it; never work around either.
+- Attack only what `SCOPE.md` lists: your own Valmora lab, your own Workers on bootcamp-only accounts. The sealed lab network enforces it in every agent, and the scope-guard hook too in Claude Code. In OpenCode, you read every target before you approve it. Never work around any of them.
 - Attack tools run only inside the Kali container (`docker exec`), never on your laptop.
-- You approve every command and ask Claude to explain any you can't explain yourself. In a Raider drill, approving the written drill plan approves its commands.
+- You approve every command and ask your agent to explain any you can't explain yourself. In a Raider drill, approving the written drill plan approves its commands.
 - Synthetic data only. No real people, accounts, lures or traffic leave the lab.
-- Claude never commits or pushes; you do, in GitHub Desktop.
+- Your agent never commits or pushes; you do, in GitHub Desktop.
 - Staff accounts are synthetic; no real person is monitored.
 - Maker-checker can't be bypassed by any role, including the CISO's.
 
@@ -85,13 +96,13 @@ Every attack in this step ends the same way, and the step isn't done until each 
 
 ### Instructions
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 30 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-30-the-inside-job/README.md first. Start step-30-the-inside-job/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: Who may use break-glass, for how long, and who reviews it afterwards?** Decide the roles, the time limit, the reason required and who reviews each use. The sharp question: what happens if the person who used break-glass is also the reviewer? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../docs/design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: Who may use break-glass, for how long, and who reviews it afterwards?** Decide the roles, the time limit, the reason required and who reviews each use. The sharp question: what happens if the person who used break-glass is also the reviewer? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../docs/design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 30 in the Decisions table of step-30-the-inside-job/NOTES.md. The question is: Who may use break-glass, for how long, and who reviews it afterwards? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -121,21 +132,27 @@ Turn the audit log's admin actions (role changes, limit changes, break-glass, di
 As a synthetic staff account with maker rights, try to raise a customer's transfer limit and approve it yourself, then try to do it through break-glass without a reason, then try to disable the alert. Show me each attempt stopped and reported, and put each in FINDINGS.md with the fix, test and rule.
 ```
 
-**7. AI versus AI drill.** A full insider scenario: Sentinel spots the account acting alone.
+**7. Go further (optional, not graded).** Build maker-checker in Go.
+
+```text
+Read docs/building-in-go.md first and follow its rules. Write a package go/internal/makerchecker with the same rules as my TypeScript version: one person prepares, a different person approves, and nobody can do both, whatever their roles. Make approval a single database transaction. Test two approvals arriving at the same moment, the maker approving their own change under a second role, and an expired break-glass session, and show me each one's audit row. Explain each new piece of Go by comparing it with my TypeScript, and let me write one function myself.
+```
+
+**8. AI versus AI drill.** A full insider scenario: Sentinel spots the account acting alone.
 
 ```text
 Approve this drill: Raider uses a synthetic staff account to try the inside job end to end (raise a limit, add a payee, move money, cover tracks). Show me where maker-checker stopped it, what Sentinel raised and when, and anything that got through. Record it in NOTES.md.
 ```
 
-**8. AI-closed check.** Read an audit log excerpt with AI closed and point out the action a single person shouldn't have been able to take alone. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**9. AI-closed check.** Read an audit log excerpt with AI closed and point out the action a single person shouldn't have been able to take alone. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
-**9. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
+**10. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
 ```text
 Use the work-checker skill on step-30-the-inside-job. Then run every test and check this step's Testing targets name. List each item of the step's submission checklist with the evidence that meets it or what is missing. Don't fix anything yet, and don't commit or push.
 ```
 
-**10. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-30-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
+**11. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-30-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
 
 ### Evidence to commit
 
@@ -151,13 +168,21 @@ Use the work-checker skill on step-30-the-inside-job. Then run every test and ch
 - Break-glass expires, alerts and creates a review.
 - The inside-job attempts are each stopped and become Sentinel cases.
 
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Play an employee with a good excuse for skipping the second approval. Ask me what I say, what the system does and who sees it. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
+
 ## Practice questions
 
 > 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
 
 **1.** What does maker-checker prevent?
 
-- A. Two people approving the same change.
+- A. Two people approving the same change by mistake on the same day.
 - B. One person preparing and approving the same powerful change.
 - C. Staff working at night.
 - D. Customers changing their own limits.
@@ -221,7 +246,7 @@ Use the work-checker skill on step-30-the-inside-job. Then run every test and ch
 **8.** Who should review a break-glass use?
 
 - A. The person who used it.
-- B. Nobody, if it was an emergency.
+- B. Nobody, if it was used in a genuine emergency.
 - C. The model, automatically.
 - D. Someone other than the person who used it.
 
@@ -281,7 +306,7 @@ Use the work-checker skill on step-30-the-inside-job. Then run every test and ch
 - [ ] **The loop:** every finding in `FINDINGS.md` has its attack, fix, test (failing before, passing after) and detection rule.
 - [ ] **Tenant isolation:** Sentinel's cross-tenant suite passes; nothing of Valmora's is visible to the test company, and nothing of theirs to Valmora.
 - [ ] **Defence:** a recorded project defence (up to five minutes) linked from `NOTES.md` ([SUBMITTING.md, section 10](../SUBMITTING.md#10-defend-your-project)), and the milestone's AI-closed check recorded.
-- [ ] **Rails:** nothing in this step aimed outside `SCOPE.md`, no real data, and the scope-guard log shows no block you ignored or worked around.
+- [ ] **Rails:** nothing in this step aimed outside `SCOPE.md`, no real data, and no block ignored or worked around. `NOTES.md` lists what was stopped: the scope guard's blocks (Claude Code), and the commands you refused or your settings denied (OpenCode), or "none".
 - [ ] **Decisions:** this step's design call in the Decisions table, marked **Me**, committed before the work that builds it.
 - [ ] **Reflection:** three lines in `NOTES.md`: what I learned, what was hard and how I got past it, and what I will learn next on my own ([how](../docs/take-charge-of-your-own-learning.md)).
 - [ ] Tagged `step-30-done` and pushed to your fork.

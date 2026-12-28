@@ -1,8 +1,14 @@
 # Class 9 of 15: Passwords and the directory, the report, and segmentation
 
+> 🎓 **At the 26-class beginner pace,** this workspace covers classes 16 to 17: work only on the steps [your class lists](../semester-edition.md#the-beginner-pace-26-classes).
+
 **Steps:** [17 Passwords and the Directory](../../step-17-passwords-and-the-directory/), [18 Write It Up](../../step-18-write-it-up/), [19 Segmentation and Zero Trust](../../step-19-segmentation-and-zero-trust/).
 
 **After this class:** finish the steps at home, record the defence, and submit milestone 3.
+
+> 🤝 **Use Claude Code or [OpenCode](../set-up-opencode.md) for this class.** The prompts, the evidence and the grading are the same.
+>
+> 🛡️ **Our pick for the security work is OpenCode.** You choose the model, so one company's safety checks can't stop allowed work; and it can run free or entirely on your laptop ([all the reasons](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Its fence tests must pass first ([Step 00](../../step-00-ready-scoped-and-sworn/), instruction 10). The scope guard works only in Claude Code, so in OpenCode read every target before you approve it. **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).
 
 ## Before class: read
 
@@ -60,13 +66,13 @@
 
 ### In class
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 17 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-17-passwords-and-the-directory/README.md first. Start step-17-passwords-and-the-directory/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Check that the Valmora lab is running with lab/status.sh and tell me what is up and what is down. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: What is Valmora's password and lockout policy, and where do passkeys fit?** Decide length, rotation, lockout threshold and window, rate limits, and whether passkeys are offered or required for admins. The sharp question: how do you stop lockout becoming a denial-of-service against your own users? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: What is Valmora's password and lockout policy, and where do passkeys fit?** Decide length, rotation, lockout threshold and window, rate limits, and whether passkeys are offered or required for admins. The sharp question: how do you stop lockout becoming a denial-of-service against your own users? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 17 in the Decisions table of step-17-passwords-and-the-directory/NOTES.md. The question is: What is Valmora's password and lockout policy, and where do passkeys fit? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -110,7 +116,7 @@ Run the BloodHound collector against the lab directory and show me the shortest 
 Approve this drill: Raider, from a foothold on a staff desktop, tries to reach directory admin in the lab using the paths you didn't cut. Show me how far it got, which steps Sentinel caught, and what you need to fix next. Record it in NOTES.md.
 ```
 
-**9. AI-closed check.** Read a set of Kerberos and sign-in logs with AI closed and point out the Kerberoasting attempt and the password-spraying attempt, with the ATT&CK id for each. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**9. AI-closed check.** Read a set of Kerberos and sign-in logs with AI closed and point out the Kerberoasting attempt and the password-spraying attempt, with the ATT&CK id for each. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
 **10. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
@@ -132,13 +138,13 @@ Your sign-in resists small-scale guessing (lockout and rate limits fire, hashes 
 
 ### In class
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 18 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-18-write-it-up/README.md first. Start step-18-write-it-up/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Check that the Valmora lab is running with lab/status.sh and tell me what is up and what is down. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: How do you rank findings for a board: by technical severity or by business impact?** A high-severity flaw on a low-value system versus a medium on the payments path: which leads your report? Decide and apply it. Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: How do you rank findings for a board: by technical severity or by business impact?** A high-severity flaw on a low-value system versus a medium on the payments path: which leads your report? Decide and apply it. Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 18 in the Decisions table of step-18-write-it-up/NOTES.md. The question is: How do you rank findings for a board: by technical severity or by business impact? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -176,15 +182,21 @@ Rerun the check for each finding and mark it closed or still open in the report,
 Write disclosure-letter.md: a template letter reporting a hypothetical flaw found in a system Valmora doesn't own, to its owner and to the national CERT (PKCERT in Pakistan, or the learner's own). Include what to say, what not to say, and how long to wait. Make clear it is a template and is sent to no one.
 ```
 
-**8. AI-closed check.** Given one finding's evidence, write its executive-summary line and its business-impact sentence yourself, with AI closed, then compare. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**8. Go further (optional, not graded).** Test again after every change. A fix can come undone when somebody changes a firewall rule or rebuilds a server, and a yearly test won't notice. So big companies are starting to test all the time. You do the same in your lab, on demand.
 
-**9. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
+```text
+Build a retest that I can run again after every lab change. In raider/retest/, keep a list of the findings I have closed in steps 13 to 17, each with the exact check that proved it closed. This is not a new attack: Raider runs only the checks on that list, plans nothing and tries nothing else. Every check goes through the one function in raider/ that starts tools, with its scope check, limits and stop switch. If a check needs a tool that function doesn't allow, put the finding on a retest-by-hand list; don't add the tool. One command runs the whole list and gives each finding one of three results: still closed, reopened, or couldn't check. A check that failed to run is never still closed. Write a drill plan in NOTES.md with every command and wait for my approval; a new or changed check needs my approval again. Then prove that it works: with my approval, undo one fix in the lab, run the list and show me that finding reopened, put the fix back, and show me it closed. I start every run myself; don't schedule it and don't put it in GitHub's CI, which can't reach my lab.
+```
+
+**9. AI-closed check.** Given one finding's evidence, write its executive-summary line and its business-impact sentence yourself, with AI closed, then compare. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+
+**10. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
 ```text
 Use the work-checker skill on step-18-write-it-up. Then run every test and check this step's Testing targets name. List each item of the step's submission checklist with the evidence that meets it or what is missing. Don't fix anything yet, and don't commit or push.
 ```
 
-**10. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-18-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
+**11. Reflect, commit and tag.** Write your three Reflection lines in `NOTES.md` yourself, with AI closed. In GitHub Desktop, review every changed file and make sure no password, key, token, `.dev.vars` or anything under `lab/secrets/` is staged. Commit, tag the commit `step-18-done` (**History**, right-click the commit, **Create Tag…**) and **Push origin**.
 
 ### Done today when
 
@@ -198,13 +210,13 @@ The report's first page would let Farah brief the board, every finding has evide
 
 ### In class
 
-**1. Start the step.** Open a new thread for this step in your bootcamp Claude project, in the Code tab on your fork folder.
+**1. Start the step.** Open a new thread for this step on the folder of your fork, in Claude Code or OpenCode. Write which agent and model you use in `NOTES.md`.
 
 ```text
 This is step 19 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-19-segmentation-and-zero-trust/README.md first. Start step-19-segmentation-and-zero-trust/NOTES.md from docs/notes-template.md, with this step's number, design-call question and submission checklist filled in. Check that the Valmora lab is running with lab/status.sh and tell me what is up and what is down. Then show me your plan for this step, instruction by instruction, and wait for my approval before you change anything. Don't commit or push.
 ```
 
-**2. Make your design call: Which flows between zones does Valmora actually need, and what is the default?** List the real flows (staff to web, ATM to controller, and so on). Everything else is denied. The sharp question: what breaks the day you turn on default deny, and how do you find out safely? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask Claude, and commit it in GitHub Desktop ([how](../design-calls.md)). Claude argues against your call; it never makes it.
+**2. Make your design call: Which flows between zones does Valmora actually need, and what is the default?** List the real flows (staff to web, ATM to controller, and so on). Everything else is denied. The sharp question: what breaks the day you turn on default deny, and how do you find out safely? Write your options, your choice and why in the Decisions table of `NOTES.md` **before** you ask your agent, and commit it in GitHub Desktop ([how](../design-calls.md)). Your agent argues against your call; it never makes it.
 
 ```text
 I've written my design call for step 19 in the Decisions table of step-19-segmentation-and-zero-trust/NOTES.md. The question is: Which flows between zones does Valmora actually need, and what is the default? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
@@ -248,7 +260,7 @@ Write a detection rule (Suricata or Wazuh) that fires when a host tries to open 
 Run the full drill: Raider attempts lateral movement across Valmora HQ. Record time to reach any new zone (should be none), which controls held, which detection rules fired, and anything that got further than you expected. Put it in NOTES.md.
 ```
 
-**9. AI-closed check.** Read a firewall ruleset with AI closed and say which of five flows it allows, and whether a staff desktop could reach the payments server. Close the chat's suggestions: you name every command, Claude only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**9. AI-closed check.** Read a firewall ruleset with AI closed and say which of five flows it allows, and whether a staff desktop could reach the payments server. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
 **10. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 

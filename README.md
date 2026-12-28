@@ -1,68 +1,181 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
-    <img alt="AI vs. AI: Hands-On Ethical Hacking and Cyber Defense Against ARTEX-Class Attackers" src="assets/hero-light.png">
-  </picture>
+  <img alt="AI vs. AI in the Hackpocalypse: Hands-On Ethical Hacking and Cyber Defense. A teal AI face and a red AI face stare each other down above a city at night, while a person sits at the screens between them." src="assets/hero.jpg">
 </p>
 
-# AI vs. AI: Hands-On Ethical Hacking and Cyber Defense Against ARTEX-Class Attackers
+# AI vs. AI in the Hackpocalypse: Hands-On Ethical Hacking and Cyber Defense
 
-**Only AI can defend against AI.**
+**ARTEX-class AI attackers never sleep. Only AI can defend against AI.** Don't take our word for it: build an AI defender, attack it with your own AI attacker in a sealed lab, and measure where it beats ordinary security rules and where it doesn't.
 
-*A Panaversity bootcamp (course code FDE-561), the hands-on companion to [The AI Agent Factory](https://agentfactory.panaversity.org/) for networking and cyber security. It stands alone: you need no other bootcamp first. It prepares you for **PCCD-F**, Panaversity Certified Cyber Defender: Foundations, and through it for Cisco's **CCNA** and CompTIA's **SecAI+**.*
+**In short:** 37 steps, with 7 build milestones and 3 exam steps. Networking is taught from zero. Prepares you for PCCD-F, Cisco CCNA and CompTIA SecAI+.
 
-**Defend yourself and your country, and build a career doing it.** You build your own AI security team, in your own sealed lab:
-
-- 🔵 **Sentinel**, your AI defender: it watches around the clock, investigates alerts and recommends action.
-- 🔴 **Raider**, your safe practice attacker, so your drills are truly AI against AI.
-- 🧑‍💻 **You**, the person who approves every change and stays in charge.
-
-| At a glance | |
-| --- | --- |
-| **How you learn** | Find the weakness, test it, fix it, prove the fix, detect the next one |
-| **Size** | 37 steps, 8 milestones, 7 recorded defences |
-| **Prepares you for** | Panaversity PCCD-F, Cisco CCNA and CompTIA SecAI+ |
-| **Who can join** | Anyone who can read simple code and knows what an IP address is. Networking is taught from zero |
-| **What you need** | A laptop with 16 GB of memory, free security tools and one paid Claude plan (Pro or above) |
-| **Pace** | On your own, or in a class of 15 weekly sessions |
-| **Start** | [Open Step 00](step-00-ready-scoped-and-sworn/) |
-
-> [!IMPORTANT]
-> **A whole country, at once.** In the last weeks of 2026 a wave of cyberattacks hit more than twenty of Australia's biggest organisations: supermarkets left with empty shelves and online orders frozen into 2027, a major bank's app knocked offline, a fertility clinic, hospitals, and federal and state departments breached, the personal data of millions exposed ([real cases](docs/real-cases.md#the-december-2026-australian-wave)). The same two-month surge hit the United States, France and Germany. Officials and analysts blamed no single state and pointed to widely available AI attack tools, which put the power of a skilled team in anyone's hands. That doesn't make every attack in the wave an AI attack: AI use hasn't been shown in each case, and no one has established a single coordinated campaign. Closer to home, the Bank of Khyber in Pakistan reported about PKR 160 million taken in an AI-driven attack ([Times of Islamabad](https://timesofislamabad.com/18-12-2026/bank-of-khyber-hit-by-ai-driven-cyberattack-over-160-million-rupees-stolen/)), and a year earlier Anthropic found attackers using Claude Code for 80 to 90 percent of an espionage campaign, advising defenders to apply AI in return ([Anthropic](https://www.anthropic.com/news/disrupting-AI-espionage)). **AI that scans, guesses passwords, writes lures and moves money runs faster than any team of people can watch**. This bootcamp's thesis is that only defenders who work with AI can keep up. It is a thesis you test, not a promise: in step 22 you measure where your AI defender beats plain rules and where it doesn't.
+**Go straight to the course:** [How to use this bootcamp](#how-to-use-this-bootcamp-the-ai-teaches-you) · [Start with Step 00](step-00-ready-scoped-and-sworn/) · [At a glance](#at-a-glance) · [What you build](#what-you-build) · [Who it is for](#who-it-is-for) · [Roadmap](#roadmap)
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/wakeup-dark.png">
-    <img alt="A wake-up call for the world: the December 2026 wave of cyberattacks hit a whole country at once, and cheap AI attack tools make it a global problem; this bootcamp is the answer, where you build the AI defender." src="assets/wakeup-light.png">
-  </picture>
-</p>
-
-<p align="center">
-  <a href="https://youtu.be/cE_jHTbnsHM">
-    <img src="https://img.youtube.com/vi/cE_jHTbnsHM/maxresdefault.jpg" alt="Watch on YouTube: A wake-up call for the world — the December 2026 AI cyberattack wave" width="720">
+  <a href="https://www.youtube.com/watch?v=cAlZ1wzpif8">
+    <img src="https://img.youtube.com/vi/cAlZ1wzpif8/maxresdefault.jpg" alt="Watch on YouTube: The AI Hackpocalypse Explained, a video by MARK&amp;AI" width="720">
   </a>
   <br>
-  <em>📺 <strong>The wake-up call</strong> — the December 2026 wave in 32 seconds (<a href="https://youtu.be/cE_jHTbnsHM">watch on YouTube</a>).</em>
+  <em>📺 <strong>Start here: the AI hackpocalypse explained</strong>, by the YouTube channel MARK&amp;AI (<a href="https://www.youtube.com/watch?v=cAlZ1wzpif8">watch on YouTube</a>). The claims in it are the channel's own; ours are sourced below.</em>
 </p>
+
+> [!IMPORTANT]
+> **🧑‍🏫 You don't read this bootcamp like a book. The AI teaches it to you.**
+>
+> Fork this repo, clone your fork, open the folder in **Claude Code** or **OpenCode**, and say **hi**. The agent starts teaching by itself, from Step 00. It reads the files, tells you what to do next, explains it, asks you questions and checks your work. You follow its directions, answer its questions and make the decisions. **[How to use this bootcamp](#how-to-use-this-bootcamp-the-ai-teaches-you)** shows you how.
+
+## The danger: the hackpocalypse
+
+Picture an ordinary morning. Your card is refused at the shop. Your bank's app won't open. The supermarket shelves are half empty. The airport is checking passengers in by hand, and the website that pays your benefits is down. Nobody can tell you when any of it will be back.
+
+Each of these has already happened somewhere:
+
+- **Banks:** at least 34 banks in Bangladesh suspended or limited online banking in December 2026, after attacks that the central bank's initial assessment says were powered by AI ([The Daily Star](https://www.thedailystar.net/news/crime-justice/news/ai-driven-cyberattacks-pound-digital-banking-4367506)).
+- **Savings:** in Pakistan, about PKR 320 million was taken from Bank of Khyber accounts, says the country's cyber crime agency ([Profit, 15 Dec 2026](https://profit.pakistantoday.com.pk/2026/12/15/bank-of-khyber-cyberattack-nccia-arrests-suspect-in-multan-recovers-rs47-million-in-rs320-million-fraud-probe)), in what was reported as an AI-driven attack ([Times of Islamabad](https://timesofislamabad.com/18-12-2026/bank-of-khyber-hit-by-ai-driven-cyberattack-over-160-million-rupees-stolen/)).
+- **Shops:** in Australia, attacks hit more than twenty big organisations within weeks, and supermarket shelves were left empty. The minister for cyber security linked AI-powered tools to two of them, Woolworths and Australia Post ([press conference](https://minister.homeaffairs.gov.au/TonyBurke/Pages/press-conference-17122026.aspx)). AI use hasn't been shown in every case ([more](docs/real-cases.md#the-december-2026-australian-wave)).
+- **Airports:** in September 2025, ransomware at one software supplier disrupted check-in at airports across Europe ([Al Jazeera](https://www.aljazeera.com/news/2025/9/22/cyberattack-on-european-airports-caused-by-ransomware-eu-finds)). No AI was reported in that one.
+- **Benefits:** Kansas took its unemployment system offline in December 2026, after an attack its own investigation confirmed used AI ([Kansas Department of Labor](https://content.govdelivery.com/accounts/KSOG/bulletins/4368105)).
+- **Governments:** Canada lost about 125,000 documents from its export permit system to attackers who appeared to use AI tools ([SecurityWeek](https://www.securityweek.com/canada-confirms-government-data-stolen-in-cyberattack-as-carney-warns-of-ai-threat/)).
+
+People have started to call this the **hackpocalypse**: hack plus apocalypse, the fear that AI hacking will bring modern life to a halt. These are some of the organisations and countries already hit.
+
+<p align="center">
+  <a href="docs/real-cases.md#who-was-hit-the-two-pictures">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/hit-orgs-dark.png">
+      <img alt="Well-known names, hit in 2026: 40 organisations hit by cyberattacks this year, from Woolworths, Sainsbury's and IKEA to Standard Chartered, Ryanair, Orlen and Hugging Face. Nine carry a mark showing that AI use was reported." src="assets/hit-orgs-light.png">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="docs/real-cases.md#who-was-hit-the-two-pictures">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/hit-countries-dark.png">
+      <img alt="26 countries, hit in 2026: the flags of countries where an attack on an organisation was confirmed or reported this year, from Australia, the United States and the United Kingdom to Pakistan, Bangladesh, India, Japan and Kenya." src="assets/hit-countries-light.png">
+    </picture>
+  </a>
+</p>
+
+## What is going on?
+
+Every name in the first picture is an organisation hit by a cyberattack in 2026, directly or through a company it relies on. Every flag in the second is a country where it happened. No kind of organisation looks safe.
+
+**Why now?** A big part of the answer is a new kind of tool. In July 2026 a developer put a program called **ARTEX** online for free, to help companies find their own weak spots. It turns an AI chatbot into a hacker that keeps working by itself. Criminals downloaded it too. Its author took it offline in October, but copies had already spread.
 
 <p align="center">
   <a href="https://youtu.be/e9aHS76XumM">
-    <img src="https://img.youtube.com/vi/e9aHS76XumM/maxresdefault.jpg" alt="Watch on YouTube: How ARTEX works — the autonomous AI attack framework explained" width="720">
+    <img src="https://img.youtube.com/vi/e9aHS76XumM/maxresdefault.jpg" alt="Watch on YouTube: How ARTEX works, the autonomous AI attack framework explained" width="480">
   </a>
   <br>
-  <em>📺 <strong>How ARTEX works</strong> — the two graphs, the planner-and-worker loop, and the Barracuda chain, ending on how you defend it (<a href="https://youtu.be/e9aHS76XumM">watch on YouTube</a>) · more in <a href="docs/the-adversary.md">the adversary</a>.</em>
+  <em>📺 <strong>How ARTEX works, and how you defend against it</strong> (<a href="https://youtu.be/e9aHS76XumM">watch on YouTube</a>) · more in <a href="docs/the-adversary.md">the adversary</a>.</em>
 </p>
 
+**Can't the AI companies just block the criminals?** Not completely. Anyone can download some powerful AI models. Their safety limits can be removed, and nobody can call them back. In December 2026 the UK government's [AI Security Institute](https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges) tested one on small practice networks. It worked around antivirus software and finished a full attack in 4 of 20 tries, about as well as a leading company-controlled model from six months earlier. The UK's cyber security agency expects downloadable models to match today's best in 2027. The good news: it never beat the hardest network, and **no defender was watching any of them**. Being that defender is what you learn here.
+
+**What makes it so hard to stop?** It isn't cleverer than a good human hacker. It is faster, and it never gets tired. In one case a criminal typed only 166 short instructions. The AI agents then carried out more than 120,000 actions, day and night, and stole private data from a university in Japan.
+
+**Is it always AI?** No. Some of these attacks were ordinary ones, done by people. That is why only some names in the first picture carry a red AI mark.
+
+**What does it mean for you?** When a company loses your data, you are the one who gets the scam calls. You can protect yourself and your family in an evening: [Get ready at home](docs/get-ready-at-home.md).
+
+**Is the world ending?** No. Security veterans who [spoke to the BBC](https://www.bbc.com/future/article/20261209-the-ai-hackpocalypse-is-coming-heres-how-to-get-ready) expect it to get worse before it gets better, with disruptions that come and go like big storms. In the long run they expect the defenders to win. For now there aren't enough of them, and that is the gap this bootcamp trains you to fill.
+
+**Can it be stopped?** Often, yes. AI attackers mostly use old tricks at a new speed, so the basics still work: updates, a second sign-in step, limited access and good monitoring. The hard part is watching day and night at the speed of a machine. An AI defender, with a person in charge, can help, and in this bootcamp **you build one**.
+
+*The facts about ARTEX and the 166 instructions are from [Joe Tidy's report for BBC News, 18 December 2026](https://www.bbc.com/news/articles/cm879zv1v791o), which also inspired this introduction. The "hackpocalypse" views are from [Thomas Germain's article for the BBC, 10 December 2026](https://www.bbc.com/future/article/20261209-the-ai-hackpocalypse-is-coming-heres-how-to-get-ready). For more, see the [real cases](docs/real-cases.md) and [the adversary](docs/the-adversary.md).*
+
+## The answer: build your own AI defender
+
+*A Panaversity bootcamp (course code FDE-561), the hands-on companion to [The AI Agent Factory](https://agentfactory.panaversity.org/) for networking and cyber security. It stands alone: you need no other bootcamp first.*
+
+**Defend yourself and your country, and build a career doing it.** Build your own AI-powered security operations center ([SOC](docs/the-soc.md)), then test it with your own AI red team, all in your own sealed lab:
+
+- 🔵 **Sentinel**, your AI defender, on the blue team: it watches around the clock, investigates alerts and recommends action.
+- 🔴 **Raider**, your safe practice attacker, the red team, so your drills are truly AI against AI.
+- 🧑‍💻 **You**, on both sides: the person who approves every change and stays in charge.
+
+> [!IMPORTANT]
+> **Why build an attacker to learn defence?** To find out what an attacker could really do to you, says Shahar Peled, co-founder and CEO of Terra Security, you have to **"attack like one, nonstop and at machine speed"** ([Entrepreneur India, December 2026](https://india.entrepreneur.com/business-news/palo-alto-networks-to-acquire-agentic-offensive-security-firm-terra-security)).
+>
+> That is Raider's job. You approve its plan, it attacks only your own lab, and Sentinel has to keep up.
+
+## How to use this bootcamp: the AI teaches you
+
+**You are not expected to read this repo line by line.** The step pages are written for your AI agent as much as for you. The agent reads them and teaches you, and you learn by talking with it and doing the work.
+
+**Start in four moves:**
+
+1. **Fork** this repo to your own GitHub account.
+2. **Clone** your fork to your computer with GitHub Desktop.
+3. **Open the folder** in Claude Code (the **Code** tab of Claude Desktop) or in OpenCode. Open the whole `learn-ai-vs-ai-cybersecurity` folder, not one step's folder.
+4. **Say `hi`.** That's all. The app needs one message from you to wake the agent, and any words will do. **The agent then starts Step 00 by itself.** You don't have to choose anything or know what to ask.
+
+Next time, open a new session and say `hi` again. The agent finds the step you are on and carries on from there. You can stop at any time, even in the middle of a step: the agent keeps your place in a small file, `LESSON-PROGRESS.md`. Commit it with your work, and your place comes with you to another computer. To go to a step of your choice, type `Teach me step 05`.
+
+| ❌ Not like this | ✅ Like this |
+| --- | --- |
+| Read every page from top to bottom, then try to begin | Open the folder, say `hi`, and let the agent begin |
+| Copy prompts one after another without knowing why | Let the agent explain each piece, ask "why?", and then tell it to go ahead |
+| Get stuck and search through the files | Tell the agent: "Explain that more simply", "Show me an example" or "I'm lost" |
+| Say yes to everything and let the AI do the work | Answer its questions in your own words, and check what it made |
+
+**What it sounds like** (an example, yours will be different):
+
+> **You:** Hi
+>
+> **Agent:** You finished step 00, so today is **step 01: how networks work**. By the end you will have watched a message cross your own practice network. Before I run anything: when you open a website, what has to happen before the first page can arrive?
+>
+> **You:** The computer finds the address?
+>
+> **Agent:** Yes, that is the first part. I would like to capture it, so you can see it. This command records the traffic inside your lab only. Shall I explain each part of it before you approve it?
+
+**Your teacher asks the questions.** The agent does not lecture you. It asks, you answer in your own words, and it gives you a hint when you are wrong. Every step ends with a conversation called **Talk it through with your teacher**, before you commit.
+
+**What stays yours.** You make the decisions, you explain your work in your own words, and you commit and push it in GitHub Desktop. The agent never does these for you. When you need a page of the book, the agent tells you which one: the book is for reading, and the bootcamp is for doing.
+
+## At a glance
+
+| | |
+| --- | --- |
+| **How you learn** | Find the weakness, test it, fix it, prove the fix, detect the next one |
+| **Size** | 37 steps: Step 00, 33 build steps in 7 milestones, and 3 exam steps. 7 recorded defences |
+| **Prepares you for** | PCCD-F (Panaversity Certified Cyber Defender: Foundations), and through it Cisco's CCNA and CompTIA's SecAI+ |
+| **Who can join** | Anyone who can read simple code and knows what an IP address is. Networking is taught from zero |
+| **What you need** | A laptop with 16 GB of memory (the target minimum, still being tested on Windows and Intel Macs), free security tools and an AI coding agent: OpenCode (can be free), Claude Code (needs a paid Claude plan, Pro or above), or both |
+| **Pace** | On your own, or in a class: 26 sessions over two quarters for beginners, 15 for people with experience |
+| **Start** | [Open Step 00](step-00-ready-scoped-and-sworn/) |
+
 > [!CAUTION]
-> **Ethical hacking means your own lab, and nothing else.** Every attack in this bootcamp is aimed only at the practice bank you run on your own laptop. You sign [ETHICS.md](ETHICS.md) in Step 00, every step's targets are listed in [SCOPE.md](SCOPE.md), a scope-guard hook blocks any command Claude aims anywhere else, and the lab network itself has no route out. No denial-of-service, no real phishing, no real people's data. **Breaking a rail fails the bootcamp.** Attacking a system you don't own, or don't have written permission to test, is a crime in most countries, including under Pakistan's Prevention of Electronic Crimes Act 2016. [Safety and scope](docs/safety-and-scope.md) explains every rail.
+> **Ethical hacking means your own lab, and nothing else.** Every attack in this bootcamp is aimed only at the practice bank you run on your own laptop. You sign [ETHICS.md](ETHICS.md) in Step 00, every step's targets are listed in [SCOPE.md](SCOPE.md), a scope-guard hook blocks any command Claude Code aims anywhere else (in OpenCode, you check each target yourself), and the lab network itself has no route out. No denial-of-service, no real phishing, no real people's data. **Breaking a rail fails the bootcamp.** Attacking a system you don't own, or don't have written permission to test, is a crime in most countries, including under Pakistan's Prevention of Electronic Crimes Act 2016. [Safety and scope](docs/safety-and-scope.md) explains every rail.
+
+## Career Guide 2027: where this bootcamp can take you
+
+<a href="https://agentfactory.panaversity.org/career-guide/"><img src="assets/career-guide-2027.jpg" alt="Cover of the Career Guide 2027, Powerful Combinations for the AI Era: AI plus your field plus experience. An experienced professional, a young person with a laptop, and a parent with a child stand on a road that leads to a city at sunrise" width="720"></a>
+
+> **Make AI your foundation.**<br>
+> **Make domain expertise your specialization.**<br>
+> **Make experience your advantage.**<br>
+> **Make solving real problems your career.**
+
+Panaversity's free guide is for seasoned professionals, those starting their careers, and parents. Here it is in one minute:
+
+1. **What is changing.** AI now does the routine part of many jobs, and beginners feel it first. A degree alone is no longer enough, and neither is experience alone.
+2. **What to do about it.** Combine AI with a field you know well, then add experience.
+3. **How far to go.** Level 1 is using and managing AI in your own field, with no coding. It is for everyone. Level 2 is building AI that other people use.
+4. **Where it leads.** You can be excellent in your own profession, work with clients as an engineer, or start a company.
+5. **How to begin.** In 90 days, finish one small piece of work that another person uses. You can start free.
+
+**Where this bootcamp fits.** This bootcamp is **Level 2** for networking and cyber security, and it stands alone. You learn to defend a company's network, people and AI. You can start here if you can read simple code and know what an IP address is.
+
+**[Read the Career Guide](https://agentfactory.panaversity.org/career-guide/)** or **[download the PDF](https://agentfactory.panaversity.org/downloads/career-guide.pdf)** to share with family and friends.
 
 ## What you build
 
 You learn to design, build and run a company network with AI, then to secure an ordinary company's whole estate: network, servers, identity, staff laptops, email, web apps, cloud, and the AI systems it is starting to use. And you build the AI Worker that does the security job around the clock.
 
 - **Sentinel, your AI defender.** A security AI Worker that never sleeps. From step 9 you build it on the Agent Factory Stack and deploy it to Cloudflare, where it runs 24/7 for your client. It starts by explaining alerts and grows each milestone, until in step 31 it works the night shift: it watches every alert, triages, investigates and proposes containment, and **a person approves anything that changes a system**. In the capstone it serves a second company as a second tenant, so you leave with a worker you could sell to small and mid-size firms.
-- **Raider, the attacker you build.** In step 15 you build **Raider**, your own Agentic Offensive Framework and the mirror of the Sentinel you built in Milestone 2: an agent loop you give one goal, that then plans, drives trusted offensive tools, retries and moves host to host on its own, the way **ARTEX** (the autonomous framework behind real 2026 breaches) does, but from code you wrote, never ARTEX's own ([the adversary](docs/the-adversary.md#build-your-own-aof-meet-raider)). You approve the goal and the plan, then let Raider run autonomously at machine speed; the sealed network and the scope-guard hook block anything outside the lab. You study the real ARTEX from the public reports and a leaked log, and learn to hunt it, but never run it. You drive Raider in every Milestone 3 drill onward and run a full autonomous campaign in the capstone.
-- **AI versus AI drills.** From milestone 3, every milestone ends with a drill: Raider attacks, Sentinel defends, and you record time to detect, time to contain and what each side missed. Milestones 1 and 2 use a race against Claude and a recorded day of alerts.
+- **Raider, the attacker you build.** In step 15 you build **Raider**, your own Agentic Offensive Framework and the mirror of the Sentinel you built in Milestone 2: an agent loop you give one goal, that then plans, drives trusted offensive tools, retries and moves host to host on its own, the way **ARTEX** (the autonomous framework behind real 2026 breaches) does, but from code you wrote, never ARTEX's own ([the adversary](docs/the-adversary.md#build-your-own-aof-meet-raider)). You approve the goal and the plan, then let Raider run autonomously at machine speed; the sealed network, and the scope check Raider runs on each of its own commands, block anything outside the lab. You study the real ARTEX from the public reports and a leaked log, and learn to hunt it, but never run it. You drive Raider in every Milestone 3 drill onward and run a full autonomous campaign in the capstone.
+- **AI versus AI drills.** From milestone 3, every milestone ends with a drill: Raider attacks, Sentinel defends, and you record time to detect, time to contain and what each side missed. Milestones 1 and 2 use a race against your agent and a recorded day of alerts.
 - **People stay accountable.** AI does the watching and the first response at machine speed; a named person approves actions, owns the result and can explain it in the defence.
 
 > **AI Workers are the means. Trusted outcomes are the value. Human accountability is the foundation.**
@@ -86,7 +199,9 @@ Sentinel is a serverless AI Worker: it wakes on every alert and on a schedule. E
 | Records | Neon with row-level security, pgvector | Cases, evidence and the audit trail per company; past incidents and runbooks searched by meaning |
 | People | Better Auth with organisations and roles | Analyst, approver and CISO roles; approvals in Claude or ChatGPT, and a Sentinel console as an MCP App |
 
-**The lab bridge.** Your practice bank runs on your laptop and opens no inbound port. A small TypeScript bridge inside the lab makes an outbound, authenticated connection to the company's watch desk, sends alerts up, and carries out only approved actions from a short allow-list (block an address, isolate a host, disable an account), each signed, checked and logged. [Sentinel's architecture](docs/sentinel-architecture.md) has the details and the scorecard Sentinel is graded on.
+**The lab bridge.** Your practice bank runs on your laptop and opens no inbound port. A small Go program inside the lab makes an outbound, authenticated connection to the company's watch desk, sends alerts up, and carries out only approved actions from a short allow-list (block an address, isolate a host, disable an account), each signed, checked and logged. [Sentinel's architecture](docs/sentinel-architecture.md) has the details and the scorecard Sentinel is graded on.
+
+**Two languages, each where it fits.** Sentinel is in **TypeScript**, because it is multi-tenant and runs on Cloudflare, where TypeScript is native. The lab bridge is in **Go**, because it is installed on the client's own network, where one file with nothing else to install is an advantage. ARTEX is written in Go too. Everything else you build is in TypeScript, and most steps where you write a program have an optional, ungraded exercise to build it again in Go ([Building in Go](docs/building-in-go.md)).
 
 ## Your client: Valmora Bank
 
@@ -100,7 +215,8 @@ These are attacks where AI did real work and the attacker got something: money, 
 
 | When | Victim | What AI did | Defended in |
 | --- | --- | --- | --- |
-| Dec 2026 | Bank of Khyber, Pakistan (reported) | Logins from more than 6,000 addresses; about PKR 160 million taken | Milestone 6 |
+| Dec 2026 | Banks in Bangladesh, 14 institutions named by the central bank ([reported](https://www.thedailystar.net/news/crime-justice/news/ai-driven-cyberattacks-pound-digital-banking-4367506)) | AI powered a coordinated attack, in the central bank's initial assessment; at least 34 banks limited online banking | Milestone 6 |
+| Dec 2026 | Bank of Khyber, Pakistan (reported) | Logins from more than 6,000 addresses; about PKR 320 million taken, says the cyber crime agency | Milestone 6 |
 | Feb 2026 | About 600 FortiGate firewalls in 55 countries ([AWS](https://aws.amazon.com/blogs/security/ai-augmented-threat-actor-accesses-fortigate-devices-at-scale/)) | An AI-assisted actor scanned, logged in with weak passwords and pulled configs | Milestones 1 and 4 |
 | Nov 2025 | About 30 companies and government bodies ([Anthropic](https://www.anthropic.com/news/disrupting-AI-espionage)) | Claude Code ran 80 to 90 percent of an espionage campaign | The main theme: Sentinel against Raider |
 | Aug 2025 | At least 17 organisations ([Anthropic](https://www.anthropic.com/news/detecting-countering-misuse-aug-2025)) | Claude Code ran reconnaissance, break-in and data theft, and wrote the ransom notes | Milestones 3, 4 and 7 |
@@ -108,32 +224,55 @@ These are attacks where AI did real work and the attacker got something: money, 
 
 **Why speed decides it.** Mandiant's [M-Trends 2026](https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026) puts the mean time to exploit a vulnerability at about **7 days before** a patch exists. It also found the time from a break-in to the hand-off to a second criminal group fell from more than 8 hours in 2022 to **22 seconds** in 2025. No person on call answers in 22 seconds. That is the case for Sentinel watching 24/7, with people approving what it does. Mandiant also says 2025 was not the year breaches came directly from AI: most still began with basic human and system failures. So the bootcamp teaches the basics first. The BBC reports a global surge of attacks since November 2026, driven mostly by ARTEX and dozens of copycat Agentic Offensive Frameworks: one attacker's log shows 166 short instructions turned into more than 120,000 actions ([BBC News, 18 Dec 2026](https://www.bbc.com/news/articles/cm879zv1v791o)). The advice hasn't changed (patch, multi-factor sign-in, least access, watch for unusual automated behaviour); what has changed is how fast you must do it. Microsoft's Satya Nadella calls this a new "physics of cyber": AI can find a software flaw faster than security teams build and ship the fix, so the window between a flaw being found and used keeps shrinking ([Microsoft, 27 July 2026](https://blogs.microsoft.com/blog/2026/07/27/rethinking-security-for-the-age-of-ai/)). By December the warnings had grown sharper: Microsoft's president, Brad Smith, told Fox News' *Sunday Briefing* (13 December 2026) that an AI-related cyber incident could disrupt US food, water or power within 60 days, and that AI "is now being weaponized" ([Business Insider, Dec 2026](https://businessinsider.jp/article/2612-microsoft-brad-smith-cybersecurity-perfect-storm)). Treat that as one leader's on-air warning rather than a forecast to bank on, but note who is saying it, and how fast they expect things to move. Name the shift precisely, though: this is not the start of "cyber warfare" — most of what is confirmed is crime, not states — but the moment attack became cheap, fast and scalable while defence lagged behind. Closing that gap is what you do here.
 
-[Real cases](docs/real-cases.md) has all twelve cases, what each one teaches, and the ones left out on purpose.
+[Real cases](docs/real-cases.md) has every case, what each one teaches, and the ones left out on purpose.
 
 ## The practice network: a whole bank on your laptop
 
 Nothing physical is needed. Every router, switch and server is a small container, and one text file wires them together. The **Valmora HQ lab** ships ready-made in this repo (`lab/`): a head office with a router and firewall, a core switch with staff and server VLANs, a Samba directory, file, web and mail servers, a SIEM, three branches joined by OSPF, Linux staff desktops, and a Kali Linux attacker machine. You start it, map it, break it and defend it; you don't have to build it from scratch.
 
-- **containerlab and FRRouting** run the network, with routers that have a Cisco-like command line. Claude shows the **Cisco IOS form** of every configuration beside it, so you learn to read and reason about IOS as CCNA expects.
+- **containerlab and FRRouting** run the network, with routers that have a Cisco-like command line. Your agent shows the **Cisco IOS form** of every configuration beside it, so you learn to read and reason about IOS as CCNA expects.
 - **Wazuh, Suricata and Zeek** watch it, in their own containers on a separate network the lab can reach but not pass through.
 - **It is sealed.** No device in the lab has a route to your home or office network or the internet, and attack tools exist only inside the Kali container. Step 00 proves the seal before you attack anything.
 - **Cisco Packet Tracer** is optional exam practice for typing IOS by hand. It is never graded.
 
 Tested on an Apple Silicon Mac on 20 December 2026: the core lab started in seconds and used about 1.1 GB; with the servers, intrusion detection and Wazuh running, the whole lab used about 6.2 GB. **A laptop with 16 GB of memory is the target minimum**, with Wazuh run only in the steps that need it. Windows laptops (WSL2) and Intel Macs are still being tested. [The practice network](docs/the-practice-network.md) has the topology, the address plan and the test results.
 
-## How you work: only in Claude Desktop
+## How you work: Claude Code and OpenCode, equal partners
 
-You never type in a terminal. You create a **Claude project** for the bootcamp in Claude Desktop, add your fork's folder to it, and work in **one thread per step**: the chat to plan, ask and practise for defences, and the **Code** tab when commands must run. Claude runs every command, on the lab's Linux machine (WSL2 on Windows, Docker Desktop or OrbStack on a Mac), and you approve each one and ask Claude to explain it. You review, commit, tag and push in **GitHub Desktop**. [Working with Claude](docs/working-with-claude.md) shows the set-up.
+You work with an AI coding agent, and you choose which one: **Claude Code** (the **Code** tab in Claude Desktop) or **[OpenCode](docs/set-up-opencode.md)**. Either one can do every step, with the same prompts, the same evidence and the same grading. When this bootcamp says **"your agent"**, it means the one you are using.
+
+You never type in a terminal, apart from a few set-up commands and secrets. You open your fork's folder in your agent and work in **one thread per step**: type `Teach me step 05` (with your step's number), and your agent teaches the step and asks you questions as you go. Your agent runs every command, on the lab's Linux machine (WSL2 on Windows, Docker Desktop or OrbStack on a Mac), and you approve each one and ask it to explain it. You review, commit, tag and push in **GitHub Desktop**. [Working with your agent](docs/working-with-your-agent.md) shows the set-up for both.
+
+| | Claude Code | OpenCode |
+| --- | --- | --- |
+| Use it for | Every step | Every step, and our pick for the security work |
+| Models | Claude | The one you choose, including free ones and ones on your own laptop |
+| Cost | A paid Claude plan (Pro or above) | Can be free |
+| Checks targets against `SCOPE.md` | The scope guard blocks them for you | You read every target before you approve it |
+| Limits on commands | Ready-made in your fork | A short settings file you add in Step 00 |
+| Bootcamp testing | The lab has been tested with it; nobody has finished the whole bootcamp yet | Its limits have been tested on Linux; no step has been run end to end with a real model yet |
+
+**Set up both if you can.** Without a paid Claude plan, OpenCode alone is enough. With both, let one attack as Raider while the other defends as Sentinel, so the drills are truly AI against AI.
 
 **Five rails keep it safe.** They are fixed: you explain them in your defences, but you never choose them.
 
-1. **The scope guard.** A hook (`.claude/hooks/scope-guard.mjs`, ready-made) reads `SCOPE.md` and blocks any command aimed at an address outside the lab, whatever the prompt says. You test it in Step 00; you never edit it.
-2. **The allow and deny lists** in `.claude/settings.json` let only harmless read commands (the lab's status, logs, `git diff`, the tests) run without asking, and refuse commits, pushes, mass deletes, reading your secrets, and attack tools run directly on your laptop.
-3. **You approve every command** and ask Claude to explain it first. In a Raider drill, approving the written drill plan is the approval for the commands in it, and the hook and the allow-list still block anything outside the lab or the plan.
-4. **Claude never commits or pushes,** and never touches a real network.
+1. **The scope guard.** A hook (`.claude/hooks/scope-guard.mjs`, ready-made) reads `SCOPE.md` and blocks any command aimed at an address outside the lab, whatever the prompt says. It works in Claude Code only: in OpenCode, you do this check by reading every target. You test it in Step 00; you never edit it.
+2. **The allow and deny lists** (`.claude/settings.json` for Claude Code, your own settings file for OpenCode) let at most harmless read commands (the lab's status, logs, `git diff`, the tests) run without asking, and refuse commits, pushes, reading your secrets, and attack tools run directly on your laptop.
+3. **You approve every command** and ask your agent to explain it first. In a Raider drill, approving the written drill plan is the approval for the commands in it, and Raider still checks every command against the scope guard, inside a lab with no route out.
+4. **Your agent never commits or pushes,** and never touches a real network.
 5. **The network enforces the scope.** The lab has no route out, so even a command that slips past the hook goes nowhere. One command, `lab/down.sh`, stops the whole lab in seconds.
 
-**Claude is the agent.** Every step is written and tested for Claude in Claude Desktop. **Codex** (OpenAI) and **OpenCode** (any model, including free and local ones) are optional alternatives; the same rails apply through each agent's own settings, and Sentinel and Raider run on Claude by default. Using two agents is encouraged: one attacks as Raider, the other defends as Sentinel, so the drills are truly AI against AI.
+**Why OpenCode is our pick for the security work** (attacking your own lab, hunting, detection and response):
+
+- **you choose the model,** so one company's safety checks can't stop a step you are allowed to do;
+- **you stay on the model you picked,** instead of being moved to an older one mid-step;
+- **it can run entirely on your laptop,** so logs and client evidence never leave your machine;
+- **you can start for free,** with no card;
+- **it is open source,** so you can inspect the tool that runs your commands.
+
+[The full reasons, the limits and the set-up](docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work) are on one page. Pass each agent's fence tests in Step 00 before you use it for lab work. The same rules apply in both. **Codex** (OpenAI) is an optional alternative. Sentinel and Raider, the two agents you build, run on Claude by default or on any model you choose.
+
+> ⚠️ **Claude may switch models while you work.** Its safety checks are strict and sometimes step in even when you are defending. It doesn't mean you broke a rule. **[Set up OpenCode for the cybersecurity work](docs/set-up-opencode.md)** before you need it, read [what to do when Claude switches](docs/when-claude-switches-models.md), and see [the models that score best on security tests](docs/set-up-opencode.md#which-models-are-best-for-security-work).
 
 ### How the agent drives each tool
 
@@ -146,15 +285,15 @@ An AI coding agent is not a connector to every product. It reaches a tool in one
 | REST API | Calls the product's API with a key you keep out of the chat | Wazuh, NetBox, GoPhish, Velociraptor, BloodHound CE |
 | MCP server | Sees the tools and calls them directly | The SIEM, NetBox, Sentinel's own MCP server |
 
-Three working rules: **machine-readable output to a file** (scans write XML or JSON that Claude reads a part at a time), **never an interactive prompt** (every command uses its non-interactive flags), and **the command line for attacking, MCP for defending** where it exists. [How the agent drives tools](docs/how-the-agent-drives-tools.md) has the rest.
+Three working rules: **machine-readable output to a file** (scans write XML or JSON that your agent reads a part at a time), **never an interactive prompt** (every command uses its non-interactive flags), and **the command line for attacking, MCP for defending** where it exists. [How the agent drives tools](docs/how-the-agent-drives-tools.md) has the rest.
 
 ## Who it is for
 
 Anyone who passes [Step 00](step-00-ready-scoped-and-sworn/)'s readiness checks: Git and GitHub Desktop, reading simple code, and what an IP address and a port are, each with a test and a short link to learn what's missing. **No other bootcamp is required.** TypeScript, Zod, Cloudflare, MCP, Better Auth, Neon and Pi Durable are taught from the start in steps 9 to 12. Graduates of the other Panaversity bootcamps move faster: [Build and Sell MCP Apps](https://github.com/panaversity/learn-mcp) graduates go through steps 9 to 11 quickly.
 
-**Your computer:** a Windows laptop or a Mac with 16 GB of memory, used as it is: no dual boot and no reinstall. [Set up your computer](docs/set-up-your-computer.md) has the directions for both.
+**Your computer:** a Windows laptop or a Mac with 16 GB of memory (the target minimum), used as it is: no dual boot and no reinstall. [Set up your computer](docs/set-up-your-computer.md) has the directions for both.
 
-It leads to work as a network engineer, security analyst, penetration tester or security-minded forward deployed engineer, to running security for small and mid-size firms, and to selling them security AI Workers like Sentinel.
+It leads to work as a network engineer, security analyst, penetration tester or security-minded forward deployed engineer, to running security for small and mid-size firms, and to selling them security AI Workers like Sentinel. Many security analysts work in a **Security Operations Center (SOC)**, the team that watches a company around the clock. You build a small one here: [the SOC](docs/the-soc.md) shows its roles and which steps practise each.
 
 **How your work gets seen.** You finish with a public portfolio: a fork with a tested fix and a detection rule for each attack, a professional report and seven recorded defences. Graded work counts toward the [Official All Pakistan AI Talent Ranking](https://github.com/panaversity/learn-mcp/blob/main/RANKING.md), which Panaversity uses to choose engineers to deploy to its clients and which is open to employers looking for talent. A place in the ranking is an opportunity, not a promise of a job.
 
@@ -184,15 +323,15 @@ The book and every Panaversity program share four [desired outcomes](docs/desire
 
 ## Take charge of your own learning
 
-Security changes every month, so the skill that lasts is teaching yourself the next tool and the next attack. In every step you set your own goal, make Claude explain its work instead of just doing it, and end with three reflection lines in `NOTES.md`: what you learned, what was hard and how you got past it, and what you will learn next on your own. **[Take charge of your own learning](docs/take-charge-of-your-own-learning.md)** shows how. If you can't explain what you submit, you haven't learned it yet.
+Security changes every month, so the skill that lasts is teaching yourself the next tool and the next attack. In every step you set your own goal, make your agent explain its work instead of just doing it, and end with three reflection lines in `NOTES.md`: what you learned, what was hard and how you got past it, and what you will learn next on your own. **[Take charge of your own learning](docs/take-charge-of-your-own-learning.md)** shows how. If you can't explain what you submit, you haven't learned it yet.
 
-### Be the architect, not Claude's orchestrator
+### Be the architect, not your agent's orchestrator
 
-Claude proposes, but it doesn't make your decisions. Some rules are **rails** (own lab only; a person approves every change). The tools and the lab are **defaults** you may change with a written reason. And every step has a **design call** that is yours: you write your options and your choice in `NOTES.md` and commit them, then Claude argues against your choice, and you decide. **[Be the architect](docs/design-calls.md)** explains how.
+Your agent proposes, but it doesn't make your decisions. Some rules are **rails** (own lab only; a person approves every change). The tools and the lab are **defaults** you may change with a written reason. And every step has a **design call** that is yours: you write your options and your choice in `NOTES.md` and commit them, then your agent argues against your choice, and you decide. **[Be the architect](docs/design-calls.md)** explains how.
 
 ### Stay capable when the AI is wrong
 
-Each milestone has a short **AI-closed check**, pass or fail: read a log and say what happened, find the fault in a router config, spot a wrong AI recommendation and explain why it is wrong. With AI closed, you name each command, Claude only runs it, and you read and explain the output. A defender who can't work without the agent can't tell when the agent is wrong.
+Each milestone has a short **AI-closed check**, pass or fail: read a log and say what happened, find the fault in a router config, spot a wrong AI recommendation and explain why it is wrong. With AI closed, you name each command, your agent only runs it, and you read and explain the output. A defender who can't work without the agent can't tell when the agent is wrong.
 
 Here is the kind of thing these checks catch. A sign-in page answers `200 OK` to a password-spraying attempt, and an agent reading only the web log calls it a successful login. It isn't: the page answered, and only the sign-in log says whether anyone got in. Juniors who let the AI do all the work never learn that difference; one cloud security engineer, quoting an ISC2 survey in a [2026 video on learning cyber security](https://www.youtube.com/watch?v=z8cFYNA6cPo), says 60% of entry-level people feel AI is taking away their on-the-job learning (the video's figure, not checked here). The AI-closed checks are where you get that learning back.
 
@@ -206,8 +345,8 @@ The book, *The AI Agent Factory*, covers how to govern and secure AI Workers and
 
 1. **Fork** [panaversity/learn-ai-vs-ai-cybersecurity](https://github.com/panaversity/learn-ai-vs-ai-cybersecurity) to your own account.
 2. **Clone your fork** in GitHub Desktop (**File → Clone Repository**) and choose **For my own purposes**.
-3. **Create a Claude project** in Claude Desktop for the bootcamp, add your clone's folder to it, and start a thread for Step 00 ([how](docs/working-with-claude.md)).
-4. **Do [Step 00](step-00-ready-scoped-and-sworn/)**: the readiness checks, your signed pledge, the scope guard, the lab started and the emergency stop tested.
+3. **Open your clone's folder in your agent,** Claude Code or OpenCode, start a thread, and say `hi` ([how to open it, for each one](docs/working-with-your-agent.md)). Your agent starts Step 00 by itself. Step 00 has you set up and test both.
+4. **Do [Step 00](step-00-ready-scoped-and-sworn/)**: the readiness checks, your signed pledge, the fences tested in each agent, the lab started and the emergency stop tested.
 5. **Keep your fork in sync** before each step: **Sync fork → Update branch** on GitHub, then **Fetch origin** and **Pull origin** in GitHub Desktop.
 6. **Work, tag and submit.** Tag each finished step `step-NN-done` in GitHub Desktop and push it. [SUBMITTING.md](SUBMITTING.md) has the rubric and the form.
 
@@ -215,11 +354,11 @@ The book, *The AI Agent Factory*, covers how to govern and secure AI Workers and
 
 > 💬 **Have a question? [Create an issue](https://github.com/panaversity/learn-ai-vs-ai-cybersecurity/issues).** Name the step in the title. Never paste a key, a password, a token or anything from a real system.
 
-Two skills come with your fork: the [work-checker](docs/work-checker.md), which checks a step before you commit it (including that nothing secret or real is in it), and [practice-questions](docs/practice-questions.md), which asks you a step's questions one at a time and runs step 36's mocks as timed sittings.
+Two skills come with your fork: the [work-checker](docs/work-checker.md), which checks a step before you commit it (including that nothing secret or real is in it), and [practice-questions](docs/practice-questions.md), which asks you a step's questions (and step 35's 40 AI basics questions) one at a time and runs step 36's mocks as timed sittings.
 
 ### What it costs
 
-Every security tool in the default path is free, and Cloudflare's and Neon's free plans cover Sentinel. The tested route uses a paid Claude plan (Pro or above). Sentinel's model calls are the one running cost, kept small by a budget in every step. The optional OpenCode route with a free or local model is planned to cost nothing, and is still being tested end to end. [Costs and accounts](docs/costs-and-accounts.md) has the details, including why you use bootcamp-only Cloudflare and Neon accounts.
+Every security tool in the default path is free, and Cloudflare's and Neon's free plans cover Sentinel. You need a paid Claude plan (Pro or above) only if you choose Claude Code; OpenCode can run on a free or local model. Sentinel's model calls are the one running cost, kept small by a budget in every step. With [OpenCode on a free or local model](docs/set-up-opencode.md), for your agent and for Sentinel, the whole bootcamp is planned to cost nothing. Nobody has yet run that route end to end. [Costs and accounts](docs/costs-and-accounts.md) has the details, including why you use bootcamp-only Cloudflare and Neon accounts.
 
 ## Roadmap
 
@@ -299,7 +438,7 @@ The bootcamp has Step 00, **33 build steps in seven milestones** with a recorded
 | 32 | [Incident Response and Governance](step-32-incident-response-and-governance/) | — | 3, 4 | 14 | Ready to build |
 | 33 | [Capstone: Secure Another Company](step-33-capstone-secure-another-company/) (Defence) | all | all | 15 | Ready to build |
 
-#### Milestone 8: Exams
+#### Exam steps: 34 to 36
 
 | Step | Title | CCNA domains | SecAI+ domains | Class | Instructions |
 | --- | --- | --- | --- | --- | --- |
@@ -311,22 +450,22 @@ The bootcamp has Step 00, **33 build steps in seven milestones** with a recorded
 
 | Milestone | Steps | Defence | What AI does on defence | AI versus AI drill | Marks | Hours (estimate) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 Networking with AI | 1 to 8 | Step 8 | Claude designs, configures and troubleshoots the network with you; every change is checked before it is applied | Claude finds a fault you planted, and you race it | 180 | 55 to 70 |
+| 1 Networking with AI | 1 to 8 | Step 8 | Your agent designs, configures and troubleshoots the network with you; every change is checked before it is applied | Your agent finds a fault you planted, and you race it | 180 | 55 to 70 |
 | 2 Build Sentinel and the company | 9 to 14 | Step 14 | Sentinel reads the SIEM's alerts and explains them in plain words | Sentinel explains a recorded day of alerts | 150 | 32 to 40 |
 | 3 Ethical hacking on your own lab | 15 to 18 | Step 18 | Sentinel spots scans, exploit attempts and password spraying as they happen | Raider scans and exploits; Sentinel raises the alarm | 130 | 28 to 35 |
 | 4 Defend the network | 19 to 22 | Step 22 | Sentinel hunts across logs and suggests firewall and rule changes | Raider tries to move from a staff desktop to the payments server | 120 | 22 to 28 |
 | 5 Secure the AI systems | 23 to 27 | Step 27 | Sentinel watches Valmora's own AI worker for injection and tool misuse | Raider plants instructions in tickets and email | 150 | 28 to 35 |
 | 6 Stop the bank robbery pattern | 28 to 30 | Step 30 | Sentinel scores logins and transfers and holds suspicious payments | Raider replays a takeover from thousands of addresses | 100 | 12 to 16 |
 | 7 Respond, govern and prove it | 31 to 33 | Step 33 | Sentinel runs the first hour of an incident and writes the report | A full timed incident, Sentinel first, people approving | 170 | 23 to 30 |
-| 8 Exams | 34 to 36 | None | | | Pass or fail | 20 to 26 |
+| Exams | 34 to 36 | None | | | Pass or fail | 20 to 26 |
 
-Grades are out of 1,000. Step 00 and the exam steps are pass or fail. The hours are rough estimates, about **220 to 280 hours in all**, until a pilot cohort measures them. Three things keep it there: the lab ships ready-made, related topics share a step, and extras sit in **Go further** lists that are never graded.
+Grades are out of 1,000. Step 00 and the exam steps are pass or fail. The hours are rough estimates, about **300 to 360 hours in all** if you are new to networking or code and **220 to 280** if you aren't, until a pilot cohort measures them. Three things keep it there: the lab ships ready-made, related topics share a step, and extras sit in **Go further** lists that are never graded.
 
 **Fast track.** If you already hold CCNA, you can test out of Milestone 1 by passing step 8's AI-closed troubleshooting lab ([how](docs/fast-track.md)).
 
 **Stack checkpoint.** Steps 9 to 12 are time-boxed at about 20 hours together, with a ready-made project setup (configuration, not solution code) and a checker. To go on to step 13, you show Sentinel filing a case from a recorded alert, its tools refusing a caller who isn't signed in, and the cross-tenant test passing. If you stall, take the slower path: an extra week on steps 9 to 12.
 
-> 🎓 **Taking this bootcamp in a class?** It is taught in **15 classes of 3 hours** (45 hours in class), about 12 hours a week of work over a 15-week semester; practice questions and mocks are done at home, and steps 34 to 36 come after class 15. Start with the [Student Guide](docs/student-guide.md), then work from [Your class, week by week](docs/classes/README.md). The [semester edition](docs/semester-edition.md) has the timetable and an extended pace of 22 classes for schools whose learners start from zero. In a class you submit after each milestone; on your own, you submit once at the end.
+> 🎓 **Taking this bootcamp in a class?** **New to networking or code? Take the 26-class beginner pace** (two quarters of 13 classes), which we recommend for most learners. If you already work with networks or write software, take the faster pace of 15 classes. Classes are 3 hours, and both paces cover the same steps, milestones and exams; practice questions, mocks and steps 34 to 36 are done at home. Start with the [Student Guide](docs/student-guide.md), then work from [Your class, week by week](docs/classes/README.md). The [semester edition](docs/semester-edition.md) has both timetables. In a class you submit after each milestone; on your own, you submit once at the end.
 
 ## The tools
 
@@ -334,7 +473,7 @@ Every tool in the default path is free. Tools come in three tiers, and depth on 
 
 - **Core** (you use and explain them on your own, AI closed): nmap, tshark, FRRouting and Linux networking, Wazuh, Sigma, Suricata, hashcat, OWASP ZAP and the Agent Factory Stack.
 - **Guided** (one supervised exercise each): NetBox, Batfish, Nuclei, Metasploit, sqlmap, ffuf, Hydra, John the Ripper, BloodHound CE, Impacket, Zeek, Atomic Red Team, gitleaks, Trivy, GoPhish (lab mail only), garak, PyRIT, AgentDojo, the guardrail libraries (NeMo Guardrails, LLM Guard, Llama Guard), Shuffle and Velociraptor.
-- **Awareness** (what it is for and its limits): everything else, including the commercial tools below and the tools that are **studied, never run**: Shodan and Maltego look at the real internet and real people, which breaks the own-lab rail; Cobalt Strike is paid and widely abused in cracked copies, so you learn the traces it leaves instead. The same goes for **ARTEX, Cairn and Strix**, open-source AI attack frameworks that criminals and state groups used in real breaches in 2026: you study how they work and hunt for their traces in step 22, while Raider, held by the scope guard, plays the autonomous attacker in your lab.
+- **Awareness** (what it is for and its limits): everything else, including the commercial tools below and the tools that are **studied, never run**: Shodan and Maltego look at the real internet and real people, which breaks the own-lab rail; Cobalt Strike is paid and widely abused in cracked copies, so you learn the traces it leaves instead. The same goes for **ARTEX, CyberStrikeAI, Cairn and Strix**, open-source AI attack frameworks that criminals and state groups used in real breaches in 2026: you study how they work and hunt for their traces in step 22, while Raider, held by the scope guard, plays the autonomous attacker in your lab.
 
 ### How attack and defence tools pair
 
@@ -357,8 +496,11 @@ The labs stay on free tools, but you should recognise the commercial ones.
 | Endpoint detection and response | Wazuh agent, auditd | CrowdStrike Falcon, Microsoft Defender for Endpoint, SentinelOne |
 | Firewall | nftables, OPNsense | Cisco, Palo Alto Networks, Fortinet |
 | Vulnerability scanning | nmap scripts, Nuclei (OpenVAS optional) | Tenable Nessus, Qualys |
+| Continuous AI penetration testing | Raider, a small one you build (step 15) | Terra Security, Horizon3.ai NodeZero, Pentera |
 | SOAR | the lab bridge's playbooks (Shuffle optional) | Cortex XSOAR, Splunk SOAR, Tines |
-| AI security model | Claude (and optional Codex or OpenCode) running Sentinel and Raider | Frontier models built for cyber defence, such as Google's [Gemini Titanium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/) (December 2026), which only vetted partners can use |
+| AI security model | Claude, or any model you choose, running Sentinel and Raider | Frontier models built for cyber defence, such as Google's [Gemini Titanium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/) and OpenAI's [GPT-6.2 Cyber](https://openai.com/index/introducing-gpt-6-2-cyber/) (both December 2026), which only vetted partners and selected customers can use |
+
+Big vendors are investing in this kind of work. In December 2026 Palo Alto Networks agreed to buy **Terra Security**, whose AI agents attack a company's own systems all the time, show which weaknesses can really be exploited, block them until they are fixed, and then test again, with people supervising and a kill switch ([press release](https://investors.paloaltonetworks.com/node/21206/pdf), [Entrepreneur India](https://india.entrepreneur.com/business-news/palo-alto-networks-to-acquire-agentic-offensive-security-firm-terra-security)). Those are the companies' own claims, and the deal hasn't closed yet. You build a small version of the same ideas in steps 15 to 18, and aim it only at your own lab.
 
 Models like these will keep changing. What doesn't change is what you build around them: the scope rules, the approvals, the audit trail and the tests. Sentinel is built so that you can swap the model and run the same benchmark again (step 22).
 
@@ -416,7 +558,7 @@ Pick the route that fits your goal:
 | 5 | [Build Serverless Ambient AI Workers (The AI-Native Founders Academy Part II)](https://github.com/panaversity/learn-ambient-ai-workers) | Founders after the Academy, or builders after bootcamp 3 and the book's Labs 33 and 34 | Make the worker ambient: standing duties, its own identity, browser and computer, any model | PCSF-F (Domain 9) |
 | 6 | [Build Composable AI Workers (The AI-Native Founders Academy Part III)](https://github.com/panaversity/learn-composable-ai-workers) | Graduates of the Academy Part II | Take the worker apart into bricks with contracts, run it on any runtime, connect it to anyone | PCSF-P |
 | 7 | [Build Physical AI Workers Ready for the Model Hardware Standard (The AI-Native Founders Academy Part IV)](https://github.com/panaversity/learn-physical-ai) | Graduates of the Academy Part III | Give the worker a body: sensors and actuators behind three checks, ready for MHS | PCPAI-F |
-| 8 | **AI vs. AI: Hands-On Ethical Hacking and Cyber Defense Against ARTEX-Class Attackers** (you are here) | Anyone who passes its Step 00; no other bootcamp required | Build and run a company network with AI, attack it only in your own lab, defend it, and build Sentinel, a security AI Worker that runs 24/7 | PCCD-F, then CCNA and SecAI+ |
+| 8 | **AI vs. AI in the Hackpocalypse: Hands-On Ethical Hacking and Cyber Defense** (you are here) | Anyone who passes its Step 00; no other bootcamp required | Build and run a company network with AI, attack it only in your own lab, defend it, and build Sentinel, a security AI Worker that runs 24/7 | PCCD-F, then CCNA and SecAI+ |
 
 The book's [Practise in a bootcamp](https://agentfactory.panaversity.org/how-to-use-this-book/#practise-in-a-bootcamp) says which one fits you.
 
