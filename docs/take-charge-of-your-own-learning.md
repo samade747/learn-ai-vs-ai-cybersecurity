@@ -34,7 +34,7 @@ Hold yourself to one rule: **if you can't explain what you submit, you haven't l
 
 1. Read Valmora's ask and write your "Done when" sentence in `NOTES.md`, as step 1 of the [Panaversity AI Method](panaversity-ai-method.md) asks.
 2. Under it, add one line of your own: **"By the end I want to understand …"**. Name one idea from the step you want to be able to explain, not just get working.
-3. Read the step's **Learn first** pages before you start. If one is hard going, note the question it leaves you with. You will answer it during the step.
+3. Read the step's **Learn first** pages before you start: the lessons under **Read in the book first** come first. If one is hard going, note the question it leaves you with. You will answer it during the step.
 
 ## During the step: make the AI teach you
 

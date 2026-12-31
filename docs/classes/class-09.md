@@ -8,13 +8,21 @@
 
 > 🤝 **Use Claude Code or [OpenCode](../set-up-opencode.md) for this class.** The prompts, the evidence and the grading are the same.
 >
-> 🛡️ **Our pick for the security work is OpenCode.** You choose the model, so one company's safety checks can't stop allowed work; and it can run free or entirely on your laptop ([all the reasons](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Its fence tests must pass first ([Step 00](../../step-00-ready-scoped-and-sworn/), instruction 10). The scope guard works only in Claude Code, so in OpenCode read every target before you approve it. **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).
+> 🛡️ **Test with OpenCode, build and fix with Claude Code** ([two agents, two jobs](../working-with-your-agent.md#two-agents-two-jobs)). In OpenCode you choose the model, so one company's safety checks can't stop allowed work; and it can run free or entirely on your laptop ([all the reasons](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Its fence tests must pass first ([Step 00](../../step-00-ready-scoped-and-sworn/), instruction 10). The scope guard works only in Claude Code, so in OpenCode read every target before you approve it. **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).
 
 ## Before class: read
 
 **Step 17.**
 
-> 📚 The book has no chapter on this step's subject (networking, servers, directories and endpoints are outside it), so this step links the official sources instead.
+**Read in the book first** (about 25 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 18, Security from the Ground Up**
+  - [18.6 One Directory for the Whole Company](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/security-from-the-ground-up/one-directory/)
+- **Chapter 27, Web Applications, Passwords and the Directory**
+  - [27.5 How Passwords Are Guessed, Stolen and Stored](https://aicybersecurity.panaversity.org/docs/attacking-safely/web-passwords-and-directory/passwords/)
+  - [27.6 Second Factors and Passkeys: Which Attack Does Each One Stop?](https://aicybersecurity.panaversity.org/docs/attacking-safely/web-passwords-and-directory/second-factors/)
+  - [27.7 From One Weak Account to the Whole Company](https://aicybersecurity.panaversity.org/docs/attacking-safely/web-passwords-and-directory/one-weak-account/)
+  - [27.8 What the Defender Sees](https://aicybersecurity.panaversity.org/docs/attacking-safely/web-passwords-and-directory/what-the-defender-sees/)
 
 **Official docs**
 
@@ -27,7 +35,15 @@
 
 **Step 18.**
 
-> 📚 The book has no chapter on this step's subject (networking, servers, directories and endpoints are outside it), so this step links the official sources instead.
+**Read in the book first** (about 25 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 28, A Report That Gets Things Fixed**
+  - [28.1 What Makes a Finding?](https://aicybersecurity.panaversity.org/docs/attacking-safely/a-report-that-gets-things-fixed/what-makes-a-finding/)
+  - [28.2 How Bad Is It, in the Client's Words?](https://aicybersecurity.panaversity.org/docs/attacking-safely/a-report-that-gets-things-fixed/how-bad-is-it/)
+  - [28.3 One Page for the Leaders](https://aicybersecurity.panaversity.org/docs/attacking-safely/a-report-that-gets-things-fixed/one-page-for-the-leaders/)
+  - [28.4 When AI Writes the Summary](https://aicybersecurity.panaversity.org/docs/attacking-safely/a-report-that-gets-things-fixed/when-ai-writes-the-summary/)
+  - [28.5 The Retest](https://aicybersecurity.panaversity.org/docs/attacking-safely/a-report-that-gets-things-fixed/the-retest/)
+  - [28.6 Telling a Stranger About Their Flaw](https://aicybersecurity.panaversity.org/docs/attacking-safely/a-report-that-gets-things-fixed/telling-a-stranger/)
 
 **Official docs**
 
@@ -37,7 +53,15 @@
 
 **Step 19.**
 
-> 📚 The book has no chapter on this step's subject (networking, servers, directories and endpoints are outside it), so this step links the official sources instead.
+**Read in the book first** (about 20 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 30, Walls Inside the Walls**
+  - [30.1 Why Isn't One Wall Enough?](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/walls-inside-the-walls/why-one-wall-isnt-enough/)
+  - [30.2 Zones, Closed by Default](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/walls-inside-the-walls/zones-closed-by-default/)
+  - [30.3 Zero Trust: Being Inside Proves Nothing](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/walls-inside-the-walls/zero-trust/)
+  - [30.6 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/walls-inside-the-walls/what-an-attacker-does/)
+
+**Helps too, and can wait:** [15.1 Access Lists: Standard and Extended, by Number and by Name](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/what-may-pass/access-lists/), [18.4 Least Privilege, for People, Programs and Agents](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/security-from-the-ground-up/least-privilege/).
 
 **Official docs**
 
@@ -62,7 +86,7 @@
 
 > 🏦 **Valmora's ask:** Farah knows most break-ins end at the directory, where one over-privileged account opens everything. She wants passwords that resist guessing and a directory where no single account is a master key.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-17.html) and `NOTES.md`.
 
 ### In class
 
@@ -134,7 +158,7 @@ Your sign-in resists small-scale guessing (lockout and rate limits fire, hashes 
 
 > 🏦 **Valmora's ask:** Farah has to take your findings to the board and to the regulator. She needs a report that a non-technical director understands in the first page and a fixer can act on in the rest, with proof that what you reported is really fixed.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-18.html) and `NOTES.md`.
 
 ### In class
 
@@ -206,7 +230,7 @@ The report's first page would let Farah brief the board, every finding has evide
 
 > 🏦 **Valmora's ask:** In the rival bank's robbery, the attackers got onto a staff desktop and walked straight to the payments server. Farah wants a network where getting one desktop gets you almost nothing.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-19.html) and `NOTES.md`.
 
 ### In class
 

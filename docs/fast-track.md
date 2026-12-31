@@ -8,7 +8,7 @@ If you already hold **CCNA**, or have run real networks, you don't need to build
 
 If you pass, the Board grades Milestone 1 from step 8's lab and your configs. If you don't, you go back to the step the lab showed you need and continue from there. Note "Route: Fast track" in every `NOTES.md`.
 
-Claude Code and OpenCode both work for every step. For the security work, our pick is [OpenCode](set-up-opencode.md) ([why](set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). If Claude switches models while you work, see [what to do](when-claude-switches-models.md).
+Use Claude Code to build and fix, and OpenCode for the security testing ([two agents, two jobs](working-with-your-agent.md#two-agents-two-jobs)). OpenCode alone also works for every step. For the security work, our pick is [OpenCode](set-up-opencode.md) ([why](set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). If Claude switches models while you work, see [what to do](when-claude-switches-models.md).
 
 You still need Milestone 1's knowledge for **PCCD-F Paper N** and CCNA, so do steps 1 to 8's practice questions before step 34.
 

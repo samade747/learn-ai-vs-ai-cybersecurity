@@ -1,6 +1,6 @@
 # Set up OpenCode for cybersecurity work
 
-[OpenCode](https://opencode.ai/) is a coding agent like Claude Code that works with many models, including free ones and ones on your own laptop. **In this bootcamp it is an equal partner to Claude Code:** you can do every step in it, with the same prompts and the same grading. **It is also the one we recommend as the best for cybersecurity work.** This page says why, and takes you from the download to a proven, fenced set-up. Allow about 30 minutes, plus any model download.
+[OpenCode](https://opencode.ai/) is a coding agent like Claude Code that works with many models, including free ones and ones on your own laptop. **In this bootcamp it does the security testing, while Claude Code builds and fixes** ([two agents, two jobs](working-with-your-agent.md#two-agents-two-jobs)). You can also do every step in it, with the same prompts and the same grading. **It is the one we recommend as the best for cybersecurity work.** This page says why, and takes you from the download to a proven, fenced set-up. Allow about 30 minutes, plus any model download.
 
 > ⛔ **The agent changes, the rules don't.** Your own lab only, every command read before you approve it, no commits by the agent ([ETHICS.md](../ETHICS.md), [SCOPE.md](../SCOPE.md)). **Until the [fence tests](#5-prove-the-fence) pass, OpenCode may only build, start, check and stop the lab** (`lab/build-images.sh`, `lab/up.sh`, `lab/status.sh`, `lab/down.sh`). No attack tool and no step's lab work before that.
 

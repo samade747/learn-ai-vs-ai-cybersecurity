@@ -1,9 +1,10 @@
-# Building in Go: the lab bridge, and optional exercises
+# Building in Go: the lab bridge, Raider, and optional exercises
 
 You use two languages in this bootcamp, each where it fits best:
 
-- **Sentinel is in TypeScript.** So is everything else that is graded, except one program.
+- **Sentinel is in TypeScript.** So is everything else that is graded, except two programs.
 - **The lab bridge is in Go,** and graded in Go. You build it in [step 14](../step-14-see-everything-think-like-an-attacker/) and extend it in [step 31](../step-31-sentinel-on-the-night-shift/).
+- **Raider, your practice attacker, is in Go too,** and graded in Go. You build it in [step 15](../step-15-recon-and-vulnerability-management/).
 
 ARTEX, the attack framework you learn to defend against, is written in Go too, and so are tools you run in the lab, such as Nuclei and ffuf. If you want more Go, most steps where you write a program have a **Go further** exercise: build it again in Go, run both on the same inputs, and compare. Those exercises are optional, never graded and never needed for a later step.
 
@@ -27,11 +28,17 @@ The bridge runs somewhere else: on the client's own network, unattended, on a ma
 
 **You don't need to know Go first.** The bridge is small, your agent explains each piece by comparing it with your TypeScript, and the Basics section of [A Tour of Go](https://go.dev/tour/) is enough to read it.
 
+## Why Raider is in Go
+
+- **You meet an attacker the way a defender does.** The FBI says that ARTEX is written in Go, and so are tools such as Nuclei and ffuf. A Go attacker is usually one file. You won't see Node or Python start, so you learn to spot it by what it does.
+- **It runs many things at once.** Raider starts several scans side by side, each with a time limit, and Go has that built in.
+- **You have just used Go.** You wrote the bridge in step 14, so the module, the pinned image and the checks are familiar.
+
 ## ARTEX in Go, Sentinel in TypeScript
 
 The FBI describes ARTEX as an open-source, multi-agent platform written in Go ([FBI FLASH, 13 November 2026](https://www.ic3.gov/CSA/2026/261113.pdf)). One published test found a single Go program with a Next.js web console inside it and a PostgreSQL database ([IT-Connect](https://www.it-connect.tech/i-tested-artex-the-ai-offensive-framework-the-fbi-fears/)). Its author's reasons for choosing Go aren't in our sources. The table shows what each language is good at.
 
-| | Go (ARTEX and the lab bridge) | TypeScript (Sentinel and Raider) |
+| | Go (ARTEX, Raider and the lab bridge) | TypeScript (Sentinel) |
 | --- | --- | --- |
 | **How it ships** | Usually one compiled file per system, with nothing else to install | JavaScript that needs a runtime: Node.js, or Cloudflare Workers |
 | **Where it fits best** | A program that runs unattended on a server or laptop, such as an agent, a bridge or a command-line tool | A web service at the edge, an MCP server, a web interface |
@@ -49,7 +56,7 @@ The FBI describes ARTEX as an open-source, multi-agent platform written in Go ([
 
 **The Go versions of Sentinel (steps 9 to 12) are for learning only and are never deployed.** They show you how much Queues, Durable Objects, Better Auth and Pi Durable do for you.
 
-**Where the optional versions stop.** The Go Sentinel stops after step 12: it has no incident Workflows, no approvals and no connection to the bridge, and in step 31 it only answers the test set so that you can compare scores. The TypeScript bridge stops after step 14: it sends findings, and step 31's approved actions are only in the Go bridge. The Go Raider does the same job as the TypeScript one, but later drills use the TypeScript Raider.
+**Where the optional versions stop.** The Go Sentinel stops after step 12: it has no incident Workflows, no approvals and no connection to the bridge, and in step 31 it only answers the test set so that you can compare scores. The TypeScript bridge stops after step 14: it sends findings, and step 31's approved actions are only in the Go bridge. The TypeScript Raider does the same job as the Go one, but later drills use the Go Raider.
 
 | Step | What you build | Where it goes in your fork |
 | --- | --- | --- |
@@ -61,7 +68,7 @@ The FBI describes ARTEX as an open-source, multi-agent platform written in Go ([
 | [12](../step-12-a-worker-that-wakes/) | Sentinel's worker | `go/cmd/sentinel` |
 | [14](../step-14-see-everything-think-like-an-attacker/) | The bridge again, in TypeScript, to compare | `tools/bridge-ts/` |
 | [15](../step-15-recon-and-vulnerability-management/) | Scan triage tool | `go/cmd/triage` |
-| [15](../step-15-recon-and-vulnerability-management/) | A Go version of Raider (the graded Raider stays TypeScript) | `go/cmd/raider` |
+| [15](../step-15-recon-and-vulnerability-management/) | Raider again, in TypeScript, to compare | `tools/raider-ts/` |
 | [21](../step-21-email-cloud-and-supply-chain/) | Phishing-triage tool | `go/cmd/mailtriage` |
 | [22](../step-22-detection-engineering/) | Detector for AI attack agents | `go/cmd/detector` |
 | [23](../step-23-valmoras-ai-support-worker/) | The support worker's tools | `go/cmd/support` |
@@ -81,20 +88,20 @@ If you only do three, do the subnet calculator (2), which is good practice befor
 
 ## The rules
 
-1. **One graded version.** The bridge is graded in Go, and everything else in TypeScript. The graded version is the one later steps build on and the one that stays running. The other version never replaces it.
-2. **Two places.** The bridge lives in `lab/bridge/` as its own small module. All optional Go code goes in `go/` as a single module: programs in `go/cmd/<name>`, shared code in `go/internal/`. Compiled files go in `go/bin/`, which git ignores.
-3. **Nothing to install.** Your agent runs Go in the official [`golang` Docker image](https://hub.docker.com/_/golang), with the version pinned and only that module and the test data it needs mounted. Raider is the one exception when it runs: it has to start tools in the Kali container, so your agent builds it in the image for your computer's system and you run the file from `go/bin/`. Never mount Docker's own socket into a container to get round this: it gives that container control of your whole Docker, and in effect your computer.
+1. **One graded version.** The bridge and Raider are graded in Go, and everything else in TypeScript. The graded version is the one later steps build on and the one that stays running. The other version never replaces it.
+2. **Two places.** The bridge lives in `lab/bridge/` and Raider in `raider/`, each as its own small module. All optional Go code goes in `go/` as a single module: programs in `go/cmd/<name>`, shared code in `go/internal/`. Compiled files go in `go/bin/`, and Raider's in `raider/bin/`. Git ignores both.
+3. **Nothing to install.** Your agent runs Go in the official [`golang` Docker image](https://hub.docker.com/_/golang), with the version pinned and only that module and the test data it needs mounted. Raider is the one exception when it runs: it has to start tools in the Kali container, so your agent builds it in the image for your computer's system and you run the file from `raider/bin/`. Never mount Docker's own socket into a container to get round this: it gives that container control of your whole Docker, and in effect your computer.
 4. **Same inputs, same answers.** Use the same samples and test cases for both versions. When the answers differ, find out which is wrong; sometimes it is the TypeScript.
 5. **Same rails.** Own lab only, synthetic data only, services bound to `127.0.0.1`, no secrets in code, and a person approves every action. The scope guard and [ETHICS.md](../ETHICS.md) apply to Go exactly as they do to TypeScript.
 6. **Few dependencies.** Prefer Go's standard library, and commit `go.mod` and `go.sum`. Before you add a package, ask your agent who maintains it, and check it with `govulncheck`.
 7. **Errors are never ignored.** In a security tool, a skipped error is a door left open. Run `go vet` and the tests with the race detector before you say it works.
 8. **Write down the comparison.** End each exercise with three lines in the step's `NOTES.md`: what was easier in Go, what was harder, and which one you would give a client and why.
 
-## Raider in Go, and what we don't build
+## What keeps Raider safe, and what we don't build
 
-**Raider** is built in TypeScript in [step 15](../step-15-recon-and-vulnerability-management/), and that version is the graded one. Step 15 also has an optional exercise to build the same attacker in Go, the language the real ARTEX uses, which makes the comparison honest: you learn to spot a Go attacker by its behaviour, not by looking for a Node or Python runtime. Both versions stay inside your fork and the sealed lab, and neither is ever shared. What keeps a practice attacker safe is the sealed network, the check Raider makes on every command and the synthetic data, not the language it is written in. The Go version keeps the same check and passes the same refusal tests before its first run.
+**Raider** stays inside your fork and the sealed lab, in either language, and is never shared. What keeps a practice attacker safe is the sealed network, the check Raider makes on every command and the synthetic data, not the language it is written in. Its refusal tests must pass before its first run. Step 15 has an optional exercise to build it again in TypeScript, with the same check and the same tests.
 
-**No other attack tools, and never ARTEX's own code.** Beyond Raider, don't write attack tools in Go here, and never download, read, build or run ARTEX's own code or its forks ([the adversary](the-adversary.md#study-the-real-artex-never-run-it)).
+**No other attack tools, and never ARTEX's own code.** Beyond Raider, don't write attack tools here, and never download, read, build or run ARTEX's own code or its forks ([the adversary](the-adversary.md#study-the-real-artex-never-run-it)).
 
 ## Learn enough Go
 

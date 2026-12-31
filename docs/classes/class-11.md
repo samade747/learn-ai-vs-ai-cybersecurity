@@ -6,11 +6,28 @@
 
 > 🤝 **Use Claude Code or [OpenCode](../set-up-opencode.md) for this class.** The prompts, the evidence and the grading are the same.
 >
-> 🛡️ **Our pick for the security work is OpenCode.** You choose the model, so one company's safety checks can't stop allowed work; and it can run free or entirely on your laptop ([all the reasons](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Its fence tests must pass first ([Step 00](../../step-00-ready-scoped-and-sworn/), instruction 10). The scope guard works only in Claude Code, so in OpenCode read every target before you approve it. **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).
+> 🛡️ **Test with OpenCode, build and fix with Claude Code** ([two agents, two jobs](../working-with-your-agent.md#two-agents-two-jobs)). In OpenCode you choose the model, so one company's safety checks can't stop allowed work; and it can run free or entirely on your laptop ([all the reasons](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Its fence tests must pass first ([Step 00](../../step-00-ready-scoped-and-sworn/), instruction 10). The scope guard works only in Claude Code, so in OpenCode read every target before you approve it. **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).
 
 ## Before class: read
 
 **Step 23.**
+
+**Read in the book first** (about 35 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 36, How AI Models Work**
+  - [36.2 Machines That Read and Write](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/how-ai-models-work/machines-that-read-and-write/)
+  - [36.6 What Belongs in a Prompt?](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/how-ai-models-work/prompts/)
+- **Chapter 37, The Data Behind the AI**
+  - [37.4 An AI That Looks Things Up](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/the-data-behind-the-ai/an-ai-that-looks-things-up/)
+- **Chapter 38, An AI System's Life, and Its Threats**
+  - [38.1 From the Idea to the Last Day](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/an-ai-systems-life/from-idea-to-last-day/)
+  - [38.2 A Person in the Loop](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/an-ai-systems-life/a-person-in-the-loop/)
+  - [38.3 Two Lists of Ten](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/an-ai-systems-life/two-lists-of-ten/)
+  - [38.5 A Threat Model, Worked Through](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/an-ai-systems-life/a-threat-model-worked-through/)
+
+**Helps too, and can wait:** [36.1 The AI Family Tree](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/how-ai-models-work/the-family-tree/), [36.3 Four Ways to Learn](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/how-ai-models-work/four-ways-to-learn/), [36.4 Making a Model Fit](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/how-ai-models-work/making-a-model-fit/), [36.5 Is It Any Good?](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/how-ai-models-work/is-it-any-good/), [37.1 Tables, Forms and Free Text](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/the-data-behind-the-ai/three-kinds-of-data/), [37.2 Where Does This Come From?](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/the-data-behind-the-ai/where-does-it-come-from/), [37.3 Clean, but Not Too Clean](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/the-data-behind-the-ai/clean-but-not-too-clean/), [37.5 A Mark in the Picture](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/the-data-behind-the-ai/a-mark-in-the-picture/), [38.4 Where Do You Look It Up?](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/an-ai-systems-life/where-do-you-look-it-up/).
+
+**Go deeper, in *The AI Agent Factory*:**
 
 - [Chapter 17: Building Connectors](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/): building an MCP server's tools well
 - [Chapter 22: Agent SDKs](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/): the harness that runs the worker's loop
@@ -25,6 +42,21 @@
 
 **Step 24.**
 
+**Read in the book first** (about 25 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 39, Prompt Injection and Too Much Power**
+  - [39.1 An Order in the Text](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/injection-and-too-much-power/an-order-in-the-text/)
+  - [39.2 Talking It Round](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/injection-and-too-much-power/talking-it-round/)
+  - [39.3 Too Much Power](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/injection-and-too-much-power/too-much-power/)
+  - [39.4 Whose Fault Is the Answer?](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/injection-and-too-much-power/whose-fault-is-the-answer/)
+  - [39.5 Reading the Evidence](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/injection-and-too-much-power/reading-the-evidence/)
+- **Chapter 41, Controls at the Model and the Gate**
+  - [41.1 The Guard Beside the Model](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/controls-at-the-gate/the-guard-beside-the-model/)
+
+**Helps too, and can wait:** [41.4 From the Wish to the Control](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/controls-at-the-gate/from-the-wish-to-the-control/).
+
+**Go deeper, in *The AI Agent Factory*:**
+
 - [Chapter 28: Guardrails and Agent Security](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/): prompt injection, layers of defence, least privilege, hooks and failing closed
 - [Chapter 7: The Authority Envelope](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/): the authority envelope: the line a tricked worker still can't cross
 
@@ -37,6 +69,19 @@
 - [Llama Guard 3 on Workers AI](https://developers.cloudflare.com/workers-ai/models/llama-guard-3-8b/): the default guardrail: Llama Guard 3 on Workers AI
 
 **Step 25.**
+
+**Read in the book first** (about 25 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 40, Poisoned Memory, Tools and Models**
+  - [40.1 Who Taught It That?](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/poisoned-before-you-begin/who-taught-it-that/)
+  - [40.2 A Door That Nobody Sees](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/poisoned-before-you-begin/a-door-nobody-sees/)
+  - [40.3 Everything That Came in a Box](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/poisoned-before-you-begin/everything-that-came-in-a-box/)
+  - [40.4 What Somebody Can Take Out](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/poisoned-before-you-begin/what-somebody-can-take-out/)
+  - [40.6 Which Control Helps Now?](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/poisoned-before-you-begin/which-control-now/)
+
+**Helps too, and can wait:** [40.5 Slow and Expensive on Purpose](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/poisoned-before-you-begin/slow-and-expensive-on-purpose/).
+
+**Go deeper, in *The AI Agent Factory*:**
 
 - [Chapter 31: Self-Improving AI Workers](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/): governed learning: how a worker improves without being poisoned
 - [Chapter 28: Guardrails and Agent Security](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/): layers of defence around tools
@@ -65,7 +110,7 @@
 
 > 🏦 **Valmora's ask:** Valmora's customers want answers at 11 p.m. Farah has approved a pilot AI support worker, on one condition: before it talks to a single customer, you show her everything it can touch and everyone who can talk to it.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-23.html) and `NOTES.md`.
 
 ### In class
 
@@ -131,7 +176,7 @@ The worker answers a synthetic ticket correctly using its tools, a refund become
 
 > 🏦 **Valmora's ask:** Farah read that an AI agent at another company was told, by a line hidden in an email, to forward customer data. She wants to see that Valmora's worker can be fooled, and then that being fooled no longer matters.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-24.html) and `NOTES.md`.
 
 ### In class
 
@@ -209,7 +254,7 @@ Before hardening, at least one planted instruction steers the worker; after hard
 
 > 🏦 **Valmora's ask:** Farah's question after milestone 4 was "what if the worker learns something false, or a tool it trusts is swapped?" She wants the support worker's memory, tools and model to be as checked as the bank's code.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-25.html) and `NOTES.md`.
 
 ### In class
 

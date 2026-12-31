@@ -10,7 +10,19 @@
 
 **Step 04.**
 
-> 📚 The book has no chapter on this step's subject (networking, servers, directories and endpoints are outside it), so this step links the official sources instead.
+**Read in the book first** (about 25 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 10, Wireless**
+  - [10.1 Radio, Bands and Channels](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/wireless/radio-bands-and-channels/)
+  - [10.2 Signal and Interference](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/wireless/signal-and-interference/)
+  - [10.3 WPA2, WPA3, and Who May Join](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/wireless/who-may-join/)
+  - [10.4 Access Points, Alone and with a Controller](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/wireless/access-points-and-controllers/)
+  - [10.5 When a Client Can't Connect](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/wireless/when-a-client-cant-connect/)
+  - [10.6 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/wireless/what-an-attacker-does/)
+- **Chapter 14, Who May Touch the Network?**
+  - [14.3 Port Security and Storm Control](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/who-may-touch-the-network/port-security-and-storm-control/)
+
+**Helps too, and can wait:** [14.1 Who May Log In? Local Users and AAA](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/who-may-touch-the-network/who-may-log-in/).
 
 **Official docs**
 
@@ -20,7 +32,22 @@
 
 **Step 05.**
 
-> 📚 The book has no chapter on this step's subject (networking, servers, directories and endpoints are outside it), so this step links the official sources instead.
+**Read in the book first** (about 45 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 11, Routing**
+  - [11.1 Reading a Routing Table](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/routing/reading-a-routing-table/)
+  - [11.2 Which Route Wins?](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/routing/which-route-wins/)
+  - [11.3 Network Routes, Host Routes and the Default Route](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/routing/static-routes/)
+  - [11.4 A Spare Route: Floating Static](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/routing/floating-static/)
+  - [11.5 The Same in IPv6, and Finding a Route Fault](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/routing/ipv6-routes-and-faults/)
+  - [11.6 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/routing/what-an-attacker-does/)
+- **Chapter 12, Routers That Talk to Each Other**
+  - [12.1 What OSPF Shares, and the Router ID](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/routers-that-talk/what-ospf-shares/)
+  - [12.2 Neighbours, and Why They Fail](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/routers-that-talk/neighbours/)
+  - [12.3 Point-to-Point Links, and Choosing the DR and BDR](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/routers-that-talk/dr-and-bdr/)
+  - [12.4 OSPFv3 for IPv6](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/routers-that-talk/ospfv3/)
+  - [12.5 Two Gateways That Look Like One](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/routers-that-talk/hsrp-and-vrrp/)
+  - [12.6 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/routers-that-talk/what-an-attacker-does/)
 
 **Official docs**
 
@@ -44,7 +71,7 @@
 
 > 🏦 **Valmora's ask:** A contractor once plugged a laptop into a branch wall socket and got the staff network. Farah wants the network to ask who you are before it lets you in, and branch Wi-Fi where a guest can never reach a teller.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-04.html) and `NOTES.md`.
 
 ### In class
 
@@ -108,7 +135,7 @@ A staff desktop that signs in lands in the staff VLAN; one that doesn't is block
 
 > 🏦 **Valmora's ask:** When a branch's link to head office went down last year, its tellers sat idle for four hours. Farah wants every branch to find another path on its own, in seconds, and to know why each packet goes the way it does.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-05.html) and `NOTES.md`.
 
 ### In class
 

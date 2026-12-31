@@ -10,6 +10,8 @@
 
 **Go straight to the course:** [How to use this bootcamp](#how-to-use-this-bootcamp-the-ai-teaches-you) · [Start with Step 00](step-00-ready-scoped-and-sworn/) · [At a glance](#at-a-glance) · [What you build](#what-you-build) · [Who it is for](#who-it-is-for) · [Roadmap](#roadmap)
 
+**Updates and news:** follow the [WhatsApp channel](https://whatsapp.com/channel/0029Vb9teiC3LdQdG3IT7v0E) for the bootcamp and [its book](https://aicybersecurity.panaversity.org).
+
 <p align="center">
   <a href="https://www.youtube.com/watch?v=cAlZ1wzpif8">
     <img src="https://img.youtube.com/vi/cAlZ1wzpif8/maxresdefault.jpg" alt="Watch on YouTube: The AI Hackpocalypse Explained, a video by MARK&amp;AI" width="720">
@@ -237,15 +239,15 @@ Nothing physical is needed. Every router, switch and server is a small container
 
 Tested on an Apple Silicon Mac on 20 December 2026: the core lab started in seconds and used about 1.1 GB; with the servers, intrusion detection and Wazuh running, the whole lab used about 6.2 GB. **A laptop with 16 GB of memory is the target minimum**, with Wazuh run only in the steps that need it. Windows laptops (WSL2) and Intel Macs are still being tested. [The practice network](docs/the-practice-network.md) has the topology, the address plan and the test results.
 
-## How you work: Claude Code and OpenCode, equal partners
+## How you work: Claude Code builds, OpenCode tests
 
-You work with an AI coding agent, and you choose which one: **Claude Code** (the **Code** tab in Claude Desktop) or **[OpenCode](docs/set-up-opencode.md)**. Either one can do every step, with the same prompts, the same evidence and the same grading. When this bootcamp says **"your agent"**, it means the one you are using.
+You work with two AI coding agents, and each has its job ([two agents, two jobs](docs/working-with-your-agent.md#two-agents-two-jobs)). **Claude Code** (the **Code** tab in Claude Desktop) plans, builds and fixes. **[OpenCode](docs/set-up-opencode.md)**, with an open-weight or local model that you choose, does the security testing in your own lab, because Claude's safety checks can stop that work even when you are defending. The rails are the same in both. OpenCode alone can also do every step, with the same prompts, evidence and grading. When this bootcamp says **"your agent"**, it means the one you are using.
 
-You never type in a terminal, apart from a few set-up commands and secrets. You open your fork's folder in your agent and work in **one thread per step**: type `Teach me step 05` (with your step's number), and your agent teaches the step and asks you questions as you go. Your agent runs every command, on the lab's Linux machine (WSL2 on Windows, Docker Desktop or OrbStack on a Mac), and you approve each one and ask it to explain it. You review, commit, tag and push in **GitHub Desktop**. [Working with your agent](docs/working-with-your-agent.md) shows the set-up for both.
+You never type in a terminal, apart from a few set-up commands and secrets. You open your fork's folder in your agent and work in **one thread per step**: type `Teach me step 05` (with your step's number), and your agent teaches the step and asks you questions as you go. Your agent runs every command, on the lab's Linux machine (WSL2 on Windows, Docker Desktop or OrbStack on a Mac), and you approve each one and ask it to explain it. You review, commit, tag and push in **GitHub Desktop**. [Working with your agent](docs/working-with-your-agent.md) shows the set-up for both. To learn Claude Code in depth, read [Chapter 12, Agentic Coding](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/overview/), in our book, The AI Agent Factory.
 
 | | Claude Code | OpenCode |
 | --- | --- | --- |
-| Use it for | Every step | Every step, and our pick for the security work |
+| Use it for | Architecture, building, patches and fixes | Repeating the steps' attacks in the lab, fuzzing your own code, testing detections; every step, if it is your only agent |
 | Models | Claude | The one you choose, including free ones and ones on your own laptop |
 | Cost | A paid Claude plan (Pro or above) | Can be free |
 | Checks targets against `SCOPE.md` | The scope guard blocks them for you | You read every target before you approve it |
@@ -308,7 +310,7 @@ You sit **PCCD-F, Panaversity Certified Cyber Defender: Foundations** first, at 
 | **Paper N** (Network) | Cisco CCNA 200-301 v2.0 | 100 questions, 120 minutes | 1 Network infrastructure and connectivity (25); 2 Switching and network access (25); 3 IP routing (20); 4 Network services and security (20); 5 AI, and network operations and management (10) |
 | **Paper S** (Secure AI) | CompTIA SecAI+ (CY0-001) | 60 questions, 60 minutes | 1 Basic AI concepts related to cybersecurity (10); 2 Securing AI systems (24); 3 AI-assisted security (14); 4 AI governance, risk and compliance (12) |
 
-Pass each paper at 75 percent, with no domain below 60 percent. **A pass on Paper N is your signal to book CCNA, and a pass on Paper S to book SecAI+**, in either order. Every build step ends with ten practice questions tagged by paper and domain, and step 36 has two timed mocks of each paper with a readiness gate. The [PCCD-F exam guide](docs/pccd-f-exam-guide.md) has the blueprint, and the [certification map](docs/certification-map.md) shows which steps cover each domain.
+Pass each paper at 75 percent, with no domain below 60 percent. **A pass on Paper N is your signal to book CCNA, and a pass on Paper S to book SecAI+**, in either order. Every step ends with ten practice questions (370 in all), tagged by paper and domain (step 28's are bootcamp only). Half of them are on shared cases (a longer case with several questions), and every step's questions have [their own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/). Step 36 has two timed mocks of each paper with a readiness gate. The [PCCD-F exam guide](docs/pccd-f-exam-guide.md) has the blueprint, and the [certification map](docs/certification-map.md) shows which steps cover each domain.
 
 Please read these plainly:
 
@@ -337,9 +339,15 @@ Here is the kind of thing these checks catch. A sign-in page answers `200 OK` to
 
 ## How you learn: Read, Build, Defend
 
-This bootcamp is taught with the **[Panaversity AI Learning Framework (PALF): Read, Build, Defend](docs/ai-learning-framework.md)**. **Read** the official docs and the book's chapters on governing and securing AI Workers at home, for understanding. **Build** each step in your own fork, for skill. **Defend** your work, through AI versus AI drills, AI-closed checks, seven recorded defences and grading against a public rubric, for proof that someone else can check. Competence first; the certificate follows.
+This bootcamp is taught with the **[Panaversity AI Learning Framework (PALF): Read, Build, Defend](docs/ai-learning-framework.md)**. **Read** the lessons that the step names in our book at home, for understanding. **Build** each step in your own fork, for skill. **Defend** your work, through AI versus AI drills, AI-closed checks, seven recorded defences and grading against a public rubric, for proof that someone else can check. Competence first; the certificate follows.
 
-The book, *The AI Agent Factory*, covers how to govern and secure AI Workers and the code that runs them, but it has no chapters on networking, servers, directories, endpoints or forensics. So milestones 1 to 4 link official sources (Cisco's CCNA exam topics, MITRE ATT&CK, OWASP, CIS, NIST and each tool's docs), and milestones 5 to 7 link the book.
+This bootcamp has its own book, [*AI vs. AI: Learn Cyber Security in the Age of AI Attackers*](https://aicybersecurity.panaversity.org), free to read online. **The two belong together: the book explains, and the bootcamp builds.**
+
+- **From a step to the book.** Every step opens its **Learn first** section with the lessons to read before you start. The book has [the whole list on one page](https://aicybersecurity.panaversity.org/docs/bootcamp-map/).
+- **From the book to a step.** Every lesson and chapter shows, under its title, which topics of CCNA, SecAI+ and PCCD-F it covers, and which steps it prepares.
+- **For the exams.** The book's [exam map](https://aicybersecurity.panaversity.org/docs/exam-map/) names the lessons for every exam topic, and the [PCCD-F exam guide](docs/pccd-f-exam-guide.md) the chapters for every domain.
+
+Where a step builds an AI worker, it also links [*The AI Agent Factory*](https://agentfactory.panaversity.org/), our book on building and governing AI Workers. And every step links the official sources: Cisco's exam topics, MITRE ATT&CK, OWASP, CIS, NIST and each tool's docs.
 
 ## Getting started
 
@@ -354,7 +362,9 @@ The book, *The AI Agent Factory*, covers how to govern and secure AI Workers and
 
 > 💬 **Have a question? [Create an issue](https://github.com/panaversity/learn-ai-vs-ai-cybersecurity/issues).** Name the step in the title. Never paste a key, a password, a token or anything from a real system.
 
-Two skills come with your fork: the [work-checker](docs/work-checker.md), which checks a step before you commit it (including that nothing secret or real is in it), and [practice-questions](docs/practice-questions.md), which asks you a step's questions (and step 35's 40 AI basics questions) one at a time and runs step 36's mocks as timed sittings.
+> 📣 **Updates and the latest news** come to the [WhatsApp channel](https://whatsapp.com/channel/0029Vb9teiC3LdQdG3IT7v0E). Use this link and not a search, because anybody can copy the name of a channel.
+
+Two skills come with your fork: the [work-checker](docs/work-checker.md), which checks a step before you commit it (including that nothing secret or real is in it), and [practice-questions](docs/practice-questions.md), which asks you a step's questions (and step 35's 40 AI basics questions) one at a time, explains them and runs step 36's mocks as timed sittings.
 
 ### What it costs
 
@@ -364,87 +374,89 @@ Every security tool in the default path is free, and Cloudflare's and Neon's fre
 
 The bootcamp has Step 00, **33 build steps in seven milestones** with a recorded defence at the end of each, and **3 exam steps**. Milestone 1 teaches networking itself, done with AI, and covers every domain of CCNA v2.0. Milestone 2 builds Sentinel and starts the bank. The rest covers the whole company and its AI.
 
+The **Practice** column opens each step's ten practice questions on their own page, where a case stays on the screen beside its questions. Answer them after you finish the step. The four mocks ([Paper N Mock A](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/mock-n-a.html), [Paper N Mock B](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/mock-n-b.html), [Paper S Mock A](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/mock-s-a.html), [Paper S Mock B](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/mock-s-b.html)) wait until step 36.
+
 #### Before you start
 
-| Step | Title | CCNA domains | SecAI+ domains | Class | Instructions |
-| --- | --- | --- | --- | --- | --- |
-| 00 | [Ready, Scoped and Sworn](step-00-ready-scoped-and-sworn/) | — | 4 | before 1 | Ready to build |
+| Step | Title | CCNA domains | SecAI+ domains | Class | Instructions | Practice |
+| --- | --- | --- | --- | --- | --- | --- |
+| 00 | [Ready, Scoped and Sworn](step-00-ready-scoped-and-sworn/) | — | 4 | before 1 | Ready to build | [Quiz 0](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-00.html) |
 
 #### Milestone 1: Networking with AI
 
-| Step | Title | CCNA domains | SecAI+ domains | Class | Instructions |
-| --- | --- | --- | --- | --- | --- |
-| 01 | [How Networks Work, and Cisco IOS](step-01-how-networks-work-and-cisco-ios/) | 1, 4 | — | 1 | Ready to build |
-| 02 | [Address Plan and Subnetting at Exam Speed](step-02-address-plan-and-subnetting/) | 1 | — | 2 | Ready to build |
-| 03 | [Switching](step-03-switching/) | 2 | — | 2 | Ready to build |
-| 04 | [Wireless and Network Access](step-04-wireless-and-network-access/) | 2 | — | 3 | Ready to build |
-| 05 | [Routing Between Sites](step-05-routing-between-sites/) | 3 | — | 3 | Ready to build |
-| 06 | [Network Services and Security Basics](step-06-network-services-and-security/) | 4 | — | 4 | Ready to build |
-| 07 | [AI and the Network as Code](step-07-the-network-as-code/) | 5 | 3, 4 | 4 | Ready to build |
-| 08 | [Troubleshoot the Whole Network](step-08-troubleshoot-the-whole-network/) (Defence) | 1, 2, 3, 4, 5 | — | 5 | Ready to build |
+| Step | Title | CCNA domains | SecAI+ domains | Class | Instructions | Practice |
+| --- | --- | --- | --- | --- | --- | --- |
+| 01 | [How Networks Work, and Cisco IOS](step-01-how-networks-work-and-cisco-ios/) | 1, 4 | — | 1 | Ready to build | [Quiz 1](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-01.html) |
+| 02 | [Address Plan and Subnetting at Exam Speed](step-02-address-plan-and-subnetting/) | 1 | — | 2 | Ready to build | [Quiz 2](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-02.html) |
+| 03 | [Switching](step-03-switching/) | 2 | — | 2 | Ready to build | [Quiz 3](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-03.html) |
+| 04 | [Wireless and Network Access](step-04-wireless-and-network-access/) | 2 | — | 3 | Ready to build | [Quiz 4](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-04.html) |
+| 05 | [Routing Between Sites](step-05-routing-between-sites/) | 3 | — | 3 | Ready to build | [Quiz 5](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-05.html) |
+| 06 | [Network Services and Security Basics](step-06-network-services-and-security/) | 4 | — | 4 | Ready to build | [Quiz 6](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-06.html) |
+| 07 | [AI and the Network as Code](step-07-the-network-as-code/) | 5 | 3, 4 | 4 | Ready to build | [Quiz 7](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-07.html) |
+| 08 | [Troubleshoot the Whole Network](step-08-troubleshoot-the-whole-network/) (Defence) | 1, 2, 3, 4, 5 | — | 5 | Ready to build | [Quiz 8](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-08.html) |
 
 #### Milestone 2: Build Sentinel and the company
 
-| Step | Title | CCNA domains | SecAI+ domains | Class | Instructions |
-| --- | --- | --- | --- | --- | --- |
-| 09 | [TypeScript, Zod and Your First Worker](step-09-typescript-zod-and-your-first-worker/) | 5 | — | 6 | Ready to build |
-| 10 | [Sentinel's MCP Server](step-10-sentinels-mcp-server/) | 5 | 2, 3 | 6 | Ready to build |
-| 11 | [Companies, People and Records](step-11-companies-people-and-records/) | — | 2 | 7 | Ready to build |
-| 12 | [A Worker That Wakes](step-12-a-worker-that-wakes/) | — | 3 | 7 | Ready to build |
-| 13 | [Valmora HQ: Start It, Map It, Harden It](step-13-valmora-hq-start-map-harden/) | 1, 2, 4 | — | 7 | Ready to build |
-| 14 | [See Everything, Then Think Like an Attacker](step-14-see-everything-think-like-an-attacker/) (Defence) | 4 | 1, 3 | 8 | Ready to build |
+| Step | Title | CCNA domains | SecAI+ domains | Class | Instructions | Practice |
+| --- | --- | --- | --- | --- | --- | --- |
+| 09 | [TypeScript, Zod and Your First Worker](step-09-typescript-zod-and-your-first-worker/) | 5 | — | 6 | Ready to build | [Quiz 9](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-09.html) |
+| 10 | [Sentinel's MCP Server](step-10-sentinels-mcp-server/) | 5 | 2, 3 | 6 | Ready to build | [Quiz 10](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-10.html) |
+| 11 | [Companies, People and Records](step-11-companies-people-and-records/) | — | 2 | 7 | Ready to build | [Quiz 11](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-11.html) |
+| 12 | [A Worker That Wakes](step-12-a-worker-that-wakes/) | — | 3 | 7 | Ready to build | [Quiz 12](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-12.html) |
+| 13 | [Valmora HQ: Start It, Map It, Harden It](step-13-valmora-hq-start-map-harden/) | 1, 2, 4 | — | 7 | Ready to build | [Quiz 13](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-13.html) |
+| 14 | [See Everything, Then Think Like an Attacker](step-14-see-everything-think-like-an-attacker/) (Defence) | 4 | 1, 3 | 8 | Ready to build | [Quiz 14](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-14.html) |
 
 #### Milestone 3: Ethical hacking on your own lab
 
-| Step | Title | CCNA domains | SecAI+ domains | Class | Instructions |
-| --- | --- | --- | --- | --- | --- |
-| 15 | [Recon and Vulnerability Management](step-15-recon-and-vulnerability-management/) | — | 3 | 8 | Ready to build |
-| 16 | [Web Application Attacks](step-16-web-application-attacks/) | — | 3 | 8 | Ready to build |
-| 17 | [Passwords and the Directory](step-17-passwords-and-the-directory/) | 4 | — | 9 | Ready to build |
-| 18 | [Write It Up](step-18-write-it-up/) (Defence) | — | 3 | 9 | Ready to build |
+| Step | Title | CCNA domains | SecAI+ domains | Class | Instructions | Practice |
+| --- | --- | --- | --- | --- | --- | --- |
+| 15 | [Recon and Vulnerability Management](step-15-recon-and-vulnerability-management/) | — | 3 | 8 | Ready to build | [Quiz 15](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-15.html) |
+| 16 | [Web Application Attacks](step-16-web-application-attacks/) | — | 3 | 8 | Ready to build | [Quiz 16](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-16.html) |
+| 17 | [Passwords and the Directory](step-17-passwords-and-the-directory/) | 4 | — | 9 | Ready to build | [Quiz 17](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-17.html) |
+| 18 | [Write It Up](step-18-write-it-up/) (Defence) | — | 3 | 9 | Ready to build | [Quiz 18](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-18.html) |
 
 #### Milestone 4: Defend the network
 
-| Step | Title | CCNA domains | SecAI+ domains | Class | Instructions |
-| --- | --- | --- | --- | --- | --- |
-| 19 | [Segmentation and Zero Trust](step-19-segmentation-and-zero-trust/) | 4 | — | 9 | Ready to build |
-| 20 | [Endpoints](step-20-endpoints/) | — | 3 | 10 | Ready to build |
-| 21 | [Email, Cloud and Supply Chain](step-21-email-cloud-and-supply-chain/) | — | 2, 3 | 10 | Ready to build |
-| 22 | [Detection Engineering](step-22-detection-engineering/) (Defence) | — | 3 | 10 | Ready to build |
+| Step | Title | CCNA domains | SecAI+ domains | Class | Instructions | Practice |
+| --- | --- | --- | --- | --- | --- | --- |
+| 19 | [Segmentation and Zero Trust](step-19-segmentation-and-zero-trust/) | 4 | — | 9 | Ready to build | [Quiz 19](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-19.html) |
+| 20 | [Endpoints](step-20-endpoints/) | — | 3 | 10 | Ready to build | [Quiz 20](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-20.html) |
+| 21 | [Email, Cloud and Supply Chain](step-21-email-cloud-and-supply-chain/) | — | 2, 3 | 10 | Ready to build | [Quiz 21](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-21.html) |
+| 22 | [Detection Engineering](step-22-detection-engineering/) (Defence) | — | 3 | 10 | Ready to build | [Quiz 22](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-22.html) |
 
 #### Milestone 5: Secure the AI systems
 
-| Step | Title | CCNA domains | SecAI+ domains | Class | Instructions |
-| --- | --- | --- | --- | --- | --- |
-| 23 | [Valmora's AI Support Worker](step-23-valmoras-ai-support-worker/) | — | 1, 2 | 11 | Ready to build |
-| 24 | [Prompt Injection and Too Much Power](step-24-prompt-injection-and-too-much-power/) | — | 2 | 11 | Ready to build |
-| 25 | [Poisoned Memory, Tools and Models](step-25-poisoned-memory-tools-and-models/) | — | 1, 2 | 11 | Ready to build |
-| 26 | [Data Leaks and AI in Production](step-26-data-leaks-and-ai-in-production/) | — | 2, 4 | 12 | Ready to build |
-| 27 | [AI Red Team in CI](step-27-ai-red-team-in-ci/) (Defence) | — | 1, 2, 3 | 12 | Ready to build |
+| Step | Title | CCNA domains | SecAI+ domains | Class | Instructions | Practice |
+| --- | --- | --- | --- | --- | --- | --- |
+| 23 | [Valmora's AI Support Worker](step-23-valmoras-ai-support-worker/) | — | 1, 2 | 11 | Ready to build | [Quiz 23](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-23.html) |
+| 24 | [Prompt Injection and Too Much Power](step-24-prompt-injection-and-too-much-power/) | — | 2 | 11 | Ready to build | [Quiz 24](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-24.html) |
+| 25 | [Poisoned Memory, Tools and Models](step-25-poisoned-memory-tools-and-models/) | — | 1, 2 | 11 | Ready to build | [Quiz 25](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-25.html) |
+| 26 | [Data Leaks and AI in Production](step-26-data-leaks-and-ai-in-production/) | — | 2, 4 | 12 | Ready to build | [Quiz 26](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-26.html) |
+| 27 | [AI Red Team in CI](step-27-ai-red-team-in-ci/) (Defence) | — | 1, 2, 3 | 12 | Ready to build | [Quiz 27](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-27.html) |
 
 #### Milestone 6: Stop the bank robbery pattern
 
-| Step | Title | CCNA domains | SecAI+ domains | Class | Instructions |
-| --- | --- | --- | --- | --- | --- |
-| 28 | [OTP Done Right](step-28-otp-done-right/) | — | — | 13 | Ready to build |
-| 29 | [Account Takeover and Money Mules](step-29-account-takeover-and-money-mules/) | — | 3 | 13 | Ready to build |
-| 30 | [The Inside Job](step-30-the-inside-job/) (Defence) | — | 4 | 13 | Ready to build |
+| Step | Title | CCNA domains | SecAI+ domains | Class | Instructions | Practice |
+| --- | --- | --- | --- | --- | --- | --- |
+| 28 | [OTP Done Right](step-28-otp-done-right/) | — | — | 13 | Ready to build | [Quiz 28](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-28.html) |
+| 29 | [Account Takeover and Money Mules](step-29-account-takeover-and-money-mules/) | — | 3 | 13 | Ready to build | [Quiz 29](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-29.html) |
+| 30 | [The Inside Job](step-30-the-inside-job/) (Defence) | — | 4 | 13 | Ready to build | [Quiz 30](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-30.html) |
 
 #### Milestone 7: Respond, govern and prove it
 
-| Step | Title | CCNA domains | SecAI+ domains | Class | Instructions |
-| --- | --- | --- | --- | --- | --- |
-| 31 | [Sentinel on the Night Shift](step-31-sentinel-on-the-night-shift/) | — | 2, 3 | 14 | Ready to build |
-| 32 | [Incident Response and Governance](step-32-incident-response-and-governance/) | — | 3, 4 | 14 | Ready to build |
-| 33 | [Capstone: Secure Another Company](step-33-capstone-secure-another-company/) (Defence) | all | all | 15 | Ready to build |
+| Step | Title | CCNA domains | SecAI+ domains | Class | Instructions | Practice |
+| --- | --- | --- | --- | --- | --- | --- |
+| 31 | [Sentinel on the Night Shift](step-31-sentinel-on-the-night-shift/) | — | 2, 3 | 14 | Ready to build | [Quiz 31](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-31.html) |
+| 32 | [Incident Response and Governance](step-32-incident-response-and-governance/) | — | 3, 4 | 14 | Ready to build | [Quiz 32](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-32.html) |
+| 33 | [Capstone: Secure Another Company](step-33-capstone-secure-another-company/) (Defence) | all | all | 15 | Ready to build | [Quiz 33](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-33.html) |
 
 #### Exam steps: 34 to 36
 
-| Step | Title | CCNA domains | SecAI+ domains | Class | Instructions |
-| --- | --- | --- | --- | --- | --- |
-| 34 | [Know the Exams](step-34-know-the-exams/) | — | — | after 15 | Ready to build |
-| 35 | [Revise Your Weak Domains](step-35-revise-weak-domains/) | — | — | after 15 | Ready to build |
-| 36 | [Timed Practice and Booking](step-36-timed-practice-and-booking/) | — | — | after 15 | Ready to build |
+| Step | Title | CCNA domains | SecAI+ domains | Class | Instructions | Practice |
+| --- | --- | --- | --- | --- | --- | --- |
+| 34 | [Know the Exams](step-34-know-the-exams/) | — | — | after 15 | Ready to build | [Quiz 34](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-34.html) |
+| 35 | [Revise Your Weak Domains](step-35-revise-weak-domains/) | — | — | after 15 | Ready to build | [Quiz 35](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-35.html) |
+| 36 | [Timed Practice and Booking](step-36-timed-practice-and-booking/) | — | — | after 15 | Ready to build | [Quiz 36](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-36.html) |
 
 ### Milestones
 

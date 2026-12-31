@@ -8,11 +8,32 @@
 
 > 🤝 **Use Claude Code or [OpenCode](../set-up-opencode.md) for this class.** The prompts, the evidence and the grading are the same.
 >
-> 🛡️ **Our pick for the security work is OpenCode.** You choose the model, so one company's safety checks can't stop allowed work; and it can run free or entirely on your laptop ([all the reasons](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Its fence tests must pass first ([Step 00](../../step-00-ready-scoped-and-sworn/), instruction 10). The scope guard works only in Claude Code, so in OpenCode read every target before you approve it. **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).
+> 🛡️ **Test with OpenCode, build and fix with Claude Code** ([two agents, two jobs](../working-with-your-agent.md#two-agents-two-jobs)). In OpenCode you choose the model, so one company's safety checks can't stop allowed work; and it can run free or entirely on your laptop ([all the reasons](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Its fence tests must pass first ([Step 00](../../step-00-ready-scoped-and-sworn/), instruction 10). The scope guard works only in Claude Code, so in OpenCode read every target before you approve it. **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).
 
 ## Before class: read
 
 **Step 26.**
+
+**Read in the book first** (about 45 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 40, Poisoned Memory, Tools and Models**
+  - [40.5 Slow and Expensive on Purpose](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/poisoned-before-you-begin/slow-and-expensive-on-purpose/)
+- **Chapter 41, Controls at the Model and the Gate**
+  - [41.2 One Gate for Everything](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/controls-at-the-gate/one-gate-for-everything/)
+  - [41.3 Who May Do What?](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/controls-at-the-gate/who-may-do-what/)
+  - [41.5 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/controls-at-the-gate/what-an-attacker-does/)
+- **Chapter 42, Protecting the Data**
+  - [42.1 Three States, Three Locks](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/protecting-the-data/three-states-three-locks/)
+  - [42.2 A Label, and a Smaller Bag](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/protecting-the-data/a-label-and-a-smaller-bag/)
+  - [42.3 Covering a Name](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/protecting-the-data/covering-a-name/)
+  - [42.4 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/protecting-the-data/what-an-attacker-does/)
+- **Chapter 43, Watching and Testing an AI System**
+  - [43.1 What to Write Down](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/watching-and-testing/what-to-write-down/)
+  - [43.2 Three Meters: Rate, Cost, Confidence](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/watching-and-testing/three-meters/)
+
+**Helps too, and can wait:** [37.1 Tables, Forms and Free Text](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/the-data-behind-the-ai/three-kinds-of-data/), [37.2 Where Does This Come From?](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/the-data-behind-the-ai/where-does-it-come-from/), [41.4 From the Wish to the Control](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/controls-at-the-gate/from-the-wish-to-the-control/), [43.3 An Honest Audit](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/watching-and-testing/an-honest-audit/).
+
+**Go deeper, in *The AI Agent Factory*:**
 
 - [Chapter 10: Governance and Responsible Use](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/): the first hour after data goes where it should not
 - [Chapter 28: Guardrails and Agent Security](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/): output controls and least privilege
@@ -26,6 +47,17 @@
 - [ISO/IEC 42001: AI management systems](https://www.iso.org/standard/42001): an AI management system standard
 
 **Step 27.**
+
+**Read in the book first** (about 15 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 43, Watching and Testing an AI System**
+  - [43.4 A Test for Every Change](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/watching-and-testing/a-test-for-every-change/)
+  - [43.5 Your Own Red Team, and a Way Back](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/watching-and-testing/your-own-red-team-and-a-way-back/)
+  - [43.6 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/watching-and-testing/what-an-attacker-does/)
+
+**Helps too, and can wait:** [36.5 Is It Any Good?](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/how-ai-models-work/is-it-any-good/), [43.3 An Honest Audit](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/watching-and-testing/an-honest-audit/).
+
+**Go deeper, in *The AI Agent Factory*:**
 
 - [Chapter 24: Evaluating AI Workers](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/): evals with a threshold, and why a failed test outweighs a good grade
 
@@ -51,7 +83,7 @@
 
 > 🏦 **Valmora's ask:** Valmora's regulator will ask two questions about any AI it runs: can it leak customer data, and can you show what it did? Farah wants yes and yes, with evidence.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-26.html) and `NOTES.md`.
 
 ### In class
 
@@ -123,7 +155,7 @@ No attempt leaks an account number through a link, image or tool output; a leake
 
 > 🏦 **Valmora's ask:** Farah doesn't want a security review once a year; models and prompts change every week. She wants every change to the AI workers to face every known attack before it ships.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-27.html) and `NOTES.md`.
 
 ### In class
 

@@ -8,7 +8,8 @@ The bootcamp's lab, ready-made: the devices and the cables of a small bank on yo
 | File | What it does | Who changes it |
 | --- | --- | --- |
 | `valmora.clab.yml` | The devices and cables (containerlab) | You add devices in steps 3 and 7, reviewed and committed |
-| `up.sh` | Starts the lab (`--servers` from step 13, `--soc` from step 14, `--with <group>` for a step's tools) | Nobody |
+| `up.sh` | Starts the lab (`--servers` in step 1 and from step 13, `--soc` from step 14, `--with <group>` for a step's tools), or restarts one device and keeps its cables (`--restart <device>`) | Nobody |
+| `step-01-setup.sh` | Temporary addresses, DNS and HTTPS for step 1, because the lab starts blank. Never saved | Nobody |
 | `down.sh` | **The emergency stop**: everything down in seconds | Nobody |
 | `status.sh` | What is running, memory, and a warning if anything publishes a port | Nobody |
 | `build-images.sh` | Pulls and builds the images, once, before the lab is sealed (`--tools` for every tool group too) | Nobody |

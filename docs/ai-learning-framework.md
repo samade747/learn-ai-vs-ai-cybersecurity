@@ -4,7 +4,7 @@ The book and every Panaversity program teach with one framework for learning in 
 
 | Part | Where | For | In this bootcamp |
 | --- | --- | --- | --- |
-| **Read** | At home | Understanding | Official docs (Cisco's CCNA topics, MITRE ATT&CK, OWASP, CIS, NIST, each tool's docs) for milestones 1 to 4, and the book's chapters on governing and securing AI Workers for milestones 5 to 7 |
+| **Read** | At home | Understanding | The lessons of [*AI vs. AI*](https://aicybersecurity.panaversity.org) that each step names under **Read in the book first** ([all of them on one page](https://aicybersecurity.panaversity.org/docs/bootcamp-map/)), then the official docs |
 | **Build** | In class or alone, in your fork | Skill | 33 build steps: a network you design, Sentinel on the Agent Factory Stack, and every weakness taken through the loop |
 | **Defend** | Recorded, graded against a public rubric | Proof | AI versus AI drills, an AI-closed check in each milestone, seven project defences, and the PCCD-F exam |
 

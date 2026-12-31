@@ -10,7 +10,18 @@
 
 **Step 02.**
 
-> 📚 The book has no chapter on this step's subject (networking, servers, directories and endpoints are outside it), so this step links the official sources instead.
+**Read in the book first** (about 40 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 7, Addresses and Subnets**
+  - [7.1 Counting in Binary and Hexadecimal](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/addresses-and-subnets/binary-and-hexadecimal/)
+  - [7.2 An IPv4 Address, Its Mask, and Public and Private Ranges](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/addresses-and-subnets/ipv4-address-and-mask/)
+  - [7.3 Near or Far? The Default Gateway and ARP](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/addresses-and-subnets/near-or-far/)
+  - [7.4 Dividing a Network: Subnets of the Right Size](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/addresses-and-subnets/dividing-a-network/)
+  - [7.5 Subnetting at Exam Speed](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/addresses-and-subnets/subnetting-at-exam-speed/)
+  - [7.6 IPv6 Addresses, Prefixes and Neighbours](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/addresses-and-subnets/ipv6-addresses/)
+  - [7.7 How a Device Gets an IPv6 Address, and Modified EUI-64](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/addresses-and-subnets/how-a-device-gets-ipv6/)
+  - [7.8 Finding an Address Fault](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/addresses-and-subnets/finding-an-address-fault/)
+  - [7.9 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/addresses-and-subnets/what-an-attacker-does/)
 
 **Official docs**
 
@@ -20,7 +31,23 @@
 
 **Step 03.**
 
-> 📚 The book has no chapter on this step's subject (networking, servers, directories and endpoints are outside it), so this step links the official sources instead.
+**Read in the book first** (about 45 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 8, Switching**
+  - [8.1 How a Switch Learns, and Where a Broadcast Stops](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/switching/how-a-switch-learns/)
+  - [8.2 VLANs: Several Networks in One Box](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/switching/vlans/)
+  - [8.3 Trunks: Many VLANs on One Cable](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/switching/trunks/)
+  - [8.4 Ports for Phones, Printers, Access Points and Hosts](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/switching/ports-for-devices/)
+  - [8.5 Several Links as One: EtherChannel and LACP](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/switching/etherchannel/)
+  - [8.6 From One VLAN to Another: a Router, or a Switch with SVIs](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/switching/between-vlans/)
+  - [8.7 Is the Network Map True? CDP and LLDP](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/switching/is-the-map-true/)
+  - [8.8 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/switching/what-an-attacker-does/)
+- **Chapter 9, Loops and Spanning Tree**
+  - [9.1 Why a Loop Stops a Network](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/loops-and-spanning-tree/why-a-loop-stops-a-network/)
+  - [9.2 Who Is the Root? Port Roles and the Blocked Port](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/loops-and-spanning-tree/who-is-the-root/)
+  - [9.3 Fast, and for Each VLAN: Rapid PVST+ and PortFast](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/loops-and-spanning-tree/rapid-and-portfast/)
+  - [9.4 Three Guards: BPDU Guard, Root Guard and Loop Guard](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/loops-and-spanning-tree/three-guards/)
+  - [9.5 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/loops-and-spanning-tree/what-an-attacker-does/)
 
 **Official docs**
 
@@ -43,7 +70,7 @@
 
 > 🏦 **Valmora's ask:** Valmora is opening forty branches over three years. Farah wants one address plan that never has to be redone, where a glance at an address tells her the branch and the zone, and that her auditors can read.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-02.html) and `NOTES.md`.
 
 ### In class
 
@@ -117,7 +144,7 @@ The plan fits 40 branches with room to double, each branch summarises to one IPv
 
 > 🏦 **Valmora's ask:** Valmora's last network was flat: the guest Wi-Fi could reach the ATM controller. Farah wants zones that can't see each other, and switches that survive a cable plugged into the wrong port.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-03.html) and `NOTES.md`.
 
 ### In class
 

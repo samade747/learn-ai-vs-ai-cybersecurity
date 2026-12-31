@@ -44,7 +44,7 @@ flowchart LR
 
 - **Head office:** `hq-rtr` (an FRRouting router that is also the firewall, from step 19), `hq-sw1` (the core switch; step 3 adds `hq-sw2` with two cables, for spanning tree and link aggregation), an admin desktop and a staff desktop.
 - **Three branches,** each a router and a staff desktop, joined to head office over simulated WAN links. Your plan covers 40 branches on paper; three are built, and adding a fourth is step 7's timed drill.
-- **The servers** (`lab/up.sh --servers`, from step 13): `dc1` (a Samba Active Directory-compatible directory), `files` (Samba file shares), `web` (Valmora's internet banking front page, made up), `mail` (the lab's own mail server, made-up staff only) and `juice` ([OWASP Juice Shop](https://owasp.org/www-project-juice-shop/), a deliberately insecure practice shop).
+- **The servers** (`lab/up.sh --servers`, in step 1 for its web page and from step 13): `dc1` (a Samba Active Directory-compatible directory), `files` (Samba file shares), `web` (Valmora's internet banking front page, made up), `mail` (the lab's own mail server, made-up staff only) and `juice` ([OWASP Juice Shop](https://owasp.org/www-project-juice-shop/), a deliberately insecure practice shop).
 - **The SOC** (`lab/up.sh --soc`, from step 14): Wazuh on its own network, which the lab can reach but not pass through.
 - **The edge:** a router standing in for the internet, on the documentation range `203.0.113.0/24`. Kali sits behind it, as an outside attacker; a spare cable puts it inside a branch for an inside attack.
 
@@ -58,6 +58,8 @@ The lab lives inside **`10.66.0.0/16`** (IPv4) and **`fd66::/32`** (IPv6), the b
 | `203.0.113.0/24` | The lab's simulated internet edge (a documentation range, never routed on the real internet) |
 | `10.67.0.0/24` | The SOC network (Wazuh) |
 | `10.68.0.0/16`, `fd68::/32` | Your capstone company's lab (step 33) |
+
+Step 1 comes before your plan, so `lab/step-01-setup.sh` gives the devices it uses temporary addresses from Valmora's block. They are never saved, and the next `lab/up.sh` starts blank again.
 
 Servers take their addresses from your DHCP server (step 6) by reservation: `lab/up.sh --servers` prints each server's hardware (MAC) address, and step 13 has you reserve one address for each.
 

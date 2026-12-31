@@ -10,7 +10,28 @@
 
 **Step 06.**
 
-> 📚 The book has no chapter on this step's subject (networking, servers, directories and endpoints are outside it), so this step links the official sources instead.
+**Read in the book first** (about 60 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 13, The Services Everything Leans On**
+  - [13.1 DHCP: Who Gives Out the Addresses?](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/services/dhcp/)
+  - [13.2 DNS and Its Records](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/services/dns/)
+  - [13.3 NAT and PAT](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/services/nat-and-pat/)
+  - [13.4 The Right Time: NTP](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/services/ntp/)
+  - [13.5 Syslog: Messages, Severity and Facilities](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/services/syslog/)
+  - [13.6 SNMP: What You Can Ask a Device](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/services/snmp/)
+  - [13.7 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/services/what-an-attacker-does/)
+- **Chapter 14, Who May Touch the Network?**
+  - [14.2 Moving Files Safely: SCP and SFTP](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/who-may-touch-the-network/moving-files-safely/)
+  - [14.4 False Answers on the Local Network](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/who-may-touch-the-network/false-answers/)
+  - [14.5 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/who-may-touch-the-network/what-an-attacker-does/)
+- **Chapter 15, What May Pass?**
+  - [15.1 Access Lists: Standard and Extended, by Number and by Name](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/what-may-pass/access-lists/)
+  - [15.2 Where a List Goes, and How to Read One](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/what-may-pass/where-a-list-goes/)
+  - [15.3 IPsec: The Protocols and the Two Modes](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/what-may-pass/ipsec/)
+  - [15.4 VPNs Between Sites and for One Person](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/what-may-pass/vpns/)
+  - [15.5 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/what-may-pass/what-an-attacker-does/)
+
+**Helps too, and can wait:** [14.1 Who May Log In? Local Users and AAA](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/who-may-touch-the-network/who-may-log-in/), [14.3 Port Security and Storm Control](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/who-may-touch-the-network/port-security-and-storm-control/).
 
 **Official docs**
 
@@ -22,6 +43,22 @@
 - [strongSwan documentation](https://docs.strongswan.org/docs/latest/index.html): IPsec, the VPN CCNA tests
 
 **Step 07.**
+
+**Read in the book first** (about 30 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 2, Getting Started: Your Workbench, OpenCode**
+  - [2.9 MCP Servers, Also Called Connectors](https://aicybersecurity.panaversity.org/docs/getting-started/mcp-servers/)
+- **Chapter 16, The Network as Data**
+  - [16.1 Five Ways to Manage a Network](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/the-network-as-data/five-ways-to-manage/)
+  - [16.2 The Network as Code](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/the-network-as-data/network-as-code/)
+  - [16.3 Ansible: One File, Many Devices](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/the-network-as-data/ansible/)
+  - [16.4 What an AI Agent May Do in a Network](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/the-network-as-data/what-an-agent-may-do/)
+  - [16.5 Choosing a Prompt](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/the-network-as-data/choosing-a-prompt/)
+  - [16.6 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/the-network-as-data/what-an-attacker-does/)
+
+**Helps too, and can wait:** [17.6 Checking an AI's Diagnosis](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/troubleshooting/checking-an-ai/).
+
+**Go deeper, in *The AI Agent Factory*:**
 
 - [Chapter 15: Trusting Code in the AI Era](https://agentfactory.panaversity.org/building-ai-workers/code-review/): how to trust code and configs you didn't write: review, tests and checks
 - [Chapter 17: Building Connectors](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/): what an MCP server is, from NetBox's to the ones you will build
@@ -48,7 +85,7 @@
 
 > 🏦 **Valmora's ask:** Farah's auditors found branch routers sending logs nowhere, clocks ten minutes apart, and an access list that allowed "any any" at the bottom. She wants the services that make logs trustworthy, and traffic between sites encrypted.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-06.html) and `NOTES.md`.
 
 ### In class
 
@@ -126,7 +163,7 @@ A branch desktop gets its address from HQ through relay, resolves internal names
 
 > 🏦 **Valmora's ask:** Farah's team made 300 changes last year by hand and can't say who made half of them. She wants every change written down, checked by a machine, approved by a person and reversible in one step.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-07.html) and `NOTES.md`.
 
 ### In class
 

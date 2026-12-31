@@ -8,13 +8,18 @@
 
 > 🤝 **Use Claude Code or [OpenCode](../set-up-opencode.md) for this class.** The prompts, the evidence and the grading are the same.
 >
-> 🛡️ **Our pick for the security work is OpenCode.** You choose the model, so one company's safety checks can't stop allowed work; and it can run free or entirely on your laptop ([all the reasons](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Its fence tests must pass first ([Step 00](../../step-00-ready-scoped-and-sworn/), instruction 10). The scope guard works only in Claude Code, so in OpenCode read every target before you approve it. **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).
+> 🛡️ **Test with OpenCode, build and fix with Claude Code** ([two agents, two jobs](../working-with-your-agent.md#two-agents-two-jobs)). In OpenCode you choose the model, so one company's safety checks can't stop allowed work; and it can run free or entirely on your laptop ([all the reasons](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Its fence tests must pass first ([Step 00](../../step-00-ready-scoped-and-sworn/), instruction 10). The scope guard works only in Claude Code, so in OpenCode read every target before you approve it. **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).
 
 ## Before class: read
 
 **Step 28.**
 
-> 📚 The book has no chapter on this step's subject (networking, servers, directories and endpoints are outside it), so this step links the official sources instead.
+**Read in the book first** (about 5 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 33, The Bank Robbery Pattern**
+  - [33.1 A Code for Exactly One Payment](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/the-bank-robbery-pattern/a-code-for-one-payment/)
+
+**Helps too, and can wait:** [4.6 False Faces and False News](https://aicybersecurity.panaversity.org/docs/the-new-threat/how-an-attack-unfolds/false-faces-false-news/), [27.6 Second Factors and Passkeys: Which Attack Does Each One Stop?](https://aicybersecurity.panaversity.org/docs/attacking-safely/web-passwords-and-directory/second-factors/).
 
 **Official docs**
 
@@ -23,6 +28,16 @@
 - [Passkeys (FIDO Alliance)](https://fidoalliance.org/passkeys/): a sign-in that can't be read out over the phone
 
 **Step 29.**
+
+**Read in the book first** (about 20 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 33, The Bank Robbery Pattern**
+  - [33.2 Is This Really the Customer?](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/the-bank-robbery-pattern/signs-of-a-takeover/)
+  - [33.3 Where Does the Money Run To?](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/the-bank-robbery-pattern/where-the-money-runs/)
+  - [33.4 Holding a Payment Fairly](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/the-bank-robbery-pattern/holding-a-payment-fairly/)
+  - [33.6 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/the-bank-robbery-pattern/what-an-attacker-does/)
+
+**Go deeper, in *The AI Agent Factory*:**
 
 - [Chapter 19: Business Data and Retrieval](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/): queries over business data, here the money-mule query
 
@@ -33,6 +48,17 @@
 - [MITRE ATT&CK](https://attack.mitre.org/): valid-account abuse and its traces
 
 **Step 30.**
+
+**Read in the book first** (about 10 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 23, The Approval Rule**
+  - [23.3 Who May Say Yes, and for How Long?](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/the-approval-rule/who-may-say-yes/)
+- **Chapter 33, The Bank Robbery Pattern**
+  - [33.5 The Inside Job](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/the-bank-robbery-pattern/the-inside-job/)
+
+**Helps too, and can wait:** [23.1 Which Actions Need a Person?](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/the-approval-rule/which-actions-need-a-person/), [33.6 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/the-bank-robbery-pattern/what-an-attacker-does/).
+
+**Go deeper, in *The AI Agent Factory*:**
 
 - [Chapter 7: The Authority Envelope](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/): an authority envelope for staff as well as workers
 - [Chapter 10: Governance and Responsible Use](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/): governance: who may do what, and who checks
@@ -59,7 +85,7 @@
 
 > 🏦 **Valmora's ask:** A customer at another bank read an OTP to a "support agent" who called about a blocked card, and lost her savings. Farah wants Valmora's OTP to be useless to anyone who gets it by tricking a customer.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-28.html) and `NOTES.md`.
 
 ### In class
 
@@ -131,7 +157,7 @@ An OTP issued for one payee and amount is refused for any other; codes expire wi
 
 > 🏦 **Valmora's ask:** Farah reads the Bank of Khyber report every morning. She wants Valmora to notice a takeover in minutes, hold the money before it leaves, and find the mule accounts it was heading for.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-29.html) and `NOTES.md`.
 
 ### In class
 
@@ -209,7 +235,7 @@ Replaying the synthetic takeover, Sentinel raises a case within minutes, the ris
 
 > 🏦 **Valmora's ask:** Farah trusts her team, and she also knows trust isn't a control. She wants every powerful action to need two people, emergencies to leave a trail, and an alert the moment someone tries to act alone.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-30.html) and `NOTES.md`.
 
 ### In class
 

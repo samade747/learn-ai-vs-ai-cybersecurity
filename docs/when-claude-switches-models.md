@@ -4,7 +4,7 @@
 
 **You are here to learn to defend, and the checks can still stop you.** Claude's models are strict about safety. Attack and defence use the same words, tools and logs: to write a detection rule you describe the attack, and to prove a fix you run the attack again in your own lab. An automatic check can't always tell a defender from an attacker, so it sometimes steps in even when you are defending.
 
-**So the best coding agent for the cybersecurity work is [OpenCode](set-up-opencode.md),** with a model you choose, hosted or on your own laptop ([our reasons](set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). [Set it up with its limits first](set-up-opencode.md): the model changes, the rules don't. The two are equal partners in this bootcamp: either one can do any step, so you can switch at any point without losing work or marks.
+**So the best coding agent for the cybersecurity work is [OpenCode](set-up-opencode.md),** with a model you choose, hosted or on your own laptop ([our reasons](set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). [Set it up with its limits first](set-up-opencode.md): the model changes, the rules don't. Keep Claude Code for building and fixing ([two agents, two jobs](working-with-your-agent.md#two-agents-two-jobs)). You can switch at any point without losing work or marks.
 
 *Checked on 22 December 2026. Models, free offers and safety checks change often, so follow the links for today's facts.*
 

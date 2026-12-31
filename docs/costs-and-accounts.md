@@ -4,7 +4,7 @@
 
 | Item | Cost | Notes |
 | --- | --- | --- |
-| Your agent | OpenCode can be free. Claude Code needs a paid Claude plan (Pro or above) | You choose; either one can do every step. The lab itself has been tested with Claude Code |
+| Your agent | OpenCode can be free. Claude Code needs a paid Claude plan (Pro or above) | We recommend both, [each with its own job](working-with-your-agent.md#two-agents-two-jobs); OpenCode alone is enough. The lab itself has been tested with Claude Code |
 | Sentinel's model calls | Small, and capped | Sentinel's one running cost. Every step sets a budget; recorded alerts in tests cost nothing; live runs are capped |
 | Cloudflare | Free plan covers the build | Workers, Queues, Durable Objects, Workflows, D1 |
 | Neon | Free plan covers the build | Delete each step's branch once it is graded, except milestone steps |

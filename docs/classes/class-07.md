@@ -6,11 +6,26 @@
 
 > 🤝 **Use Claude Code or [OpenCode](../set-up-opencode.md) for this class.** The prompts, the evidence and the grading are the same.
 >
-> 🛡️ **Our pick for the security work is OpenCode.** You choose the model, so one company's safety checks can't stop allowed work; and it can run free or entirely on your laptop ([all the reasons](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Its fence tests must pass first ([Step 00](../../step-00-ready-scoped-and-sworn/), instruction 10). The scope guard works only in Claude Code, so in OpenCode read every target before you approve it. **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).
+> 🛡️ **Test with OpenCode, build and fix with Claude Code** ([two agents, two jobs](../working-with-your-agent.md#two-agents-two-jobs)). In OpenCode you choose the model, so one company's safety checks can't stop allowed work; and it can run free or entirely on your laptop ([all the reasons](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Its fence tests must pass first ([Step 00](../../step-00-ready-scoped-and-sworn/), instruction 10). The scope guard works only in Claude Code, so in OpenCode read every target before you approve it. **Did Claude switch to an older model, or stop?** [What to do](../when-claude-switches-models.md).
 
 ## Before class: read
 
 **Step 11.**
+
+**Read in the book first** (about 20 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 18, Security from the Ground Up**
+  - [18.3 Who Are You, and What May You Do?](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/security-from-the-ground-up/who-are-you/)
+  - [18.4 Least Privilege, for People, Programs and Agents](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/security-from-the-ground-up/least-privilege/)
+- **Chapter 19, What a Defender Must Know**
+  - [19.5 Cases, Evidence and Walls Between Customers](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/what-a-defender-must-know/cases-evidence-walls/)
+- **Chapter 23, The Approval Rule**
+  - [23.3 Who May Say Yes, and for How Long?](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/the-approval-rule/who-may-say-yes/)
+  - [23.6 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/the-approval-rule/what-an-attacker-does/)
+
+**Helps too, and can wait:** [18.7 How a Web Application and Its API Work](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/security-from-the-ground-up/web-application-and-api/), [19.3 Logs That Can Be Trusted](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/what-a-defender-must-know/logs-you-can-trust/), [23.2 A Request That a Person Can Judge](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/the-approval-rule/a-request-a-person-can-judge/).
+
+**Go deeper, in *The AI Agent Factory*:**
 
 - [Chapter 18: Securing Connectors](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/): OAuth, token audience and the confused deputy
 - [Chapter 19: Business Data and Retrieval](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/): row-level security and per-transaction company context
@@ -26,6 +41,20 @@
 
 **Step 12.**
 
+**Read in the book first** (about 20 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 22, A Worker That Watches Every Hour**
+  - [22.1 What Wakes a Worker?](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/a-worker-that-watches-every-hour/what-wakes-a-worker/)
+  - [22.2 When the Same Alert Comes Twice, or the Worker Falls Over](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/a-worker-that-watches-every-hour/twice-or-half-done/)
+  - [22.3 What It Costs, and How It Stops](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/a-worker-that-watches-every-hour/cost-and-stop/)
+  - [22.4 Low-Code, No-Code or a Script?](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/a-worker-that-watches-every-hour/low-code-no-code-or-a-script/)
+  - [22.5 Who Watches the Watcher?](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/a-worker-that-watches-every-hour/who-watches-the-watcher/)
+  - [22.6 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/a-worker-that-watches-every-hour/what-an-attacker-does/)
+
+**Helps too, and can wait:** [23.1 Which Actions Need a Person?](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/the-approval-rule/which-actions-need-a-person/).
+
+**Go deeper, in *The AI Agent Factory*:**
+
 - [Chapter 22: Agent SDKs](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/): agent harnesses, and how a worker runs a loop with tools
 
 **Official docs**
@@ -38,7 +67,19 @@
 
 **Step 13.**
 
-> 📚 The book has no chapter on this step's subject (networking, servers, directories and endpoints are outside it), so this step links the official sources instead.
+**Read in the book first** (about 25 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 18, Security from the Ground Up**
+  - [18.1 What Are We Protecting?](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/security-from-the-ground-up/what-are-we-protecting/)
+  - [18.2 Threat, Weakness and Risk](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/security-from-the-ground-up/threat-weakness-risk/)
+  - [18.5 What Runs on a Computer?](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/security-from-the-ground-up/what-runs-on-a-computer/)
+  - [18.6 One Directory for the Whole Company](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/security-from-the-ground-up/one-directory/)
+  - [18.8 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/security-from-the-ground-up/what-an-attacker-does/)
+- **Chapter 19, What a Defender Must Know**
+  - [19.1 The List of Everything You Own](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/what-a-defender-must-know/the-list-of-everything/)
+  - [19.2 Hardening and Updates](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/what-a-defender-must-know/hardening-and-updates/)
+
+**Helps too, and can wait:** [18.7 How a Web Application and Its API Work](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/security-from-the-ground-up/web-application-and-api/).
 
 **Official docs**
 
@@ -64,7 +105,7 @@
 
 > 🏦 **Valmora's ask:** If Sentinel works, Farah's friends at other banks will want it. But a bank's alerts are among its most secret data. She needs proof, run on every change, that no other company can ever see Valmora's cases.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-11.html) and `NOTES.md`.
 
 ### In class
 
@@ -134,7 +175,7 @@ An analyst at the test company, using every Sentinel tool, can't see, count or g
 
 > 🏦 **Valmora's ask:** Farah's team goes home at six. She wants something that reads every alert all night, files what matters, and wakes a person only when it should.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-12.html) and `NOTES.md`.
 
 ### In class
 
@@ -210,7 +251,7 @@ The recorded day replays into Sentinel and every alert is filed or grouped exact
 
 > 🏦 **Valmora's ask:** Farah inherited servers nobody has a list of. Before any testing, she wants to know what Valmora owns, what each machine exposes, and that the obvious doors are shut.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-13.html) and `NOTES.md`.
 
 ### In class
 

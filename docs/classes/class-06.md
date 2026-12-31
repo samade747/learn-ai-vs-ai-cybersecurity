@@ -10,6 +10,20 @@
 
 **Step 09.**
 
+**Read in the book first** (about 20 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 19, What a Defender Must Know**
+  - [19.4 Many Formats, One Shape, and No Blind Trust in Data](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/what-a-defender-must-know/many-formats-one-shape/)
+- **Chapter 20, Can You Read What Your Agent Wrote?**
+  - [20.1 One Job in Two Languages](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/read-what-your-agent-wrote/one-job-in-two-languages/)
+  - [20.2 What Is in the Box? Types and Structs](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/read-what-your-agent-wrote/types-and-structs/)
+  - [20.3 When Something Goes Wrong: Errors](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/read-what-your-agent-wrote/errors/)
+  - [20.4 Data from Outside: the Check, Line by Line](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/read-what-your-agent-wrote/data-from-outside/)
+
+**Helps too, and can wait:** [2.6 Read What Your Agent Wrote](https://aicybersecurity.panaversity.org/docs/getting-started/read-what-your-agent-wrote/), [4.1 What Is an AI Model, and How Does It Learn?](https://aicybersecurity.panaversity.org/docs/the-new-threat/how-an-attack-unfolds/what-is-a-model/), [4.2 What Makes It an Agent?](https://aicybersecurity.panaversity.org/docs/the-new-threat/how-an-attack-unfolds/what-makes-an-agent/), [4.3 Why Can AI Be Sure and Wrong?](https://aicybersecurity.panaversity.org/docs/the-new-threat/how-an-attack-unfolds/sure-and-wrong/).
+
+**Go deeper, in *The AI Agent Factory*:**
+
 - [Chapter 12: Agentic Coding](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/): how Claude Code works on a codebase, and the permissions you keep tight
 
 **Official docs**
@@ -21,6 +35,19 @@
 - [Testing Workers with Vitest](https://developers.cloudflare.com/workers/testing/vitest-integration/): tests that run inside the Workers runtime
 
 **Step 10.**
+
+**Read in the book first** (about 20 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 21, The Defender's Tools**
+  - [21.1 Where AI Helps, and Where a Plain Tool Is Better](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/the-defenders-tools/where-ai-helps/)
+  - [21.2 Assistants in the Editor, the Browser, the Command Line and the Chat](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/the-defenders-tools/five-kinds-of-assistant/)
+  - [21.3 What Is an MCP Server?](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/the-defenders-tools/mcp-server/)
+  - [21.4 A Tool That a Model Uses Correctly](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/the-defenders-tools/a-good-tool/)
+  - [21.6 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/the-defenders-tools/what-an-attacker-does/)
+
+**Helps too, and can wait:** [2.9 MCP Servers, Also Called Connectors](https://aicybersecurity.panaversity.org/docs/getting-started/mcp-servers/), [4.2 What Makes It an Agent?](https://aicybersecurity.panaversity.org/docs/the-new-threat/how-an-attack-unfolds/what-makes-an-agent/), [21.5 A Bridge into a Client's Own Network](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/the-defenders-tools/a-bridge-into-the-network/).
+
+**Go deeper, in *The AI Agent Factory*:**
 
 - [Chapter 17: Building Connectors](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/): how MCP servers, tools and descriptions work, and how to design them
 - [Chapter 18: Securing Connectors](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/): why a server with no sign-in is an open door
@@ -47,7 +74,7 @@
 
 > 🏦 **Valmora's ask:** Farah's last vendor's tool crashed when a log line had an emoji in it, and nobody noticed for a week. She wants every piece of security data checked at the door: what is malformed or hostile is refused and counted, never passed on.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-09.html) and `NOTES.md`.
 
 ### In class
 
@@ -117,7 +144,7 @@ Good samples from all three formats become the same `Alert` shape; every hostile
 
 > 🏦 **Valmora's ask:** Farah's analysts live in chat. She wants them to ask "what is this alert and should I worry?" in the AI app they already use and get an answer built from Valmora's own data, through tools that can't do anything they shouldn't.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-10.html) and `NOTES.md`.
 
 ### In class
 

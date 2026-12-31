@@ -12,6 +12,19 @@
 
 **Step 08.**
 
+**Read in the book first** (about 25 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 17, Troubleshooting a Whole Network**
+  - [17.1 A Method That Never Guesses](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/troubleshooting/a-method/)
+  - [17.2 The Show Commands and Logs, and What Each One Proves](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/troubleshooting/show-commands-and-logs/)
+  - [17.3 Ping, Extended Ping and Traceroute](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/troubleshooting/ping-and-traceroute/)
+  - [17.4 Reading a Packet Capture](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/troubleshooting/packet-capture/)
+  - [17.5 Checking a Client on Windows, macOS and Linux](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/troubleshooting/checking-a-client/)
+  - [17.6 Checking an AI's Diagnosis](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/troubleshooting/checking-an-ai/)
+  - [17.7 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/troubleshooting/what-an-attacker-does/)
+
+**Go deeper, in *The AI Agent Factory*:**
+
 - [Chapter 11: When the Worker Goes Wrong](https://agentfactory.panaversity.org/managing-ai-workers/when-the-worker-goes-wrong/): how to work through something that has gone wrong, calmly and in order
 
 **Official docs**
@@ -34,7 +47,7 @@
 
 > 🏦 **Valmora's ask:** Before Farah trusts the network to the security work, she wants proof that you can fix it at 2 a.m. without help: five faults, one hour, and an explanation of each that her team could follow.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-08.html) and `NOTES.md`.
 
 ### In class
 

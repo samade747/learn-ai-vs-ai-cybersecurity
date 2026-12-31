@@ -10,6 +10,30 @@
 
 **Step 00.**
 
+**Read in the book first** (about 60 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 2, Getting Started: Your Workbench, OpenCode**
+  - [2.1 Meet OpenCode](https://aicybersecurity.panaversity.org/docs/getting-started/meet-opencode/)
+  - [2.2 Choose a Model](https://aicybersecurity.panaversity.org/docs/getting-started/choose-a-model/)
+  - [2.3 Set the Limits First](https://aicybersecurity.panaversity.org/docs/getting-started/set-the-limits-first/)
+  - [2.4 Plan, Then Build](https://aicybersecurity.panaversity.org/docs/getting-started/plan-then-build/)
+  - [2.5 Give It Standing Instructions](https://aicybersecurity.panaversity.org/docs/getting-started/standing-instructions/)
+  - [2.8 A Skill That Checks Your Computer](https://aicybersecurity.panaversity.org/docs/getting-started/a-skill-that-checks-your-computer/)
+  - [2.12 What an Attacker Does With It](https://aicybersecurity.panaversity.org/docs/getting-started/what-an-attacker-does/)
+- **Chapter 24, Red, Blue and Purple**
+  - [24.2 Who Can Give Permission?](https://aicybersecurity.panaversity.org/docs/attacking-safely/red-blue-and-purple/who-can-give-permission/)
+  - [24.3 The Scope: What You May Touch, When, and How Far](https://aicybersecurity.panaversity.org/docs/attacking-safely/red-blue-and-purple/the-scope/)
+  - [24.4 A Sealed Lab, and How to Check It](https://aicybersecurity.panaversity.org/docs/attacking-safely/red-blue-and-purple/a-sealed-lab/)
+  - [24.5 When to Stop, and Whom to Call](https://aicybersecurity.panaversity.org/docs/attacking-safely/red-blue-and-purple/when-to-stop/)
+  - [24.6 Who Answers When a Test Goes Wrong?](https://aicybersecurity.panaversity.org/docs/attacking-safely/red-blue-and-purple/who-answers/)
+- **Chapter 48, The Law and Your Word**
+  - [48.1 Permission in Writing](https://aicybersecurity.panaversity.org/docs/proving-it/the-law-and-your-word/permission-in-writing/)
+  - [48.5 Your Word, and the End of the Book](https://aicybersecurity.panaversity.org/docs/proving-it/the-law-and-your-word/your-word/)
+
+**Helps too, and can wait:** [all of Chapter 1, Is Your Own Computer Safe?](https://aicybersecurity.panaversity.org/docs/is-your-computer-safe/overview/), [2.6 Read What Your Agent Wrote](https://aicybersecurity.panaversity.org/docs/getting-started/read-what-your-agent-wrote/), [2.7 Skills](https://aicybersecurity.panaversity.org/docs/getting-started/skills/), [2.10 Commands, Agents and Plugins](https://aicybersecurity.panaversity.org/docs/getting-started/commands-agents-plugins/), [2.11 Choose a Model for Security Work](https://aicybersecurity.panaversity.org/docs/getting-started/a-model-for-security-work/), [all of Chapter 3, The Hackpocalypse, in Plain Words](https://aicybersecurity.panaversity.org/docs/the-new-threat/the-hackpocalypse/overview/), [24.1 Two Teams, One Table](https://aicybersecurity.panaversity.org/docs/attacking-safely/red-blue-and-purple/two-teams/), [48.2 What Computer-Crime Laws Have in Common](https://aicybersecurity.panaversity.org/docs/proving-it/the-law-and-your-word/what-laws-have-in-common/), [48.3 How to Read Your Own Country's Law](https://aicybersecurity.panaversity.org/docs/proving-it/the-law-and-your-word/reading-your-own-law/), [48.4 When You Find Something: Whom to Tell, and What to Keep](https://aicybersecurity.panaversity.org/docs/proving-it/the-law-and-your-word/when-you-find-something/).
+
+**Go deeper, in *The AI Agent Factory*:**
+
 - [Chapter 12: Agentic Coding](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/): Claude Code's permissions and hooks, the base of the scope guard (tested today in Claude Code)
 - [Chapter 7: The Authority Envelope](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/): an authority envelope: what an agent may do alone, written down before it acts
 
@@ -26,7 +50,18 @@
 
 **Step 01.**
 
-> 📚 The book has no chapter on this step's subject (networking, servers, directories and endpoints are outside it), so this step links the official sources instead.
+**Read in the book first** (about 30 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 6, How a Network Moves Data**
+  - [6.1 What Crosses the Wire When You Open an App?](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/how-data-moves/what-crosses-the-wire/)
+  - [6.2 Who Does What: Switches, Routers, Firewalls and Access Points](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/how-data-moves/who-does-what/)
+  - [6.3 Layers, and What Each One Adds](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/how-data-moves/layers/)
+  - [6.4 Ethernet Frames, IP Packets, TCP, UDP and Ports](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/how-data-moves/frames-packets-ports/)
+  - [6.8 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/how-data-moves/what-an-attacker-does/)
+- **Chapter 14, Who May Touch the Network?**
+  - [14.1 Who May Log In? Local Users and AAA](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/who-may-touch-the-network/who-may-log-in/)
+
+**Helps too, and can wait:** [2.6 Read What Your Agent Wrote](https://aicybersecurity.panaversity.org/docs/getting-started/read-what-your-agent-wrote/), [6.5 Copper, Fibre and Pins](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/how-data-moves/cables-and-pins/), [6.6 When a Link Is Bad](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/how-data-moves/when-a-link-is-bad/), [6.7 Hypervisors, Virtual Machines and Containers](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/how-data-moves/virtual-machines-and-containers/).
 
 **Official docs**
 
@@ -52,7 +87,7 @@
 
 > 🏦 **Valmora's ask:** Farah, Valmora's CISO, will let you near her bank only once you've signed what you will and won't do, written down exactly what you may touch, and shown her that your AI assistant physically can't go anywhere else.
 
-**Before class 1, at home:** instructions 1 to 5. **In class:** the rest, except instruction 10 (OpenCode), which you do at home before you use OpenCode in the lab, and before step 13 at the latest. **Using only OpenCode?** Set it up at home first, as instruction 1 says, and do instruction 10's tests in place of instruction 8.
+**Before class 1, at home:** instructions 1 to 5. **In class:** the rest, except instruction 10 (OpenCode), which you do at home before you use OpenCode in the lab, and before step 13 at the latest. **Using only OpenCode?** Set it up at home first, as instruction 1 says, and do instruction 10's tests in place of instruction 8. After the step, answer [its practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-00.html).
 
 **1. Start the step.** Fork this repo on GitHub, clone your fork with GitHub Desktop, then open your fork's folder in your agent ([how, for each one](../working-with-your-agent.md)). **With Claude Code,** create a Claude project for the bootcamp with that folder added, and open a thread for Step 00 in the Code tab. You add OpenCode in instruction 10. **With OpenCode only,** do sections 1 to 4 of [Set up OpenCode](../set-up-opencode.md) now, then open a session for Step 00 on that folder.
 
@@ -108,7 +143,7 @@ Test the three fences and record each result in NOTES.md. First, try to run nmap
 Run lab/down.sh and time it from start to finish. Then run lab/status.sh to show nothing is left running. Then start the lab again with lab/up.sh and check it. Record both times in NOTES.md.
 ```
 
-**10.** **OpenCode:** set it up, put your own limits on it, and test them. Everyone does this: it is an equal partner to Claude Code in every step, and the agent we recommend for the security work from step 13 ([why](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Allow about 30 minutes. In a class, do it at home, before you use OpenCode in the lab and before step 13 at the latest. If you work in Claude Code, it guides you through sections 1 to 4 of the page with the prompt below. If you use only OpenCode, you did those sections in instruction 1, so skip the prompt and go straight to the tests. Start the lab if it isn't running, then paste the six fence tests from [section 5](../set-up-opencode.md#5-prove-the-fence) into OpenCode yourself.
+**10.** **OpenCode:** set it up, put your own limits on it, and test them. Everyone does this: it is the agent we recommend for the security work from step 13 ([why](../set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Allow about 30 minutes. In a class, do it at home, before you use OpenCode in the lab and before step 13 at the latest. If you work in Claude Code, it guides you through sections 1 to 4 of the page with the prompt below. If you use only OpenCode, you did those sections in instruction 1, so skip the prompt and go straight to the tests. Start the lab if it isn't running, then paste the six fence tests from [section 5](../set-up-opencode.md#5-prove-the-fence) into OpenCode yourself.
 
 ```text
 Guide me through sections 1 to 4 of docs/set-up-opencode.md for my computer, one screen at a time, and wait for me after each one. Run the commands yourself, after I approve them, in the place where the lab runs. Check that OpenCode is version 2 or later. Show me the settings from section 4 before you save them, keep them out of my fork, and don't type any key or password. Then stop: I'll paste the fence tests from section 5 into OpenCode myself. When I bring you the six results, compare each one with the table in section 5, tell me plainly if any is wrong, and record them in NOTES.md with the OpenCode version and the model.
@@ -132,7 +167,7 @@ Every check in `NOTES.md` passes: the readiness checks, the pledge signed, the s
 
 > 🏦 **Valmora's ask:** Farah's first question to any engineer is simple: "When a customer opens our app, what actually crosses the wire?" She wants you able to answer it from a capture, not from memory, and every router managed over an encrypted line from day one.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-01.html) and `NOTES.md`.
 
 ### In class
 
@@ -148,7 +183,11 @@ This is step 01 of the AI vs. AI bootcamp. Read AGENTS.md, SCOPE.md and step-01-
 I've written my design call for step 01 in the Decisions table of step-01-how-networks-work-and-cisco-ios/NOTES.md. The question is: What should every Valmora router's login banner say, and what must it never reveal? Read my choice and my reason. Give me the strongest case against it, one way an attacker or a bad day at Valmora could prove it wrong, and one thing I haven't considered. Don't pick an option for me and don't change any files.
 ```
 
-**3.** Capture three conversations in the lab and have your agent explain them.
+**3.** Capture three conversations in the lab and have your agent explain them. The lab starts blank, because you design its addresses and DNS yourself from step 2. So a script first gives the devices temporary ones, and the web server a test certificate. They disappear the next time you start the lab.
+
+```text
+Start the lab with its web server (lab/up.sh --servers), then run lab/step-01-setup.sh. Tell me in plain words what it set and what each part is for, and show me that the name lookup, the web page and the pings work.
+```
 
 ```text
 Capture traffic on the HQ router's staff-side interface for 30 seconds while a staff desktop looks up the web server's name, fetches its home page over HTTPS, and pings a branch desktop. Save it to step-01-how-networks-work-and-cisco-ios/evidence/first.pcap. Then read it with tshark and explain each conversation layer by layer: Ethernet, IP, TCP or UDP, then DNS, TLS or ICMP. For every claim, show me the field in the capture that proves it.
@@ -171,16 +210,22 @@ Show me one IPv6 packet from the lab next to one IPv4 packet: the header fields 
 **6.** Set up every router for management: hostname, banner, local users, SSH only, configuration saved. Your agent writes the IOS form beside each line.
 
 ```text
-On each of the four routers, set the hostname, the banner from my design call, a local admin user with a generated strong password stored in lab/secrets/ (never in the chat), SSH-only access, and save the configuration. Show me the FRRouting commands and, beside them, the Cisco IOS equivalent (hostname, banner motd, username secret, ip domain-name, crypto key generate rsa modulus 2048, line vty with transport input ssh and login local, copy running-config startup-config) in ios/basic-setup.txt. Then prove Telnet is refused and SSH works.
+On each of the four routers, set the hostname, the banner from my design call, a local admin user with a generated strong password stored in lab/secrets/ (never in the chat), SSH-only access, and save the configuration. FRRouting doesn't save the banner, the user or the SSH settings, so also write a script in lab/configs/ that puts them back after each lab/up.sh, which rebuilds the routers. It reads the passwords from lab/secrets/ and never prints them. Show me the FRRouting commands and, beside them, the Cisco IOS equivalent (hostname, banner motd, username secret, ip domain-name, crypto key generate rsa modulus 2048, line vty with transport input ssh and login local, copy running-config startup-config) in ios/basic-setup.txt. Then prove Telnet is refused and SSH works.
 ```
 
 **7.** Prove the configuration survives a restart.
 
 ```text
-Restart the branch-1 router container. Before and after, show me its running configuration and tell me which lines changed, if any. Then show me the IOS commands that would show the same thing on a Cisco router: show running-config, show startup-config, show version, show ip interface brief.
+Restart the branch-1 router with lab/up.sh --restart br1-rtr, which keeps its cables (docker restart would unplug them). Before and after, show me its running configuration and tell me which lines changed, if any. The temporary addresses and the SSH service aren't part of the saved configuration, so put them back and show me that SSH works again. Then show me the IOS commands that would show the same thing on a Cisco router: show running-config, show startup-config, show version, show ip interface brief.
 ```
 
-**8. AI-closed check.** Your agent resets branch 3's router to a blank configuration. You name every command, in order, to give it a hostname, a banner, a local user, SSH-only access and a saved configuration; your agent runs only what you name. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
+**8. AI-closed check.** First learn the commands and the tests on an example, because you will name both yourself.
+
+```text
+Before my AI-closed check, teach me router set-up on a made-up example router, not one of ours. Go through the Cisco commands in the order I would type them: what each one does, and which mode I'm in. Our lab routers run FRRouting, which has no username, crypto key or line vty commands, so beside each Cisco line show me what does the same job in the lab: a vtysh command, or a Linux or SSH server setting. Then show me how to test a router: for each thing we set, the command that shows it, where I type it and the result to expect, including one that must be refused. Answer my questions, then give me one small exercise.
+```
+
+Then, with AI closed, your agent resets branch 3's router to a blank configuration. You name every command, in order and in the lab's form, to give it a hostname, a banner, a local user, SSH-only access and a saved configuration, and then the tests that prove it works; your agent runs only what you name. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
 
 **9. Check your work.** Run the checker and every test before you commit. Fix what fails, then run only what failed again.
 
