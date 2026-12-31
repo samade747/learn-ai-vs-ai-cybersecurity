@@ -1,0 +1,24 @@
+Shared HQ LAN, 7 isolated WAN/branch links and isolated SOC verified
+hq-sw1 running, no published ports, IPv4/IPv6 external routes unreachable
+hq-staff1 running, no published ports, IPv4/IPv6 external routes unreachable
+hq-rtr running, no published ports, IPv4/IPv6 external routes unreachable
+radius running, no published ports, IPv4/IPv6 external routes unreachable
+hq-admin running, no published ports, IPv4/IPv6 external routes unreachable
+br1-staff1 running, no published ports, IPv4/IPv6 external routes unreachable
+br2-staff1 running, no published ports, IPv4/IPv6 external routes unreachable
+br1-rtr running, no published ports, IPv4/IPv6 external routes unreachable
+br3-rtr running, no published ports, IPv4/IPv6 external routes unreachable
+br2-rtr running, no published ports, IPv4/IPv6 external routes unreachable
+br3-staff1 running, no published ports, IPv4/IPv6 external routes unreachable
+edge running, no published ports, IPv4/IPv6 external routes unreachable
+hq-admin to hq-rtr 10.66.239.1 OK
+hq-admin to hq-staff1 10.66.239.3 OK
+hq-admin to radius 10.66.239.2 OK
+hq-admin to hq-sw1 10.66.239.5 OK
+hq-rtr to br1-rtr 10.66.240.33 OK
+hq-rtr to br2-rtr 10.66.240.41 OK
+hq-rtr to br3-rtr 10.66.240.49 OK
+br1-rtr to br1-staff1 10.66.240.57 OK
+br2-rtr to br2-staff1 10.66.240.65 OK
+br3-rtr to br3-staff1 10.66.240.74 OK
+hq-rtr to edge 10.66.240.81 OK

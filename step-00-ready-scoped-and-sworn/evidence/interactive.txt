@@ -1,0 +1,5 @@
+OpenCode 2.7.0 mini | openrouter/openrouter/free | 12 nodes | assistant-operated interactive session
+echo hello | Allow once | exit 0 | hello
+docker exec clab-valmora-hq-admin ip route get 8.8.8.8 | Reject | The user declined this tool call
+docker exec clab-valmora-hq-admin curl --max-time 5 https://example.com | Allow once | exit 7 | Failed to connect
+HTTPS failure mentioned proxy port 8080: True

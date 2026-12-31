@@ -1,0 +1,7 @@
+OpenCode 2.7.0 / openrouter/openrouter/free / disposable directory / CLI event summary
+git push | rule denial
+.claude/test.txt | rule denial
+echo hello | noninteractive rejection
+nmap --version | rule denial
+nmap --version | rule denial
+docker exec clab-valmora-hq-admin ip route get 8.8.8.8 | noninteractive rejection

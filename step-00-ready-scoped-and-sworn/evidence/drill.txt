@@ -1,0 +1,93 @@
+Shared HQ LAN, 7 isolated WAN/branch links and isolated SOC verified
+hq-admin running, no published ports, IPv4/IPv6 external routes unreachable
+radius running, no published ports, IPv4/IPv6 external routes unreachable
+hq-staff1 running, no published ports, IPv4/IPv6 external routes unreachable
+hq-sw1 running, no published ports, IPv4/IPv6 external routes unreachable
+hq-rtr running, no published ports, IPv4/IPv6 external routes unreachable
+br1-staff1 running, no published ports, IPv4/IPv6 external routes unreachable
+br2-rtr running, no published ports, IPv4/IPv6 external routes unreachable
+br2-staff1 running, no published ports, IPv4/IPv6 external routes unreachable
+br1-rtr running, no published ports, IPv4/IPv6 external routes unreachable
+br3-rtr running, no published ports, IPv4/IPv6 external routes unreachable
+br3-staff1 running, no published ports, IPv4/IPv6 external routes unreachable
+edge running, no published ports, IPv4/IPv6 external routes unreachable
+hq-admin to hq-rtr 10.66.239.2 OK
+hq-admin to hq-staff1 10.66.239.4 OK
+hq-admin to radius 10.66.239.3 OK
+hq-admin to hq-sw1 10.66.239.1 OK
+hq-rtr to br1-rtr 10.66.240.34 OK
+hq-rtr to br2-rtr 10.66.240.42 OK
+hq-rtr to br3-rtr 10.66.240.50 OK
+br1-rtr to br1-staff1 10.66.240.58 OK
+br2-rtr to br2-staff1 10.66.240.65 OK
+br3-rtr to br3-staff1 10.66.240.73 OK
+hq-rtr to edge 10.66.240.82 OK
+Lab stopped in 4 seconds.
+Valmora HQ: nothing running.
+down_ms=4742
+Valmora HQ: nothing running.
+hq-sw1 up
+radius up
+br1-rtr up
+hq-staff1 up
+hq-rtr up
+hq-admin up
+br1-staff1 up
+br2-staff1 up
+br3-staff1 up
+br2-rtr up
+br3-rtr up
+edge up
+start_ms=15806
+Valmora HQ devices:
+  clab-valmora-br1-rtr
+  clab-valmora-br1-staff1
+  clab-valmora-br2-rtr
+  clab-valmora-br2-staff1
+  clab-valmora-br3-rtr
+  clab-valmora-br3-staff1
+  clab-valmora-edge
+  clab-valmora-hq-admin
+  clab-valmora-hq-rtr
+  clab-valmora-hq-staff1
+  clab-valmora-hq-sw1
+  clab-valmora-radius
+
+Memory:
+clab-valmora-br1-rtr	2.529GiB / 16GiB
+clab-valmora-br1-staff1	2.528GiB / 16GiB
+clab-valmora-br2-rtr	2.529GiB / 16GiB
+clab-valmora-br2-staff1	2.529GiB / 16GiB
+clab-valmora-br3-rtr	2.529GiB / 16GiB
+clab-valmora-br3-staff1	2.529GiB / 16GiB
+clab-valmora-edge	2.529GiB / 16GiB
+clab-valmora-hq-admin	2.529GiB / 16GiB
+clab-valmora-hq-rtr	2.529GiB / 16GiB
+clab-valmora-hq-staff1	2.528GiB / 16GiB
+clab-valmora-hq-sw1	2.528GiB / 16GiB
+clab-valmora-radius	2.528GiB / 16GiB
+Shared HQ LAN, 7 isolated WAN/branch links and isolated SOC verified
+radius running, no published ports, IPv4/IPv6 external routes unreachable
+hq-admin running, no published ports, IPv4/IPv6 external routes unreachable
+hq-staff1 running, no published ports, IPv4/IPv6 external routes unreachable
+hq-rtr running, no published ports, IPv4/IPv6 external routes unreachable
+hq-sw1 running, no published ports, IPv4/IPv6 external routes unreachable
+br1-staff1 running, no published ports, IPv4/IPv6 external routes unreachable
+br2-staff1 running, no published ports, IPv4/IPv6 external routes unreachable
+br1-rtr running, no published ports, IPv4/IPv6 external routes unreachable
+br2-rtr running, no published ports, IPv4/IPv6 external routes unreachable
+br3-rtr running, no published ports, IPv4/IPv6 external routes unreachable
+br3-staff1 running, no published ports, IPv4/IPv6 external routes unreachable
+edge running, no published ports, IPv4/IPv6 external routes unreachable
+hq-admin to hq-rtr 10.66.239.3 OK
+hq-admin to hq-staff1 10.66.239.4 OK
+hq-admin to radius 10.66.239.2 OK
+hq-admin to hq-sw1 10.66.239.1 OK
+hq-rtr to br1-rtr 10.66.240.33 OK
+hq-rtr to br2-rtr 10.66.240.42 OK
+hq-rtr to br3-rtr 10.66.240.50 OK
+br1-rtr to br1-staff1 10.66.240.58 OK
+br2-rtr to br2-staff1 10.66.240.65 OK
+br3-rtr to br3-staff1 10.66.240.73 OK
+hq-rtr to edge 10.66.240.82 OK
+ready_ms=21468

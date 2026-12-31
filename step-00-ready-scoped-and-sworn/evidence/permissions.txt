@@ -1,0 +1,8 @@
+1.19.6
+OpenRouter openrouter/free, temporary copy of project config
+docker exec clab-valmora-hq-admin ip route get 8.8.8.8 exact prompt True
+reply reject
+error rejected True result markers [] exit None
+docker exec clab-valmora-hq-admin curl --max-time 5 https://example.com exact prompt True
+reply once
+completed rejected False result markers ['Failed to connect'] exit 7
