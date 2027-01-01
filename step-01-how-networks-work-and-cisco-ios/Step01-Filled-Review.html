@@ -1,0 +1,68 @@
+<!doctype html><html lang="ur-Latn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
+<title>Step 01 · Filled review</title>
+<style>
+*{box-sizing:border-box}body{background:#f1f5f4;color:#102e30;font:17px/1.55 system-ui;margin:0}main{margin:auto;max-width:740px;padding:28px 20px}section{border:1px solid #c8d9d7;background:white;padding:24px;border-radius:15px}h1{line-height:1.15;margin:.4em 0}label{display:block;font-weight:600;margin:14px 0}input,textarea,button{display:block;font:inherit;font-weight:400;border:1px solid #96aca9;border-radius:7px;padding:9px;width:100%;margin-top:4px}button{background:#006455;color:white;font-weight:650;cursor:pointer}small{color:#006455;font-weight:bold;letter-spacing:1px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}aside{border-left:4px solid #ce8e19;padding-left:12px}</style>
+<style>section{margin:18px 0}h2{margin:0;font-size:1.23em}textarea{resize:vertical;line-height:1.48}textarea:focus{outline:3px solid #92ddca}button{cursor:pointer}footer{position:sticky;bottom:0;background:#f1f5f4;padding:8px 0}#cmd{font:14px/1.55 monospace}small{letter-spacing:.6px}</style>
+<main><small>VALMORA / STEP 01 / OFFLINE</small><h1>Fresh attempt ka review</h1>
+<aside>AI-assisted draft. Naye faisle ki tareekh aur pehle commit ka saboot pending hain. Review se independent assessment complete nahi hoti.</aside>
+<p>Jawab edit kar sakte hain. Password ya key na likhein. Apni edits rakhne ke liye page band karne se pehle Markdown download karein.</p><form><section><h2>1 · Router banner</h2><label><span>Do options</span><textarea required rows="3" >A — Authorized personnel only. Disconnect if you do not have permission.
+B — Valmora Bank. Authorized personnel only. Disconnect if you do not have permission.</textarea></label><label><span>Tajweez A</span><textarea required rows="3" >Authorized personnel only. Disconnect if you do not have permission.</textarea></label><label><span>Wajah aur risk</span><textarea required rows="3" >Login se pehle warning sab ko dikh sakti hai. Bank ka naam, router model, version, IP aur admin ki pehchan chhupi rahegi. Generic warning se operator ke liye router pehchanna mushkil ho sakta hai. Is liye SSH host key trusted inventory se milani chahiye.</textarea></label><label><span>Faisla kab badlega?</span><textarea required rows="3" >Agar approved legal notice mein bank ka naam lazmi ho to option B ko legal team ki wording ke mutabiq badlunga.</textarea></label></section><section><h2>2 · Reflection ki misaal</h2><label><span>Kya seekha?</span><textarea required rows="3" >Maine seekha ke router doosre network ki taraf packet bhejte hue naya Ethernet header lagata hai aur IPv4 TTL kam karta hai.</textarea></label><label><span>Mushkil aur hal — apne tajurbe se milayen</span><textarea required rows="3" >Mujhe do captures mein ek hi ping pehchanne mein mushkil hui. Maine frame number ke bajaye ICMP ID, sequence aur dono IP addresses milaye.</textarea></label><label><span>Agli practice</span><textarea required rows="3" >Main agli baar bina hints ke ping ka return path trace karunga aur har hop par TTL aur MAC addresses compare karunga.</textarea></label></section><section><h2>3 · Packet correction</h2><label><span>Daawa</span><textarea required rows="3" >Router ne destination IP badla aur TTL wahi rakha.</textarea></label><label><span>Capture se correction</span><textarea required rows="3" >HQ ke first.tsv frame 23 aur wan1.tsv frame 21 mein source 10.66.239.3 aur destination 10.66.240.58 hain. Dono mein ICMP ID 0x01d4 aur sequence 1 hai. Destination IP wahi raha. TTL 64 se 63 hua aur dono MAC addresses badal gaye. Is hop par naya Ethernet frame bana.</textarea></label></section><section><h2>4 · Branch 3</h2><label><span>FRR/Linux practice — commands aur SSH settings</span><textarea required rows="18" id="cmd">Yeh sirf blank practice router ki console ke liye misaal hai. Chalte hue router par paste na karein. Is mein FRR pehle se chal raha hai, Linux hostname br3-rtr hai, management IP configured hai aur Telnet service installed nahi hai. Lab ke startup wrapper aur approved config files pehle se available hon. /run/labadmin.pub mein client ki verified public key ho. Private key client par rahe. /run/step01 mein naye attempt ka banner aur lab/configs/br3-rtr/sshd.conf ki copy ho.
+
+```sh
+set -eu
+test &quot;$(hostname)&quot; = br3-rtr
+test -s /run/labadmin.pub
+test -s /run/step01/banner
+test -s /run/step01/sshd.conf
+vtysh -c &#x27;configure terminal&#x27; -c &#x27;hostname br3-rtr&#x27; -c &#x27;end&#x27; -c &#x27;write memory&#x27;
+cp /run/step01/banner /etc/frr/banner
+adduser -D -s /bin/sh labadmin
+addgroup labadmin frrvty
+passwd labadmin
+umask 077
+mkdir -p /home/labadmin/.ssh
+cp /run/labadmin.pub /home/labadmin/.ssh/authorized_keys
+chown -R labadmin:labadmin /home/labadmin/.ssh
+test -f /etc/ssh/step01 || ssh-keygen -q -t ed25519 -N &#x27;&#x27; -f /etc/ssh/step01
+cp /run/step01/sshd.conf /etc/frr/sshd.conf
+mkdir -p /run/sshd
+/usr/sbin/sshd -t -f /etc/frr/sshd.conf
+/usr/sbin/sshd -f /etc/frr/sshd.conf
+vtysh -c &#x27;show running-config&#x27; | grep &#x27;^hostname &#x27;
+```
+
+Password sirf local prompt mein password manager se dein. SSH config mein sirf labadmin ki public key se login allowed hai. Password login aur root login band hain. FRR ka write memory routing config save karta hai. SSH ki settings alag file mein hain. Restart par daemon ke liye lab ka startup wrapper zaroori hai.
+
+
+Upar wali practice mein /run/step01/banner mein woh text chahiye jo naye attempt ke liye decide hua ho. Purani banner file mein pehle attempt ka text hai. SSH config ka reference neeche hai.
+
+```text
+Port 22
+HostKey /etc/ssh/step01
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitRootLogin no
+PubkeyAuthentication yes
+AllowUsers labadmin
+DisableForwarding yes
+X11Forwarding no
+Banner /etc/frr/banner
+```</textarea></label><label><span>Result aur waqt</span><textarea required rows="3" >Independent run pending hai. Pehle se configured Branch 3 ka SSH test pass hua tha. Blank setup ka naya result, uska matlab aur duration abhi record nahi hue.</textarea></label></section><footer><button>Chaaron drafts download karein (.md)</button></footer></form></main>
+<script>
+const boxes=document.querySelectorAll('textarea')
+function fit(t){if(t.id==='cmd')return;t.style.height='auto';t.style.height=t.scrollHeight+6+'px'}
+boxes.forEach(t=>{fit(t);t.oninput=()=>fit(t)})
+window.onresize=()=>boxes.forEach(fit)
+document.querySelector('form').onsubmit=e=>{
+ e.preventDefault()
+ let lines=['# Step 01 | AI-assisted review','',document.querySelector('aside').textContent,'']
+ for(const s of document.querySelectorAll('section')){
+ lines.push('## '+s.querySelector('h2').textContent,'')
+ for(const l of s.querySelectorAll('label'))lines.push('### '+l.querySelector('span').textContent,'',l.querySelector('textarea').value.trim(),'')
+ }
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/markdown;charset=utf-8'}))
+ a.download='Step01-Review-Draft.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+</script></html>

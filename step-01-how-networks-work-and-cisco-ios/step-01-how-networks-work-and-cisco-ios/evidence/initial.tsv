@@ -1,0 +1,24 @@
+1	de:07:78:27:a6:b3	66:b4:bd:84:b3:5e	10.66.239.3	10.66.239.1	64				DNS	Standard query 0xbec6 A web.valmora.lab OPT
+2	66:b4:bd:84:b3:5e	de:07:78:27:a6:b3	10.66.239.1	10.66.239.3	64				DNS	Standard query response 0xbec6 A web.valmora.lab A 10.66.239.4 OPT
+3	de:07:78:27:a6:b3	96:43:00:2a:9d:af	10.66.239.3	10.66.239.4	64				TCP	59736 → 443 [SYN] Seq=0 Win=64240 Len=0 MSS=1460 SACK_PERM TSval=1208457956 TSecr=0 WS=1024
+4	96:43:00:2a:9d:af	de:07:78:27:a6:b3	10.66.239.4	10.66.239.3	64				TCP	443 → 59736 [SYN, ACK] Seq=0 Ack=1 Win=65160 Len=0 MSS=1460 SACK_PERM TSval=2630539225 TSecr=1208457956 WS=1024
+5	de:07:78:27:a6:b3	96:43:00:2a:9d:af	10.66.239.3	10.66.239.4	64				TCP	59736 → 443 [ACK] Seq=1 Ack=1 Win=64512 Len=0 TSval=1208457957 TSecr=2630539225
+6	de:07:78:27:a6:b3	96:43:00:2a:9d:af	10.66.239.3	10.66.239.4	64				TLSv1.2	Client Hello (SNI=web.valmora.lab)
+7	96:43:00:2a:9d:af	de:07:78:27:a6:b3	10.66.239.4	10.66.239.3	64				TCP	443 → 59736 [ACK] Seq=1 Ack=1576 Win=67584 Len=0 TSval=2630539227 TSecr=1208457959
+8	96:43:00:2a:9d:af	de:07:78:27:a6:b3	10.66.239.4	10.66.239.3	64				TLSv1.3	Server Hello, Change Cipher Spec, Application Data, Application Data, Application Data, Application Data
+9	de:07:78:27:a6:b3	96:43:00:2a:9d:af	10.66.239.3	10.66.239.4	64				TCP	59736 → 443 [ACK] Seq=1576 Ack=2466 Win=69632 Len=0 TSval=1208457960 TSecr=2630539228
+10	de:07:78:27:a6:b3	96:43:00:2a:9d:af	10.66.239.3	10.66.239.4	64				TLSv1.3	Change Cipher Spec, Application Data
+11	96:43:00:2a:9d:af	de:07:78:27:a6:b3	10.66.239.4	10.66.239.3	64				TLSv1.3	Application Data
+12	96:43:00:2a:9d:af	de:07:78:27:a6:b3	10.66.239.4	10.66.239.3	64				TLSv1.3	Application Data
+13	de:07:78:27:a6:b3	96:43:00:2a:9d:af	10.66.239.3	10.66.239.4	64				TLSv1.3	Application Data
+14	96:43:00:2a:9d:af	de:07:78:27:a6:b3	10.66.239.4	10.66.239.3	64				TLSv1.3	Application Data
+15	de:07:78:27:a6:b3	96:43:00:2a:9d:af	10.66.239.3	10.66.239.4	64				TCP	59736 → 443 [ACK] Seq=1757 Ack=8403 Win=86016 Len=0 TSval=1208457962 TSecr=2630539230
+16	96:43:00:2a:9d:af	de:07:78:27:a6:b3	10.66.239.4	10.66.239.3	64				TLSv1.3	Application Data
+17	de:07:78:27:a6:b3	96:43:00:2a:9d:af	10.66.239.3	10.66.239.4	64				TLSv1.3	Application Data
+18	96:43:00:2a:9d:af	de:07:78:27:a6:b3	10.66.239.4	10.66.239.3	64				TCP	443 → 59736 [FIN, ACK] Seq=8427 Ack=1781 Win=67584 Len=0 TSval=2630539230 TSecr=1208457962
+19	de:07:78:27:a6:b3	96:43:00:2a:9d:af	10.66.239.3	10.66.239.4	64				TCP	59736 → 443 [FIN, ACK] Seq=1781 Ack=8428 Win=86016 Len=0 TSval=1208457962 TSecr=2630539230
+20	96:43:00:2a:9d:af	de:07:78:27:a6:b3	10.66.239.4	10.66.239.3	64				TCP	443 → 59736 [ACK] Seq=8428 Ack=1782 Win=67584 Len=0 TSval=2630539230 TSecr=1208457962
+21	de:07:78:27:a6:b3	66:b4:bd:84:b3:5e	10.66.239.3	10.66.240.58	64				ICMP	Echo (ping) request  id=0x0098, seq=1/256, ttl=64
+22	de:07:78:27:a6:b3	66:b4:bd:84:b3:5e	10.66.239.3	10.66.240.58	64				ICMP	Echo (ping) request  id=0x0098, seq=2/512, ttl=64
+23	de:07:78:27:a6:b3	66:b4:bd:84:b3:5e	10.66.239.3	10.66.239.1	64				ICMP	Echo (ping) request  id=0x009e, seq=1/256, ttl=64
+24	66:b4:bd:84:b3:5e	de:07:78:27:a6:b3	10.66.239.1	10.66.239.3	64				ICMP	Echo (ping) reply    id=0x009e, seq=1/256, ttl=64 (request in 23)

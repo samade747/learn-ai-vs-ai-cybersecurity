@@ -1,0 +1,4 @@
+br1-rtr 10.66.240.57 SSH key login labadmin verified, pinned host key, Telnet connection refused
+hq-rtr 10.66.239.1 SSH key login labadmin verified, pinned host key, Telnet connection refused
+br2-rtr 10.66.240.66 SSH key login labadmin verified, pinned host key, Telnet connection refused
+br1-rtr 10.66.240.57 SSH key login labadmin verified, pinned host key, Telnet connection refused

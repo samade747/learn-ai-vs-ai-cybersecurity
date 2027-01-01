@@ -1,0 +1,13 @@
+Building configuration...
+
+Current configuration:
+!
+frr version 10.7.1_git
+frr defaults traditional
+hostname br1-rtr
+service integrated-vtysh-config
+!
+end
+c8d31e570983976f39b9aed5d1ca6c0b3a4308dabe871df71e8746bd69d7f20d  /etc/frr/frr.conf
+71a969272c6b33547b7b45b632a0ef1376d4e7578333f7c972c50ac4c3dda2e8  /etc/frr/sshd.conf
+344aa0866b0416158e73e9dccd5cdba560b8677bbc33c5bbbfd45302672c4586  /etc/frr/banner

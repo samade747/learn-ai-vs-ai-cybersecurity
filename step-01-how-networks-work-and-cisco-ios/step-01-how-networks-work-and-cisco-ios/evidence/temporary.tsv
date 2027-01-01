@@ -1,0 +1,49 @@
+1	ca:ce:bd:73:9e:5a	2a:d3:c7:b5:8a:6d	10.66.238.2	10.66.238.1	64	DNS	Standard query 0xd3f9 A web.valmora.lab OPT
+2	2a:d3:c7:b5:8a:6d	ca:ce:bd:73:9e:5a	10.66.238.1	10.66.238.2	64	DNS	Standard query response 0xd3f9 A web.valmora.lab A 10.66.238.130 OPT
+3	ca:ce:bd:73:9e:5a	2a:d3:c7:b5:8a:6d	10.66.238.2	10.66.238.130	64	TCP	55962 → 443 [SYN] Seq=0 Win=64240 Len=0 MSS=1460 SACK_PERM TSval=2280746654 TSecr=0 WS=1024
+4	2a:d3:c7:b5:8a:6d	d2:84:e7:24:bb:87	10.66.238.2	10.66.238.130	63	TCP	[TCP Retransmission] 55962 → 443 [SYN] Seq=0 Win=64240 Len=0 MSS=1460 SACK_PERM TSval=2280746654 TSecr=0 WS=1024
+5	d2:84:e7:24:bb:87	2a:d3:c7:b5:8a:6d	10.66.238.130	10.66.238.2	63	TCP	443 → 55962 [SYN, ACK] Seq=0 Ack=1 Win=65160 Len=0 MSS=1460 SACK_PERM TSval=1686825106 TSecr=2280746654 WS=1024
+6	2a:d3:c7:b5:8a:6d	ca:ce:bd:73:9e:5a	10.66.238.130	10.66.238.2	62	TCP	[TCP Retransmission] 443 → 55962 [SYN, ACK] Seq=0 Ack=1 Win=65160 Len=0 MSS=1460 SACK_PERM TSval=1686825106 TSecr=2280746654 WS=1024
+7	ca:ce:bd:73:9e:5a	2a:d3:c7:b5:8a:6d	10.66.238.2	10.66.238.130	64	TCP	55962 → 443 [ACK] Seq=1 Ack=1 Win=64512 Len=0 TSval=2280746656 TSecr=1686825106
+8	2a:d3:c7:b5:8a:6d	d2:84:e7:24:bb:87	10.66.238.2	10.66.238.130	63	TCP	[TCP Dup ACK 7#1] 55962 → 443 [ACK] Seq=1 Ack=1 Win=64512 Len=0 TSval=2280746656 TSecr=1686825106
+9	ca:ce:bd:73:9e:5a	2a:d3:c7:b5:8a:6d	10.66.238.2	10.66.238.130	64	TLSv1.2	Client Hello (SNI=web.valmora.lab)
+10	2a:d3:c7:b5:8a:6d	d2:84:e7:24:bb:87	10.66.238.2	10.66.238.130	63	TCP	[TCP Retransmission] 55962 → 443 [PSH, ACK] Seq=1 Ack=1 Win=64512 Len=1575 TSval=2280746658 TSecr=1686825106
+11	d2:84:e7:24:bb:87	2a:d3:c7:b5:8a:6d	10.66.238.130	10.66.238.2	63	TCP	443 → 55962 [ACK] Seq=1 Ack=1576 Win=67584 Len=0 TSval=1686825108 TSecr=2280746658
+12	2a:d3:c7:b5:8a:6d	ca:ce:bd:73:9e:5a	10.66.238.130	10.66.238.2	62	TCP	[TCP Dup ACK 11#1] 443 → 55962 [ACK] Seq=1 Ack=1576 Win=67584 Len=0 TSval=1686825108 TSecr=2280746658
+13	d2:84:e7:24:bb:87	2a:d3:c7:b5:8a:6d	10.66.238.130	10.66.238.2	63	TLSv1.3	Server Hello, Change Cipher Spec, Application Data, Application Data, Application Data, Application Data
+14	2a:d3:c7:b5:8a:6d	ca:ce:bd:73:9e:5a	10.66.238.130	10.66.238.2	62	TCP	[TCP Retransmission] 443 → 55962 [PSH, ACK] Seq=1 Ack=1576 Win=67584 Len=2465 TSval=1686825111 TSecr=2280746658
+15	ca:ce:bd:73:9e:5a	2a:d3:c7:b5:8a:6d	10.66.238.2	10.66.238.130	64	TCP	55962 → 443 [ACK] Seq=1576 Ack=2466 Win=69632 Len=0 TSval=2280746661 TSecr=1686825111
+16	2a:d3:c7:b5:8a:6d	d2:84:e7:24:bb:87	10.66.238.2	10.66.238.130	63	TCP	[TCP Dup ACK 15#1] 55962 → 443 [ACK] Seq=1576 Ack=2466 Win=69632 Len=0 TSval=2280746661 TSecr=1686825111
+17	ca:ce:bd:73:9e:5a	2a:d3:c7:b5:8a:6d	10.66.238.2	10.66.238.130	64	TLSv1.3	Change Cipher Spec, Application Data
+18	2a:d3:c7:b5:8a:6d	d2:84:e7:24:bb:87	10.66.238.2	10.66.238.130	63	TCP	[TCP Retransmission] 55962 → 443 [PSH, ACK] Seq=1576 Ack=2466 Win=69632 Len=80 TSval=2280746662 TSecr=1686825111
+19	ca:ce:bd:73:9e:5a	2a:d3:c7:b5:8a:6d	10.66.238.2	10.66.238.130	64	TLSv1.3	Application Data
+20	2a:d3:c7:b5:8a:6d	d2:84:e7:24:bb:87	10.66.238.2	10.66.238.130	63	TCP	[TCP Retransmission] 55962 → 443 [PSH, ACK] Seq=1656 Ack=2466 Win=69632 Len=101 TSval=2280746662 TSecr=1686825111
+21	d2:84:e7:24:bb:87	2a:d3:c7:b5:8a:6d	10.66.238.130	10.66.238.2	63	TLSv1.3	Application Data
+22	2a:d3:c7:b5:8a:6d	ca:ce:bd:73:9e:5a	10.66.238.130	10.66.238.2	62	TCP	[TCP Retransmission] 443 → 55962 [PSH, ACK] Seq=2466 Ack=1757 Win=67584 Len=255 TSval=1686825113 TSecr=2280746662
+23	d2:84:e7:24:bb:87	2a:d3:c7:b5:8a:6d	10.66.238.130	10.66.238.2	63	TLSv1.3	Application Data
+24	2a:d3:c7:b5:8a:6d	ca:ce:bd:73:9e:5a	10.66.238.130	10.66.238.2	62	TCP	[TCP Retransmission] 443 → 55962 [PSH, ACK] Seq=2721 Ack=1757 Win=67584 Len=255 TSval=1686825113 TSecr=2280746662
+25	ca:ce:bd:73:9e:5a	2a:d3:c7:b5:8a:6d	10.66.238.2	10.66.238.130	64	TCP	55962 → 443 [ACK] Seq=1757 Ack=2976 Win=75776 Len=0 TSval=2280746663 TSecr=1686825113
+26	2a:d3:c7:b5:8a:6d	d2:84:e7:24:bb:87	10.66.238.2	10.66.238.130	63	TCP	[TCP Dup ACK 25#1] 55962 → 443 [ACK] Seq=1757 Ack=2976 Win=75776 Len=0 TSval=2280746663 TSecr=1686825113
+27	d2:84:e7:24:bb:87	2a:d3:c7:b5:8a:6d	10.66.238.130	10.66.238.2	63	TLSv1.3	Application Data
+28	2a:d3:c7:b5:8a:6d	ca:ce:bd:73:9e:5a	10.66.238.130	10.66.238.2	62	TCP	[TCP Retransmission] 443 → 55962 [PSH, ACK] Seq=2976 Ack=1757 Win=67584 Len=5441 TSval=1686825114 TSecr=2280746663
+29	ca:ce:bd:73:9e:5a	2a:d3:c7:b5:8a:6d	10.66.238.2	10.66.238.130	64	TCP	55962 → 443 [ACK] Seq=1757 Ack=8417 Win=86016 Len=0 TSval=2280746664 TSecr=1686825114
+30	2a:d3:c7:b5:8a:6d	d2:84:e7:24:bb:87	10.66.238.2	10.66.238.130	63	TCP	[TCP Dup ACK 29#1] 55962 → 443 [ACK] Seq=1757 Ack=8417 Win=86016 Len=0 TSval=2280746664 TSecr=1686825114
+31	d2:84:e7:24:bb:87	2a:d3:c7:b5:8a:6d	10.66.238.130	10.66.238.2	63	TLSv1.3	Application Data
+32	2a:d3:c7:b5:8a:6d	ca:ce:bd:73:9e:5a	10.66.238.130	10.66.238.2	62	TCP	[TCP Retransmission] 443 → 55962 [PSH, ACK] Seq=8417 Ack=1757 Win=67584 Len=24 TSval=1686825114 TSecr=2280746664
+33	ca:ce:bd:73:9e:5a	2a:d3:c7:b5:8a:6d	10.66.238.2	10.66.238.130	64	TLSv1.3	Application Data
+34	2a:d3:c7:b5:8a:6d	d2:84:e7:24:bb:87	10.66.238.2	10.66.238.130	63	TCP	[TCP Retransmission] 55962 → 443 [PSH, ACK] Seq=1757 Ack=8441 Win=86016 Len=24 TSval=2280746664 TSecr=1686825114
+35	d2:84:e7:24:bb:87	2a:d3:c7:b5:8a:6d	10.66.238.130	10.66.238.2	63	TCP	443 → 55962 [FIN, ACK] Seq=8441 Ack=1781 Win=67584 Len=0 TSval=1686825114 TSecr=2280746664
+36	2a:d3:c7:b5:8a:6d	ca:ce:bd:73:9e:5a	10.66.238.130	10.66.238.2	62	TCP	[TCP Retransmission] 443 → 55962 [FIN, ACK] Seq=8441 Ack=1781 Win=67584 Len=0 TSval=1686825114 TSecr=2280746664
+37	ca:ce:bd:73:9e:5a	2a:d3:c7:b5:8a:6d	10.66.238.2	10.66.238.130	64	TCP	55962 → 443 [FIN, ACK] Seq=1781 Ack=8442 Win=86016 Len=0 TSval=2280746664 TSecr=1686825114
+38	2a:d3:c7:b5:8a:6d	d2:84:e7:24:bb:87	10.66.238.2	10.66.238.130	63	TCP	[TCP Retransmission] 55962 → 443 [FIN, ACK] Seq=1781 Ack=8442 Win=86016 Len=0 TSval=2280746664 TSecr=1686825114
+39	d2:84:e7:24:bb:87	2a:d3:c7:b5:8a:6d	10.66.238.130	10.66.238.2	63	TCP	443 → 55962 [ACK] Seq=8442 Ack=1782 Win=67584 Len=0 TSval=1686825114 TSecr=2280746664
+40	2a:d3:c7:b5:8a:6d	ca:ce:bd:73:9e:5a	10.66.238.130	10.66.238.2	62	TCP	[TCP Dup ACK 39#1] 443 → 55962 [ACK] Seq=8442 Ack=1782 Win=67584 Len=0 TSval=1686825114 TSecr=2280746664
+41	ca:ce:bd:73:9e:5a	2a:d3:c7:b5:8a:6d	10.66.238.2	10.66.238.130	64	ICMP	Echo (ping) request  id=0x00e9, seq=1/256, ttl=64
+42	2a:d3:c7:b5:8a:6d	d2:84:e7:24:bb:87	10.66.238.2	10.66.238.130	63	ICMP	Echo (ping) request  id=0x00e9, seq=1/256, ttl=63
+43	d2:84:e7:24:bb:87	2a:d3:c7:b5:8a:6d	10.66.238.130	10.66.238.2	63	ICMP	Echo (ping) reply    id=0x00e9, seq=1/256, ttl=63 (request in 42)
+44	2a:d3:c7:b5:8a:6d	ca:ce:bd:73:9e:5a	10.66.238.130	10.66.238.2	62	ICMP	Echo (ping) reply    id=0x00e9, seq=1/256, ttl=62
+45	ca:ce:bd:73:9e:5a	2a:d3:c7:b5:8a:6d	10.66.238.2	10.66.238.130	64	ICMP	Echo (ping) request  id=0x00e9, seq=2/512, ttl=64
+46	2a:d3:c7:b5:8a:6d	ca:ce:bd:73:9e:5a	10.66.238.1,10.66.238.2	10.66.238.2,10.66.238.130	64,63	ICMP	Redirect             (Redirect for host)
+47	2a:d3:c7:b5:8a:6d	d2:84:e7:24:bb:87	10.66.238.2	10.66.238.130	63	ICMP	Echo (ping) request  id=0x00e9, seq=2/512, ttl=63
+48	d2:84:e7:24:bb:87	2a:d3:c7:b5:8a:6d	10.66.238.130	10.66.238.2	63	ICMP	Echo (ping) reply    id=0x00e9, seq=2/512, ttl=63 (request in 47)
+49	2a:d3:c7:b5:8a:6d	ca:ce:bd:73:9e:5a	10.66.238.130	10.66.238.2	62	ICMP	Echo (ping) reply    id=0x00e9, seq=2/512, ttl=62

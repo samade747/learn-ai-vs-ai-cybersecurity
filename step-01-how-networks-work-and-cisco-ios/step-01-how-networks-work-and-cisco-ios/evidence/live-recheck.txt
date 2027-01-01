@@ -1,0 +1,7 @@
+PASS hq-staff1 to 10.66.240.58 3/3 replies
+PASS br1-staff1 to 10.66.239.3 3/3 replies
+PASS hq-rtr saved files match, SSH key login and hostname verified, Telnet refused
+PASS br1-rtr saved files match, SSH key login and hostname verified, Telnet refused
+PASS br2-rtr saved files match, SSH key login and hostname verified, Telnet refused
+PASS br3-rtr saved files match, SSH key login and hostname verified, Telnet refused
+Recorded evidence passed: DNS, TLS, ICMP both directions, IPv6 NDP, 12 isolation records, BR1 hashes, four management checks.

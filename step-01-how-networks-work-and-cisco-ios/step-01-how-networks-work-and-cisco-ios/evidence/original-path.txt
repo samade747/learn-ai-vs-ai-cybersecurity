@@ -1,0 +1,20 @@
+DNS result 10.66.240.58
+HTTPS=200 verify=0
+PING 10.66.240.58 (10.66.240.58) 56(84) bytes of data.
+64 bytes from 10.66.240.58: icmp_seq=1 ttl=62 time=8.24 ms
+64 bytes from 10.66.240.58: icmp_seq=2 ttl=62 time=0.090 ms
+64 bytes from 10.66.240.58: icmp_seq=3 ttl=62 time=0.391 ms
+64 bytes from 10.66.240.58: icmp_seq=4 ttl=62 time=0.143 ms
+64 bytes from 10.66.240.58: icmp_seq=5 ttl=62 time=0.244 ms
+
+--- 10.66.240.58 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4074ms
+rtt min/avg/max/mdev = 0.090/1.821/8.239/3.210 ms
+PING 10.66.239.3 (10.66.239.3) 56(84) bytes of data.
+64 bytes from 10.66.239.3: icmp_seq=1 ttl=62 time=2.07 ms
+64 bytes from 10.66.239.3: icmp_seq=2 ttl=62 time=0.107 ms
+64 bytes from 10.66.239.3: icmp_seq=3 ttl=62 time=0.385 ms
+
+--- 10.66.239.3 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2005ms
+rtt min/avg/max/mdev = 0.107/0.854/2.071/0.867 ms

@@ -1,0 +1,25 @@
+DNS=10.66.239.4
+HTTPS=200 verify=0
+PING 10.66.240.58 (10.66.240.58) 56(84) bytes of data.
+
+--- 10.66.240.58 ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1023ms
+
+PING 10.66.239.1 (10.66.239.1) 56(84) bytes of data.
+64 bytes from 10.66.239.1: icmp_seq=1 ttl=64 time=0.882 ms
+
+--- 10.66.239.1 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.882/0.882/0.882/0.000 ms
+PING fd66:1::1 (fd66:1::1) 56 data bytes
+64 bytes from fd66:1::1: icmp_seq=1 ttl=64 time=0.393 ms
+
+--- fd66:1::1 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.393/0.393/0.393/0.000 ms
+PING 10.66.240.57 (10.66.240.57) 56(84) bytes of data.
+64 bytes from 10.66.240.57: icmp_seq=1 ttl=64 time=2.77 ms
+
+--- 10.66.240.57 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 2.770/2.770/2.770/0.000 ms

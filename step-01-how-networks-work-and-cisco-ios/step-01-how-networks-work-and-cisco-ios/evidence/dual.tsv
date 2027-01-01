@@ -1,0 +1,13 @@
+1	52:d9:a3:67:5a:2e	33:33:00:00:00:02				fe80::50d9:a3ff:fe67:5a2e	ff02::2	255	ICMPv6	Router Solicitation from 52:d9:a3:67:5a:2e
+2	2a:31:42:01:82:ab	33:33:ff:00:00:01				fd66:1::2	ff02::1:ff00:1	255	ICMPv6	Neighbor Solicitation for fd66:1::1 from 2a:31:42:01:82:ab
+3	52:d9:a3:67:5a:2e	2a:31:42:01:82:ab				fd66:1::1	fd66:1::2	255	ICMPv6	Neighbor Advertisement fd66:1::1 (sol, ovr) is at 52:d9:a3:67:5a:2e
+4	2a:31:42:01:82:ab	52:d9:a3:67:5a:2e				fd66:1::2	fd66:1::1	64	ICMPv6	Echo (ping) request id=0x0025, seq=1, hop limit=64
+5	52:d9:a3:67:5a:2e	2a:31:42:01:82:ab				fd66:1::1	fd66:1::2	64	ICMPv6	Echo (ping) reply id=0x0025, seq=1, hop limit=64 (request in 4)
+6	2a:31:42:01:82:ab	ff:ff:ff:ff:ff:ff							ARP	Who has 10.66.240.57? Tell 10.66.240.58
+7	52:d9:a3:67:5a:2e	2a:31:42:01:82:ab							ARP	10.66.240.57 is at 52:d9:a3:67:5a:2e
+8	2a:31:42:01:82:ab	52:d9:a3:67:5a:2e	10.66.240.58	10.66.240.57	64				ICMP	Echo (ping) request  id=0x002b, seq=1/256, ttl=64
+9	52:d9:a3:67:5a:2e	2a:31:42:01:82:ab	10.66.240.57	10.66.240.58	64				ICMP	Echo (ping) reply    id=0x002b, seq=1/256, ttl=64 (request in 8)
+10	12:9d:14:c8:59:bf	33:33:00:00:00:02				fe80::109d:14ff:fec8:59bf	ff02::2	255	ICMPv6	Router Solicitation from 12:9d:14:c8:59:bf
+11	52:d9:a3:67:5a:2e	2a:31:42:01:82:ab							ARP	Who has 10.66.240.58? Tell 10.66.240.57
+12	2a:31:42:01:82:ab	52:d9:a3:67:5a:2e							ARP	10.66.240.58 is at 2a:31:42:01:82:ab
+13	2a:31:42:01:82:ab	33:33:00:00:00:02				fe80::2831:42ff:fe01:82ab	ff02::2	255	ICMPv6	Router Solicitation from 2a:31:42:01:82:ab

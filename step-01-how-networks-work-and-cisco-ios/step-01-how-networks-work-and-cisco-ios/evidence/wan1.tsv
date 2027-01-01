@@ -1,0 +1,36 @@
+1	86:c3:7e:67:d4:22	2e:26:6d:53:07:b8	10.66.240.34	10.66.240.33	64	ICMP	Echo (ping) request  id=0x030e, seq=0/0, ttl=64
+2	2e:26:6d:53:07:b8	86:c3:7e:67:d4:22	10.66.240.33	10.66.240.34	64	ICMP	Echo (ping) reply    id=0x030e, seq=0/0, ttl=64 (request in 1)
+3	86:c3:7e:67:d4:22	2e:26:6d:53:07:b8	10.66.239.3	10.66.240.58	63	TCP	37956 → 443 [SYN] Seq=0 Win=64240 Len=0 MSS=1460 SACK_PERM TSval=2719234228 TSecr=0 WS=1024
+4	2e:26:6d:53:07:b8	86:c3:7e:67:d4:22	10.66.240.58	10.66.239.3	63	TCP	443 → 37956 [SYN, ACK] Seq=0 Ack=1 Win=65160 Len=0 MSS=1460 SACK_PERM TSval=1692800441 TSecr=2719234228 WS=1024
+5	86:c3:7e:67:d4:22	2e:26:6d:53:07:b8	10.66.239.3	10.66.240.58	63	TCP	37956 → 443 [ACK] Seq=1 Ack=1 Win=64512 Len=0 TSval=2719234229 TSecr=1692800441
+6	86:c3:7e:67:d4:22	2e:26:6d:53:07:b8	10.66.239.3	10.66.240.58	63	TLSv1.2	Client Hello (SNI=web.valmora.lab)
+7	2e:26:6d:53:07:b8	86:c3:7e:67:d4:22	10.66.240.58	10.66.239.3	63	TCP	443 → 37956 [ACK] Seq=1 Ack=1576 Win=67584 Len=0 TSval=1692800445 TSecr=2719234233
+8	2e:26:6d:53:07:b8	86:c3:7e:67:d4:22	10.66.240.58	10.66.239.3	63	TLSv1.3	Server Hello, Change Cipher Spec, Application Data, Application Data, Application Data, Application Data
+9	86:c3:7e:67:d4:22	2e:26:6d:53:07:b8	10.66.239.3	10.66.240.58	63	TCP	37956 → 443 [ACK] Seq=1576 Ack=2466 Win=69632 Len=0 TSval=2719234238 TSecr=1692800450
+10	86:c3:7e:67:d4:22	2e:26:6d:53:07:b8	10.66.239.3	10.66.240.58	63	TLSv1.3	Change Cipher Spec, Application Data
+11	86:c3:7e:67:d4:22	2e:26:6d:53:07:b8	10.66.239.3	10.66.240.58	63	TLSv1.3	Application Data
+12	2e:26:6d:53:07:b8	86:c3:7e:67:d4:22	10.66.240.58	10.66.239.3	63	TLSv1.3	Application Data
+13	2e:26:6d:53:07:b8	86:c3:7e:67:d4:22	10.66.240.58	10.66.239.3	63	TLSv1.3	Application Data
+14	2e:26:6d:53:07:b8	86:c3:7e:67:d4:22	10.66.240.58	10.66.239.3	63	TLSv1.3	Application Data
+15	86:c3:7e:67:d4:22	2e:26:6d:53:07:b8	10.66.239.3	10.66.240.58	63	TCP	37956 → 443 [ACK] Seq=1757 Ack=8424 Win=86016 Len=0 TSval=2719234241 TSecr=1692800453
+16	2e:26:6d:53:07:b8	86:c3:7e:67:d4:22	10.66.240.58	10.66.239.3	63	TLSv1.3	Application Data
+17	86:c3:7e:67:d4:22	2e:26:6d:53:07:b8	10.66.239.3	10.66.240.58	63	TLSv1.3	Application Data
+18	86:c3:7e:67:d4:22	2e:26:6d:53:07:b8	10.66.239.3	10.66.240.58	63	TCP	37956 → 443 [FIN, ACK] Seq=1781 Ack=8448 Win=86016 Len=0 TSval=2719234243 TSecr=1692800453
+19	2e:26:6d:53:07:b8	86:c3:7e:67:d4:22	10.66.240.58	10.66.239.3	63	TCP	443 → 37956 [FIN, ACK] Seq=8448 Ack=1782 Win=67584 Len=0 TSval=1692800455 TSecr=2719234243
+20	86:c3:7e:67:d4:22	2e:26:6d:53:07:b8	10.66.239.3	10.66.240.58	63	TCP	37956 → 443 [ACK] Seq=1782 Ack=8449 Win=86016 Len=0 TSval=2719234244 TSecr=1692800455
+21	86:c3:7e:67:d4:22	2e:26:6d:53:07:b8	10.66.239.3	10.66.240.58	63	ICMP	Echo (ping) request  id=0x01d4, seq=1/256, ttl=63
+22	2e:26:6d:53:07:b8	86:c3:7e:67:d4:22	10.66.240.58	10.66.239.3	63	ICMP	Echo (ping) reply    id=0x01d4, seq=1/256, ttl=63 (request in 21)
+23	86:c3:7e:67:d4:22	2e:26:6d:53:07:b8	10.66.239.3	10.66.240.58	63	ICMP	Echo (ping) request  id=0x01d4, seq=2/512, ttl=63
+24	2e:26:6d:53:07:b8	86:c3:7e:67:d4:22	10.66.240.58	10.66.239.3	63	ICMP	Echo (ping) reply    id=0x01d4, seq=2/512, ttl=63 (request in 23)
+25	86:c3:7e:67:d4:22	2e:26:6d:53:07:b8	10.66.239.3	10.66.240.58	63	ICMP	Echo (ping) request  id=0x01d4, seq=3/768, ttl=63
+26	2e:26:6d:53:07:b8	86:c3:7e:67:d4:22	10.66.240.58	10.66.239.3	63	ICMP	Echo (ping) reply    id=0x01d4, seq=3/768, ttl=63 (request in 25)
+27	86:c3:7e:67:d4:22	2e:26:6d:53:07:b8	10.66.239.3	10.66.240.58	63	ICMP	Echo (ping) request  id=0x01d4, seq=4/1024, ttl=63
+28	2e:26:6d:53:07:b8	86:c3:7e:67:d4:22	10.66.240.58	10.66.239.3	63	ICMP	Echo (ping) reply    id=0x01d4, seq=4/1024, ttl=63 (request in 27)
+29	86:c3:7e:67:d4:22	2e:26:6d:53:07:b8	10.66.239.3	10.66.240.58	63	ICMP	Echo (ping) request  id=0x01d4, seq=5/1280, ttl=63
+30	2e:26:6d:53:07:b8	86:c3:7e:67:d4:22	10.66.240.58	10.66.239.3	63	ICMP	Echo (ping) reply    id=0x01d4, seq=5/1280, ttl=63 (request in 29)
+31	2e:26:6d:53:07:b8	86:c3:7e:67:d4:22	10.66.240.58	10.66.239.3	63	ICMP	Echo (ping) request  id=0x0197, seq=1/256, ttl=63
+32	86:c3:7e:67:d4:22	2e:26:6d:53:07:b8	10.66.239.3	10.66.240.58	63	ICMP	Echo (ping) reply    id=0x0197, seq=1/256, ttl=63 (request in 31)
+33	2e:26:6d:53:07:b8	86:c3:7e:67:d4:22	10.66.240.58	10.66.239.3	63	ICMP	Echo (ping) request  id=0x0197, seq=2/512, ttl=63
+34	86:c3:7e:67:d4:22	2e:26:6d:53:07:b8	10.66.239.3	10.66.240.58	63	ICMP	Echo (ping) reply    id=0x0197, seq=2/512, ttl=63 (request in 33)
+35	2e:26:6d:53:07:b8	86:c3:7e:67:d4:22	10.66.240.58	10.66.239.3	63	ICMP	Echo (ping) request  id=0x0197, seq=3/768, ttl=63
+36	86:c3:7e:67:d4:22	2e:26:6d:53:07:b8	10.66.239.3	10.66.240.58	63	ICMP	Echo (ping) reply    id=0x0197, seq=3/768, ttl=63 (request in 35)

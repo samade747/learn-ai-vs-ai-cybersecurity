@@ -1,0 +1,4 @@
+1	de:07:78:27:a6:b3	66:b4:bd:84:b3:5e	10.66.239.3	10.66.239.1	64				DNS	Standard query 0xbec6 A web.valmora.lab OPT
+2	66:b4:bd:84:b3:5e	de:07:78:27:a6:b3	10.66.239.1	10.66.239.3	64				DNS	Standard query response 0xbec6 A web.valmora.lab A 10.66.239.4 OPT
+3	de:07:78:27:a6:b3	66:b4:bd:84:b3:5e	10.66.239.3	10.66.239.1	64				ICMP	Echo (ping) request  id=0x009e, seq=1/256, ttl=64
+4	66:b4:bd:84:b3:5e	de:07:78:27:a6:b3	10.66.239.1	10.66.239.3	64				ICMP	Echo (ping) reply    id=0x009e, seq=1/256, ttl=64 (request in 3)

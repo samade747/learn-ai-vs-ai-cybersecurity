@@ -1,0 +1,39 @@
+HQ staff, admin, gateway, WAN, BR1 WAN, gateway, staff: 10.66.239.3 10.66.239.4 10.66.239.1 10.66.240.34 10.66.240.33 10.66.240.57 10.66.240.58
+hq-staff1 10.66.240.58 via 10.66.239.1 dev uplink src 10.66.239.3 uid 0 
+hq-rtr 10.66.240.58 via 10.66.240.33 dev wan1 src 10.66.239.1 uid 0 
+br1-rtr 10.66.240.58 dev stafflan src 10.66.240.57 uid 0 
+br1-staff1 10.66.239.3 via 10.66.240.57 dev uplink src 10.66.240.58 uid 0 
+br1-rtr 10.66.239.3 via 10.66.240.34 dev wanhq src 10.66.240.57 uid 0 
+hq-rtr 10.66.239.3 dev stafflan src 10.66.239.1 uid 0 
+hq-staff1 PING 10.66.240.58 (10.66.240.58) 56(84) bytes of data.
+64 bytes from 10.66.240.58: icmp_seq=1 ttl=62 time=1.84 ms
+64 bytes from 10.66.240.58: icmp_seq=2 ttl=62 time=9.78 ms
+64 bytes from 10.66.240.58: icmp_seq=3 ttl=62 time=0.686 ms
+
+--- 10.66.240.58 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 608ms
+rtt min/avg/max/mdev = 0.686/4.101/9.778/4.041 ms
+hq-admin PING 10.66.240.58 (10.66.240.58) 56(84) bytes of data.
+64 bytes from 10.66.240.58: icmp_seq=1 ttl=62 time=2.95 ms
+64 bytes from 10.66.240.58: icmp_seq=2 ttl=62 time=0.091 ms
+64 bytes from 10.66.240.58: icmp_seq=3 ttl=62 time=0.095 ms
+
+--- 10.66.240.58 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 613ms
+rtt min/avg/max/mdev = 0.091/1.045/2.951/1.347 ms
+hq-rtr PING 10.66.240.58 (10.66.240.58): 56 data bytes
+64 bytes from 10.66.240.58: seq=0 ttl=63 time=0.941 ms
+64 bytes from 10.66.240.58: seq=1 ttl=63 time=0.089 ms
+64 bytes from 10.66.240.58: seq=2 ttl=63 time=0.090 ms
+
+--- 10.66.240.58 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 0.089/0.373/0.941 ms
+br1-staff1 PING 10.66.239.3 (10.66.239.3) 56(84) bytes of data.
+64 bytes from 10.66.239.3: icmp_seq=1 ttl=62 time=1.15 ms
+64 bytes from 10.66.239.3: icmp_seq=2 ttl=62 time=0.096 ms
+64 bytes from 10.66.239.3: icmp_seq=3 ttl=62 time=0.094 ms
+
+--- 10.66.239.3 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 604ms
+rtt min/avg/max/mdev = 0.094/0.447/1.153/0.498 ms
